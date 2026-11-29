@@ -2,6 +2,8 @@ package com.njarrar.backthen
 
 import android.Manifest
 import android.app.NotificationManager
+import android.content.res.Configuration
+import android.os.LocaleList
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -77,6 +79,22 @@ class OnPhoneTextTest {
                     assertFalse("$code: plural $key for $n shows as its key", L.p(key, n) == key)
                 }
             }
+        }
+    }
+
+    /** The app follows the phone's language, regional ones too, and falls back to English. */
+    @Test fun phoneLanguagePicksTheAppLanguage() {
+        val cases = listOf(
+            "ur-PK" to "ur", "bn-BD" to "bn", "bn-IN" to "bn", "fa-IR" to "fa", "hi-IN" to "hi",
+            "es-CU" to "es", "es-419" to "es", "ar-EG" to "ar", "fr-CA" to "fr", "pt-PT" to "pt",
+            "zh-Hans-CN" to "zh", "en-GB" to "en", "de-DE" to "en", "ja-JP" to "en", "sw-KE" to "en",
+        )
+        for ((tag, code) in cases) {
+            val config = Configuration(ctx.resources.configuration).apply { setLocales(LocaleList.forLanguageTags(tag)) }
+            startLanguage(ctx.createConfigurationContext(config))
+            assertTrue("$tag: no words loaded", L.ready)
+            assertEquals("$tag: wrong language", code, L.lang.code)
+            assertEquals("$tag: wrong file loaded", english.strings.keys, L.lang.strings.keys)
         }
     }
 

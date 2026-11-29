@@ -162,6 +162,23 @@ final class LangTests: XCTestCase {
         XCTAssertEqual(L.pick(preferred: ["hi-IN"], available: L.available).code, "hi")
     }
 
+    /// The app follows the phone's language, regional ones too, and falls back to English.
+    func testPhoneLanguagePicksTheAppLanguage() {
+        defer { L.start() }
+        let cases = ["ur-PK": "ur", "bn-BD": "bn", "bn-IN": "bn", "fa-IR": "fa", "hi-IN": "hi",
+                     "es-CU": "es", "es-419": "es", "ar-EG": "ar", "fr-CA": "fr", "pt-PT": "pt",
+                     "zh-Hans-CN": "zh", "en-GB": "en", "de-DE": "en", "ja-JP": "en", "sw-KE": "en"]
+        let englishKeys = Set(L.load("en")?.strings.keys.map { $0 } ?? [])
+        XCTAssertFalse(englishKeys.isEmpty)
+        for (tag, code) in cases {
+            L.start(preferred: [tag])
+            XCTAssertEqual(L.lang.code, code, tag)
+            XCTAssertEqual(Set(L.lang.strings.keys), englishKeys, tag)
+        }
+        L.start(preferred: [])
+        XCTAssertEqual(L.lang.code, "en")
+    }
+
     /// Persian and Urdu letters that Tajawal lacks are all in Vazirmatn, in every weight.
     func testPersianFontHasPersianAndUrduLetters() {
         Nunito.register()

@@ -147,6 +147,13 @@ class LangTest {
         assertEquals("bn", L.pick(listOf("bn-BD"), all).first)
         assertEquals("fa", L.pick(listOf("fa-IR"), all).first)
         assertEquals("hi", L.pick(listOf("hi-IN"), all).first)
+        assertEquals("es", L.pick(listOf("es-CU"), all).first)
+        assertEquals("es", L.pick(listOf("es-419"), all).first)
+        assertEquals("bn", L.pick(listOf("bn-IN"), all).first)
+        assertEquals("fa", L.pick(listOf("fa-AF"), all).first)
+        assertEquals("ur", L.pick(listOf("ur-Arab-PK"), all).first)
+        assertEquals("en", L.pick(listOf("de-DE"), all).first)
+        assertEquals("en", L.pick(emptyList(), all).first)
     }
 
     @Test fun missingWordsFallBackToEnglishUsingEnglishPluralRule() {
