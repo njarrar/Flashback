@@ -11,6 +11,8 @@ struct Strings: Sendable {
     var rtl = false
     /// Written in Arabic script: the app switches to an Arabic font and drops tight letter spacing.
     var arabicScript = false
+    /// The font for this language when it is not the usual one ("vazirmatn" for Persian and Urdu).
+    var font = ""
     var strings: [String: String] = [:]
     var plurals: [String: [String: String]] = [:]
 
@@ -40,6 +42,7 @@ private final class LangReader: NSObject, XMLParserDelegate {
             result.name = attributes["name"] ?? ""
             result.rtl = attributes["dir"] == "rtl"
             result.arabicScript = attributes["script"] == "arabic"
+            result.font = attributes["font"] ?? ""
         case "string": key = attributes["name"]; text = ""
         case "plurals":
             if let p = attributes["name"], !p.isEmpty {

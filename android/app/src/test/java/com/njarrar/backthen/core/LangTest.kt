@@ -26,7 +26,7 @@ class LangTest {
     @AfterTest fun reset() = L.use(en, en, Locale.ENGLISH)
 
     @Test fun shipsEveryLanguage() {
-        assertEquals(listOf("ar", "en", "es", "fr", "pt", "zh"), LangFiles.codes)
+        assertEquals(listOf("ar", "bn", "en", "es", "fa", "fr", "hi", "pt", "ur", "zh"), LangFiles.codes)
     }
 
     @Test fun everyLanguageHasEveryWordWithTheSameSlots() {
@@ -54,9 +54,15 @@ class LangTest {
         assertTrue(ar.rtl)
         assertTrue(ar.arabicScript)
         assertEquals("العربية", ar.name)
-        for (code in listOf("en", "fr", "es", "pt", "zh")) {
+        for (code in listOf("en", "fr", "es", "pt", "zh", "hi", "bn")) {
             val lang = LangFiles.load(code)
             assertTrue(!lang.rtl && !lang.arabicScript, "$code should be left to right")
+        }
+        // Persian and Urdu are right to left in Arabic script, with Vazirmatn for their extra letters.
+        for (code in listOf("fa", "ur")) {
+            val lang = LangFiles.load(code)
+            assertTrue(lang.rtl && lang.arabicScript, "$code should be right to left in Arabic script")
+            assertEquals("vazirmatn", lang.font, code)
         }
         // Every plural form Arabic uses is there.
         for (key in en.plurals.keys - "ago_years") {
@@ -120,6 +126,27 @@ class LangTest {
         assertEquals("今天", L.s("tab_today"))
         // Chinese has one plural form: every key has "other" and nothing else.
         for ((key, forms) in LangFiles.load("zh").plurals) assertEquals(setOf("other"), forms.keys, key)
+    }
+
+    @Test fun urduBengaliPersianHindi() {
+        L.use(en, LangFiles.load("ur"), Locale.forLanguageTag("ur-PK"))
+        assertEquals("1 تصویر", L.p("photos", 1))
+        assertEquals("3 تصاویر", L.p("photos", 3))
+        assertEquals("آج", L.s("tab_today"))
+        L.use(en, LangFiles.load("fa"), Locale.forLanguageTag("fa-IR"))
+        // Persian uses "one" for 0 and 1.
+        assertEquals("one", pluralForm(0, "fa"))
+        assertEquals("امروز", L.s("tab_today"))
+        L.use(en, LangFiles.load("hi"), Locale.forLanguageTag("hi-IN"))
+        assertEquals("4 साल", L.p("years", 4))
+        assertEquals("आज", L.s("tab_today"))
+        L.use(en, LangFiles.load("bn"), Locale.forLanguageTag("bn-BD"))
+        assertEquals("আজ", L.s("tab_today"))
+        val all = LangFiles.codes
+        assertEquals("ur", L.pick(listOf("ur-PK"), all).first)
+        assertEquals("bn", L.pick(listOf("bn-BD"), all).first)
+        assertEquals("fa", L.pick(listOf("fa-IR"), all).first)
+        assertEquals("hi", L.pick(listOf("hi-IN"), all).first)
     }
 
     @Test fun missingWordsFallBackToEnglishUsingEnglishPluralRule() {

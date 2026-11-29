@@ -158,6 +158,10 @@ CLDR_REQUIRED = {
     "fr": {"one", "other"},
     "pt": {"one", "other"},
     "zh": {"other"},
+    "fa": {"one", "other"},
+    "ur": {"one", "other"},
+    "hi": {"one", "other"},
+    "bn": {"one", "other"},
 }
 
 for code, (s_map, p_map) in parsed_langs.items():

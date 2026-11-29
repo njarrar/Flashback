@@ -443,7 +443,7 @@ fun SettingsSheet(
             HorizontalDivider(color = p.line)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 T(L.s("licenses"), size = 13, weight = FontWeight.Bold, muted = true)
-                T("GeoNames (CC BY 4.0) · Nunito & Tajawal (SIL OFL)", size = 12, muted = true)
+                T("GeoNames (CC BY 4.0) · Nunito, Tajawal & Vazirmatn (SIL OFL)", size = 12, muted = true)
             }
         }
     }

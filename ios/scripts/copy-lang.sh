@@ -19,7 +19,7 @@ done
 
 if [ "${WRAPPER_EXTENSION:-}" = "app" ]; then
   cp "$SRCROOT/../places/cities.tsv" "$dst/"
-  for lic in NUNITO_OFL.txt TAJAWAL_OFL.txt; do
+  for lic in NUNITO_OFL.txt TAJAWAL_OFL.txt VAZIRMATN_OFL.txt; do
     if [ -f "$SRCROOT/../design/$lic" ]; then
       cp "$SRCROOT/../design/$lic" "$dst/"
     fi

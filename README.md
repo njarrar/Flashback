@@ -124,6 +124,26 @@ rather than take shots without real photos.
   that grows with the system text size; a large top app bar and navigation bar on
   Android. Light and dark mode.
 
+## What's new in 1.30
+
+Four new languages, for Pakistan, Bangladesh, Iran and India.
+
+- **Urdu, Bengali, Persian and Hindi.** Both apps now speak `lang/ur.xml` (Urdu, as in
+  Pakistan), `lang/bn.xml` (Bengali, as in Bangladesh), `lang/fa.xml` (Persian, as in
+  Iran) and `lang/hi.xml` (Hindi), ten languages in all. Urdu and Persian read right to
+  left, like Arabic. Dates stay on the Gregorian calendar, and digits follow the phone,
+  so Persian and Bengali get their own digits.
+- **A font for Persian and Urdu.** Tajawal lacks letters these languages use (such as
+  پ گ ک ی ے ں ہ), so they use Vazirmatn (SIL Open Font License) in the app, the widget
+  and reels. Hindi and Bengali use the phone's own fonts.
+- **Google Play in four more languages.** Store text, release notes, screenshots and a
+  feature graphic in Urdu, Bengali, Persian and Hindi, plus Latin American Spanish
+  (`es-419`, for Cuba and the rest of Latin America) with the Spanish text. The App
+  Store listing files are ready too; the App Store review workflow skips a language
+  App Store Connect does not take.
+- **Release checks** cover the four new languages: plural forms, the on-phone tests, and
+  every screen on the emulator and simulator sweeps.
+
 ## What's new in 1.29
 
 Android fixes for a crash and a freeze that Google Play reported. iPhone is unchanged.
@@ -742,8 +762,9 @@ share it.
 ## Languages
 
 Every word the apps show lives in one XML file per language in [`lang/`](lang):
-`en.xml`, `fr.xml`, `es.xml`, `ar.xml`, `pt.xml` (Portuguese, as in Brazil) and
-`zh.xml` (simplified Chinese). Both apps read the same files. Android
+`en.xml`, `fr.xml`, `es.xml`, `ar.xml`, `pt.xml` (Portuguese, as in Brazil),
+`zh.xml` (simplified Chinese), `ur.xml` (Urdu), `bn.xml` (Bengali), `fa.xml` (Persian)
+and `hi.xml` (Hindi). Both apps read the same files. Android
 packs the folder as app assets; on iPhone a build step copies it into the app.
 
 ```xml
@@ -767,7 +788,8 @@ plural, the same on both apps.
 
 1. Copy `lang/en.xml` to `lang/<code>.xml`, such as `de.xml` or `pt-BR.xml`.
 2. Set `name`, `dir="rtl"` for a right to left language, and `script="arabic"` for
-   one written in Arabic script (Persian, Urdu).
+   one written in Arabic script. Arabic script uses Tajawal; add `font="vazirmatn"`
+   when the language has letters Tajawal lacks (Persian, Urdu).
 3. Translate the text between the tags, keeping the `{slots}`. Give each plural the
    forms the language uses (`zero`, `one`, `two`, `few`, `many`, `other`).
 4. On Android, add `android/app/src/main/res/values-<code>/strings.xml` with the
@@ -842,7 +864,7 @@ android/app/src/main/java/com/njarrar/backthen/
   data/      MediaStore, reminders, saved state
   ui/        Compose screens
   widget/    the home screen widget
-design/      the source design (open "On This Day.dc.html") and the Nunito and Tajawal font licenses
+design/      the source design (open "On This Day.dc.html") and the Nunito, Tajawal and Vazirmatn font licenses
 ```
 
 Debug builds accept a `scene` launch argument (`today`, `calendar`, `viewer`,

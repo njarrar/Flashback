@@ -28,4 +28,4 @@ Regional differences
 None. The app works the same in all regions. The interface is in English, French, Spanish, Arabic, Portuguese and simplified Chinese (with right to left layout in Arabic), and follows the phone's language. Dates always use the Gregorian calendar.
 
 Regulated industry or third-party material
-Not applicable. The app is not in a regulated industry and shows no third-party content. It only shows the user's own photos from their own library. The bundled city list (GeoNames) is used under the CC BY 4.0 license, and the bundled fonts (Nunito and Tajawal) under the SIL Open Font License.
+Not applicable. The app is not in a regulated industry and shows no third-party content. It only shows the user's own photos from their own library. The bundled city list (GeoNames) is used under the CC BY 4.0 license, and the bundled fonts (Nunito, Tajawal and Vazirmatn) under the SIL Open Font License.

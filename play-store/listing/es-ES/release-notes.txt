@@ -1,1 +1,1 @@
-Corrige un cierre al abrir la app desde el recordatorio diario y un bloqueo que veían algunos teléfonos mientras el widget cargaba una foto.
+Flashback ahora habla urdu, bengalí, persa e hindi, con diseño de derecha a izquierda en urdu y persa.

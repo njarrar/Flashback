@@ -32,7 +32,19 @@ CAPTIONS = {
            "Amplie, curta, compartilhe", "Seus melhores momentos, por perto", "Crie álbuns e compartilhe"],
     "zh": ["每一年的今天", "今天的照片，按年份排列", "选一天，回顾过去",
            "放大、收藏、分享", "美好时刻，近在眼前", "创建相簿并分享"],
+    "ur": ["ہر سال، اسی دن", "آج کی تصاویر، سال بہ سال", "کوئی بھی دن چنیں اور یاد کریں",
+           "زوم کریں، دل دیں، شیئر کریں", "آپ کے بہترین لمحے، قریب ہی", "البم بنائیں اور شیئر کریں"],
+    "bn": ["প্রতি বছর, এই দিনে", "আজকের ছবি, বছর ধরে", "যেকোনো দিন বেছে ফিরে দেখুন",
+           "জুম করুন, হার্ট দিন, শেয়ার করুন", "আপনার সেরা মুহূর্ত, হাতের কাছে", "অ্যালবাম বানান, শেয়ার করুন"],
+    "fa": ["هر سال، در همین روز", "عکس‌های امروز، سال به سال", "هر روزی را انتخاب کنید و مرور کنید",
+           "بزرگ کنید، قلب بدهید، بفرستید", "بهترین لحظه‌هایتان، همین نزدیکی", "آلبوم بسازید و بفرستید"],
+    "hi": ["हर साल, इसी दिन", "आज की फ़ोटो, साल दर साल", "कोई भी दिन चुनें, यादें देखें",
+           "ज़ूम करें, दिल दें, शेयर करें", "आपके सबसे अच्छे पल, पास ही", "एल्बम बनाएँ और शेयर करें"],
 }
+# Right to left languages, all in Arabic script.
+RTL = {"ar", "fa", "ur"}
+# Bengali and Hindi come from the system Noto fonts (apt package fonts-noto-core).
+NOTO = pathlib.Path("/usr/share/fonts/truetype/noto")
 
 
 def cjk(name, size):
@@ -49,14 +61,20 @@ def cjk(name, size):
 def font(lang, size):
     if lang == "zh":
         return cjk("Bold", size)
-    name = "tajawal_extrabold.ttf" if lang == "ar" else "nunito_extrabold.ttf"
+    if lang == "bn":
+        return ImageFont.truetype(str(NOTO / "NotoSansBengali-Bold.ttf"), size)
+    if lang == "hi":
+        return ImageFont.truetype(str(NOTO / "NotoSansDevanagari-Bold.ttf"), size)
+    # Persian and Urdu letters are missing from Tajawal, so they use Vazirmatn like the app.
+    name = {"ar": "tajawal_extrabold.ttf", "fa": "vazirmatn_extrabold.ttf",
+            "ur": "vazirmatn_extrabold.ttf"}.get(lang, "nunito_extrabold.ttf")
     return ImageFont.truetype(str(FONTS / name), size)
 
 
 def wrap(draw, text, f, width, lang):
     """One line if it fits, else two lines of about the same width. Chinese has no
     spaces, so it can break between any two characters."""
-    kw = {"direction": "rtl"} if lang == "ar" else {}
+    kw = {"direction": "rtl", "language": lang} if lang in RTL else {}
     if draw.textlength(text, font=f, **kw) <= width:
         return [text]
     cjk = any("\u4e00" <= c <= "\u9fff" for c in text)
@@ -69,12 +87,12 @@ def wrap(draw, text, f, width, lang):
 def frame(shot, caption, lang, scene=""):
     canvas = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(canvas)
-    rtl = lang == "ar"
+    rtl = lang in RTL
     f = font(lang, 80)
     lines = wrap(draw, caption, f, W - 140, lang)
     y = 170 if len(lines) == 1 else 110
     for line in lines:
-        kw = {"direction": "rtl", "language": "ar"} if rtl else {}
+        kw = {"direction": "rtl", "language": lang} if rtl else {}
         tw = draw.textlength(line, font=f, **kw)
         draw.text(((W - tw) / 2, y), line, font=f, fill=INK, **kw)
         y += 104

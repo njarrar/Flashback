@@ -108,12 +108,13 @@ App, Free. Tick the declarations.
 
 - **App name, short description, full description:** copy from
   `listing/en-US/`. Then **Manage translations > Add your own translations** for
-  French (France) `fr-FR`, Spanish (Spain) `es-ES`, Arabic `ar`, Portuguese (Brazil)
-  `pt-BR` and Chinese (simplified) `zh-CN`, and paste each
-  folder's text.
+  French (France) `fr-FR`, Spanish (Spain) `es-ES`, Spanish (Latin America) `es-419`,
+  Arabic `ar`, Portuguese (Brazil) `pt-BR`, Chinese (simplified) `zh-CN`, Urdu `ur`,
+  Bengali (Bangladesh) `bn-BD`, Persian `fa` and Hindi (India) `hi-IN`, and paste each
+  folder's text. The Play Store workflow sends all of them for you.
 - **App icon:** `graphics/icon-512.png`
 - **Feature graphic:** `graphics/en/feature-graphic.png` (and the `fr`, `es`, `ar`,
-  `pt`, `zh` ones for each translation)
+  `pt`, `zh`, `ur`, `bn`, `fa`, `hi` ones for each translation)
 - **Phone screenshots:** all six from `screenshots/en/` (and each language's
   folder for its translation). They are 1080 x 1920, which Play asks for.
 - **Promo video:** Play takes only a YouTube link. Upload `flashback-ad-30s-<lang>.mp4`

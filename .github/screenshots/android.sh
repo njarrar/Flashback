@@ -30,12 +30,12 @@ shoot() {
 }
 set_clock_format() {
   case "$1" in
-    fr|es|pt|zh) adb shell settings put system time_12_24 24 || true ;;
+    fr|es|pt|zh|fa) adb shell settings put system time_12_24 24 || true ;;
     *) adb shell settings put system time_12_24 12 || true ;;
   esac
 }
 # Languages to shoot. English files have no prefix, others start with the code (ar-today).
-# The Play Store workflow sets LANGS="en fr es ar pt zh". Debug builds take the language as a
+# The Play Store workflow sets LANGS="en fr es ar pt zh ur bn fa hi". Debug builds take the language as a
 # launch extra. Capture Step 1 Welcome BEFORE granting READ_MEDIA_IMAGES so onboarding does
 # not auto-skip to Step 2 ("One reminder a day").
 LANGS=${LANGS:-en ar}
