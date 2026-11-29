@@ -110,6 +110,23 @@ enum Nunito {
         }
     }
 
+    /// The Arabic script font: Vazirmatn for Persian and Urdu (it has their extra letters, which
+    /// Tajawal lacks), Tajawal for Arabic.
+    static func arabicName(for weight: Font.Weight, font: String = L.lang.font) -> String {
+        font == "vazirmatn" ? vazirmatnName(for: weight) : tajawalName(for: weight)
+    }
+
+    static func vazirmatnName(for weight: Font.Weight) -> String {
+        switch weight {
+        case .medium: "Vazirmatn-Medium"
+        case .semibold: "Vazirmatn-SemiBold"
+        case .bold: "Vazirmatn-Bold"
+        case .heavy: "Vazirmatn-ExtraBold"
+        case .black: "Vazirmatn-Black"
+        default: "Vazirmatn-Regular"
+        }
+    }
+
     /// Tajawal has no SemiBold, so SemiBold uses Bold: Arabic needs the extra weight to read at small sizes.
     static func tajawalName(for weight: Font.Weight) -> String {
         switch weight {
@@ -124,7 +141,7 @@ enum Nunito {
     /// Creates and caches a `UIFont` with a `CTFontDescriptor` cascade list pairing `Nunito` <-> `Tajawal`,
     /// so mixed Latin/Arabic strings keep matching weight and metrics in either script.
     static func cascadedUIFont(size: CGFloat, weight: Font.Weight = .regular, arabic: Bool = L.lang.arabicScript) -> UIFont? {
-        let primary = arabic ? tajawalName(for: weight) : nunitoName(for: weight)
+        let primary = arabic ? arabicName(for: weight) : nunitoName(for: weight)
         let key = "\(primary)-\(Int((size * 2).rounded()))"
         cacheLock.lock()
         if let hit = fontCache[key] {
@@ -133,7 +150,7 @@ enum Nunito {
         }
         cacheLock.unlock()
 
-        let fallback = arabic ? nunitoName(for: weight) : tajawalName(for: weight)
+        let fallback = arabic ? nunitoName(for: weight) : arabicName(for: weight)
         guard UIFont(name: primary, size: size) != nil else { return nil }
         let fallbackDesc = CTFontDescriptorCreateWithNameAndSize(fallback as CFString, size)
         let attrs: [CFString: Any] = [
@@ -156,7 +173,7 @@ extension Font {
     /// When `maxSize` is supplied, scales via cached `CTFontDescriptor` + `UIFontMetrics` up to `maxSize`.
     static func nunito(_ size: CGFloat, _ weight: Font.Weight = .regular, fixed: Bool = false, maxSize: CGFloat? = nil) -> Font {
         let arabic = L.lang.arabicScript
-        let name = arabic ? Nunito.tajawalName(for: weight) : Nunito.nunitoName(for: weight)
+        let name = arabic ? Nunito.arabicName(for: weight) : Nunito.nunitoName(for: weight)
         if fixed {
             if let base = Nunito.cascadedUIFont(size: size, weight: weight, arabic: arabic) {
                 return Font(base as CTFont)

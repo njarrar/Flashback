@@ -153,8 +153,25 @@ private val TajawalFamily = FontFamily(
     Font(R.font.tajawal_black, FontWeight.Black),
 )
 
-/** The app font: Nunito, or Tajawal for languages in Arabic script, since Nunito has no Arabic letters. */
-val Nunito: FontFamily get() = if (L.lang.arabicScript) TajawalFamily else NunitoFamily
+/** Vazirmatn has the extra letters Persian and Urdu use (پ چ گ ک ی ے ں ہ), which Tajawal lacks. */
+private val VazirmatnFamily = FontFamily(
+    Font(R.font.vazirmatn_regular, FontWeight.Normal),
+    Font(R.font.vazirmatn_medium, FontWeight.Medium),
+    Font(R.font.vazirmatn_semibold, FontWeight.SemiBold),
+    Font(R.font.vazirmatn_bold, FontWeight.Bold),
+    Font(R.font.vazirmatn_extrabold, FontWeight.ExtraBold),
+    Font(R.font.vazirmatn_black, FontWeight.Black),
+)
+
+/**
+ * The app font: Nunito, or Tajawal for Arabic, since Nunito has no Arabic letters. Persian and
+ * Urdu use Vazirmatn. Bengali and Hindi letters come from the phone's own fonts.
+ */
+val Nunito: FontFamily get() = when {
+    L.lang.font == "vazirmatn" -> VazirmatnFamily
+    L.lang.arabicScript -> TajawalFamily
+    else -> NunitoFamily
+}
 
 /** Tight tracking for big titles. Arabic letters join, so they keep normal spacing. */
 fun tightSpacing(size: Number): Double = if (L.lang.arabicScript) 0.0 else size.toDouble() * -0.03

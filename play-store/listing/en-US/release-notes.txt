@@ -1,1 +1,1 @@
-Fixes a crash when you open the app from the daily reminder, and a freeze some phones saw while the home screen widget loaded a photo.
+Flashback now speaks Urdu, Bengali, Persian and Hindi, with right to left layout in Urdu and Persian.

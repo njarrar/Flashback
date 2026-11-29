@@ -516,17 +516,25 @@ final class ReelRenderer: @unchecked Sendable {
         }
         fontLock.unlock()
 
+        // Persian and Urdu need Vazirmatn's extra letters; Arabic uses Tajawal.
+        let vazirmatn = L.lang.font == "vazirmatn"
+        let arabicFont = (
+            black: vazirmatn ? "Vazirmatn-Black" : "Tajawal-Black",
+            heavy: vazirmatn ? "Vazirmatn-ExtraBold" : "Tajawal-ExtraBold",
+            bold: vazirmatn ? "Vazirmatn-Bold" : "Tajawal-Bold",
+            semibold: vazirmatn ? "Vazirmatn-SemiBold" : "Tajawal-Bold"
+        )
         let primary: String
         let fallback: String
         switch (weight, arabic) {
-        case (.black, false): primary = "Nunito-Black"; fallback = "Tajawal-Black"
-        case (.heavy, false): primary = "Nunito-ExtraBold"; fallback = "Tajawal-ExtraBold"
-        case (.bold, false): primary = "Nunito-Bold"; fallback = "Tajawal-Bold"
-        case (.semibold, false): primary = "Nunito-SemiBold"; fallback = "Tajawal-Bold"
-        case (.black, true): primary = "Tajawal-Black"; fallback = "Nunito-Black"
-        case (.heavy, true): primary = "Tajawal-ExtraBold"; fallback = "Nunito-ExtraBold"
-        case (.bold, true): primary = "Tajawal-Bold"; fallback = "Nunito-Bold"
-        case (.semibold, true): primary = "Tajawal-Bold"; fallback = "Nunito-SemiBold"
+        case (.black, false): primary = "Nunito-Black"; fallback = arabicFont.black
+        case (.heavy, false): primary = "Nunito-ExtraBold"; fallback = arabicFont.heavy
+        case (.bold, false): primary = "Nunito-Bold"; fallback = arabicFont.bold
+        case (.semibold, false): primary = "Nunito-SemiBold"; fallback = arabicFont.semibold
+        case (.black, true): primary = arabicFont.black; fallback = "Nunito-Black"
+        case (.heavy, true): primary = arabicFont.heavy; fallback = "Nunito-ExtraBold"
+        case (.bold, true): primary = arabicFont.bold; fallback = "Nunito-Bold"
+        case (.semibold, true): primary = arabicFont.semibold; fallback = "Nunito-SemiBold"
         }
         let made: UIFont
         if UIFont(name: primary, size: size) != nil {

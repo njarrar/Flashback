@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hindi. Left to right, in Devanagari, which the app draws with the phone's own font.
+     Hindi uses "one" for 0 and 1. -->
+<language name="हिन्दी" dir="ltr" script="devanagari">
+
+    <!-- Shared -->
+    <string name="app_name">Flashback</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="close">बंद करें</string>
+    <string name="create">बनाएँ</string>
+    <string name="save">सहेजें</string>
+    <string name="not_now">अभी नहीं</string>
+    <string name="share">शेयर करें</string>
+    <string name="more">और</string>
+    <string name="options">विकल्प</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="loading">लोड हो रहा है</string>
+    <string name="today">आज</string>
+    <string name="photo">फ़ोटो</string>
+
+    <plurals name="photos">
+        <item quantity="one">{n} फ़ोटो</item>
+        <item quantity="other">{n} फ़ोटो</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">{n} साल</item>
+        <item quantity="other">{n} साल</item>
+    </plurals>
+    <plurals name="skipped_days">
+        <item quantity="one">बिना फ़ोटो वाला {n} दिन छोड़ा गया</item>
+        <item quantity="other">बिना फ़ोटो वाले {n} दिन छोड़े गए</item>
+    </plurals>
+    <plurals name="trips">
+        <item quantity="one">{n} यात्रा</item>
+        <item quantity="other">{n} यात्राएँ</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">{n} दिन</item>
+        <item quantity="other">{n} दिन</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="one">{n} एल्बम</item>
+        <item quantity="other">{n} एल्बम</item>
+    </plurals>
+    <plurals name="ago_years">
+        <item quantity="one">{n} साल पहले</item>
+        <item quantity="other">{n} साल पहले</item>
+    </plurals>
+    <string name="ago_this_year">इसी साल, कुछ समय पहले</string>
+    <string name="photos_from_years">{years} में {photos}</string>
+    <string name="weekday_photos">{weekday}, {photos}</string>
+    <string name="ago_weekday">{ago} · {weekday}</string>
+    <string name="ago_weekday_photos">{ago} · {weekday}, {photos}</string>
+    <string name="photo_from">{date} की फ़ोटो</string>
+    <string name="favorite_photo_from">{date} की पसंदीदा फ़ोटो</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">आज</string>
+    <string name="tab_favorites">पसंदीदा</string>
+    <string name="tab_albums">एल्बम</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">देखिए यह दिन हर साल कैसा था।</string>
+    <string name="welcome_body">Flashback पिछले सालों में आज की तारीख़ पर ली गई आपकी फ़ोटो ढूँढता है और उन्हें साल के हिसाब से लगाता है।</string>
+    <string name="welcome_denied">फ़ोटो की अनुमति के बिना दिखाने को कुछ नहीं है। आप बाद में सेटिंग्स में अनुमति दे सकते हैं।</string>
+    <string name="show_my_photos">मेरी फ़ोटो दिखाएँ</string>
+    <string name="privacy_line">आपकी फ़ोटो इसी फ़ोन पर रहती हैं।</string>
+
+    <!-- Daily reminder, on the welcome screen and in the notification -->
+    <string name="reminder_title_years">{day} की {years} की फ़ोटो हैं</string>
+    <string name="reminder_title_any">{day} की पिछले सालों की फ़ोटो हैं</string>
+    <string name="reminder_body_oldest">सबसे पुरानी {year} की है। देखने के लिए टैप करें।</string>
+    <string name="reminder_body">पीछे देखने के लिए टैप करें।</string>
+    <string name="reminder_onboarding_title">दिन में एक रिमाइंडर</string>
+    <string name="reminder_onboarding_body">सिर्फ़ उन दिनों जिनमें पिछले सालों की फ़ोटो हों। समय आप बाद में बदल सकते हैं।</string>
+    <string name="turn_on_reminder">रिमाइंडर चालू करें</string>
+
+    <!-- Today -->
+    <string name="today_loading">आपकी लाइब्रेरी देखी जा रही है…</string>
+    <string name="today_none">इस तारीख़ की कोई फ़ोटो नहीं</string>
+    <string name="pick_another_day">दूसरा दिन चुनें</string>
+    <string name="layout_cards">साल के कार्ड</string>
+    <string name="place_card_range">{trips}, {first} से {last} तक। {photos}।</string>
+    <string name="place_card_one">{trips}, {first}। {photos}।</string>
+    <string name="place_been_before">आप पहले भी {city} जा चुके हैं</string>
+    <string name="trips_photos">{trips} · {photos}</string>
+    <string name="days_photos">{days}, {photos}</string>
+    <string name="see_city">{city} देखें</string>
+    <string name="places_title">जहाँ आप बार-बार जाते हैं</string>
+    <string name="places_note">जब आप ऐसे शहर में होते हैं जहाँ पहले जा चुके हैं, तो आज टैब पिछली यात्राओं की फ़ोटो दिखाता है। आपकी लोकेशन इसी फ़ोन पर रहती है। शहरों की सूची GeoNames (CC BY 4.0) से।</string>
+    <string name="places_ask_title">जहाँ आप फिर जाते हैं, वहाँ की फ़ोटो दिखाएँ?</string>
+    <string name="places_ask_body">जब आप ऐसे शहर जाते हैं जहाँ पहले जा चुके हैं, तो Flashback पिछली बार की फ़ोटो दिखाता है।</string>
+    <string name="places_ask_private">सिर्फ़ शहर, जो इसी फ़ोन पर पता किया जाता है। कहीं कुछ नहीं भेजा जाता।</string>
+    <string name="places_ask_open_only">सिर्फ़ तब जाँचा जाता है जब ऐप खुला हो।</string>
+    <string name="places_ask_settings">कभी भी सेटिंग्स में बंद करें।</string>
+    <string name="turn_on">चालू करें</string>
+    <string name="toast_location_off">जगहें देखने के लिए लोकेशन की अनुमति दें</string>
+    <string name="ios_location_permission">Flashback आपका शहर पता करता है ताकि वहाँ की पिछली यात्राओं की फ़ोटो दिखा सके। आपकी लोकेशन इसी iPhone पर रहती है।</string>
+    <string name="previous_day_photos">फ़ोटो वाला पिछला दिन</string>
+    <string name="next_day_photos">फ़ोटो वाला अगला दिन</string>
+    <string name="back_to_today">आज पर लौटें</string>
+    <string name="select">चुनें</string>
+    <string name="select_hint">चुनने के लिए फ़ोटो पर टैप करें</string>
+    <string name="n_selected">{photos} चुनी गईं</string>
+    <string name="album">एल्बम</string>
+    <string name="share_year">{year} शेयर करें</string>
+    <string name="empty_no_sources_title">कोई फ़ोटो जुड़ी नहीं है</string>
+    <string name="empty_title">{day} की अभी कोई फ़ोटो नहीं</string>
+    <string name="empty_no_sources_ios">पिछले सालों में यह दिन देखने के लिए Flashback को Apple Photos इस्तेमाल करने दें।</string>
+    <string name="empty_no_sources_android">पिछले सालों में यह दिन देखने के लिए Flashback को फ़ोन की फ़ोटो इस्तेमाल करने दें।</string>
+    <string name="empty_nearby">आपने पिछले सालों में इस तारीख़ पर फ़ोटो नहीं ली। आस-पास के इन दिनों में कुछ हैं।</string>
+    <string name="empty_none">आपने पिछले सालों में इस तारीख़ पर फ़ोटो नहीं ली।</string>
+    <string name="connect_photos">फ़ोटो जोड़ें</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">पिछला महीना</string>
+    <string name="next_month">अगला महीना</string>
+    <string name="day_no_photos">{day}, कोई फ़ोटो नहीं</string>
+    <string name="day_photos_from">{day}, {years} में {photos}</string>
+
+    <!-- Photo viewer -->
+    <string name="favorite">पसंदीदा</string>
+    <string name="favorite_short">पसंदीदा</string>
+    <string name="unfavorite">पसंदीदा से हटाएँ</string>
+    <string name="add_to_album">एल्बम में जोड़ें</string>
+    <string name="photo_n_of">{total} में से फ़ोटो {n}</string>
+    <string name="n_of_total">{total} में से {n}</string>
+
+    <!-- Favorites -->
+    <string name="favorites_none">अभी कुछ सहेजा नहीं गया</string>
+    <string name="favorites_empty_title">अभी कोई पसंदीदा नहीं</string>
+    <string name="favorites_empty_body">कोई भी फ़ोटो खोलें और दिल पर टैप करें। वह यहाँ रहेगी, चाहे किसी भी दिन की हो।</string>
+
+    <!-- Albums -->
+    <string name="new_album">नया</string>
+    <string name="albums_empty_title">अभी कोई एल्बम नहीं</string>
+    <string name="albums_empty_body">आज टैब में चुनें पर टैप करें, कुछ फ़ोटो चुनें, फिर एल्बम पर टैप करें।</string>
+    <string name="album_made">{photos} · {date} को बना</string>
+    <string name="share_album">एल्बम शेयर करें</string>
+    <string name="save_to_photos">Photos में सहेजें</string>
+    <string name="save_to_gallery">गैलरी में सहेजें</string>
+    <string name="rename">नाम बदलें</string>
+    <string name="rename_album">एल्बम का नाम बदलें</string>
+    <string name="album_name">एल्बम का नाम</string>
+    <string name="delete_album">एल्बम मिटाएँ</string>
+    <string name="delete_album_confirm">"{name}" मिटाएँ?</string>
+    <string name="delete_album_note">फ़ोटो आपकी लाइब्रेरी में रहेंगी।</string>
+    <string name="new_album_name">नए एल्बम का नाम</string>
+    <string name="album_name_example">जैसे शहर में पतझड़</string>
+    <string name="add_to_existing">या किसी मौजूदा एल्बम में जोड़ें</string>
+    <string name="add_to_named">{name} में जोड़ें</string>
+
+    <!-- Settings -->
+    <string name="photo_sources">फ़ोटो के स्रोत</string>
+    <string name="phone_photos">इस फ़ोन की फ़ोटो</string>
+    <string name="connected">जुड़ा है</string>
+    <string name="not_connected">जुड़ा नहीं</string>
+    <string name="daily_reminder">रोज़ का रिमाइंडर</string>
+    <string name="change_reminder_time">रिमाइंडर का समय बदलें</string>
+    <string name="reminder_settings_note">सिर्फ़ उन दिनों जिनमें पिछले सालों की फ़ोटो हों। बदलने के लिए समय पर टैप करें।</string>
+
+    <!-- Hidden dates, layout and the share sheet -->
+    <string name="you_hid_date">आपने यह तारीख़ छिपाई है</string>
+    <string name="hide_date">तारीख़ छिपाएँ</string>
+    <string name="hide_day">{day} छिपाएँ</string>
+    <string name="show_day_again">{day} फिर दिखाएँ</string>
+    <string name="hidden_note">छिपी तारीख़ें अपने आप या रिमाइंडर में नहीं आतीं।</string>
+    <string name="hidden_dates">छिपी तारीख़ें</string>
+    <string name="show">दिखाएँ</string>
+    <string name="day_is_hidden">{day} छिपा है</string>
+    <string name="hidden_body">यह अपने आप या रिमाइंडर में नहीं आएगा।</string>
+    <string name="show_it_again">फिर दिखाएँ</string>
+    <string name="toast_day_hidden">{day} छिपाया गया</string>
+    <string name="toast_day_shown">{day} फिर दिखाया गया</string>
+    <string name="layout">लेआउट</string>
+    <string name="layout_all_years">सभी साल</string>
+    <string name="layout_one_year">एक बार में एक साल</string>
+    <string name="newest">सबसे नई</string>
+    <string name="oldest">सबसे पुरानी</string>
+    <string name="save_copies_photos">Photos के एक एल्बम में सहेजें</string>
+    <string name="save_copies_gallery">कॉपी Pictures में सहेजें</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="toast_reminder_set">रोज़ का रिमाइंडर {time} के लिए लगा</string>
+    <string name="toast_apple_connected">Apple Photos जुड़ गया</string>
+    <string name="toast_notifications_off">सेटिंग्स में सूचनाएँ बंद हैं</string>
+    <string name="toast_allow_access">सेटिंग्स में फ़ोटो की अनुमति दें</string>
+    <string name="toast_favorited">पसंदीदा में जोड़ा गया</string>
+    <string name="toast_unfavorited">पसंदीदा से हटाया गया</string>
+    <string name="toast_album_created">एल्बम बन गया</string>
+    <string name="toast_added_to">{name} में जोड़ा गया</string>
+    <string name="toast_allow_save">सहेजने के लिए फ़ोटो की अनुमति दें</string>
+    <string name="toast_saved_photos">Photos में सहेजा गया</string>
+    <string name="toast_saved_gallery">Pictures/Flashback में सहेजा गया</string>
+    <string name="toast_save_failed">एल्बम सहेजा नहीं जा सका</string>
+
+    <!-- iPhone photo access prompts -->
+    <string name="ios_photos_permission">Flashback पिछले सालों में इस दिन ली गई आपकी फ़ोटो दिखाता है।</string>
+    <string name="ios_photos_add_permission">आपके कहने पर Flashback आपके एल्बम और रील Photos में सहेजता है।</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">आज के दिन</string>
+    <string name="widget_description">पिछले किसी साल में इसी दिन की एक फ़ोटो</string>
+    <string name="widget_empty">इस दिन की अभी कोई फ़ोटो नहीं</string>
+    <string name="widget_open_app">इस दिन की फ़ोटो देखने के लिए Flashback खोलें</string>
+
+    <!-- Sample albums for the README screenshots -->
+    <string name="demo_album_fall">पतझड़ के वीकेंड</string>
+    <string name="demo_album_garden">दादी का बगीचा</string>
+
+    <!-- Reels: a short video of picked photos, each stamped with its date -->
+    <string name="reel">रील</string>
+    <string name="make_reel">रील बनाएँ</string>
+    <string name="reel_title">नई रील</string>
+    <string name="reel_preview">रील प्रीव्यू</string>
+    <string name="reel_play">चलाएँ</string>
+    <string name="reel_pause">रोकें</string>
+    <string name="reel_tab_stamp">तारीख़ की मुहर</string>
+    <string name="reel_tab_transition">ट्रांज़िशन</string>
+    <string name="reel_look_year">बड़ा साल</string>
+    <string name="reel_look_film">फ़िल्म तारीख़</string>
+    <string name="reel_look_clean">सादा</string>
+    <string name="reel_move_fade">फ़ेड</string>
+    <string name="reel_move_slide">स्लाइड</string>
+    <string name="reel_move_zoom">ज़ूम</string>
+    <string name="reel_move_flash">फ़्लैश</string>
+    <string name="reel_move_fade_note">एक फ़ोटो धीरे से अगली में घुल जाती है।</string>
+    <string name="reel_move_slide_note">फ़ोटो किनारे से अंदर आती हैं।</string>
+    <string name="reel_move_zoom_note">पुरानी फ़ोटो बड़ी होकर धुंधली होती है और अगली अपनी जगह आती है।</string>
+    <string name="reel_move_flash_note">फ़ोटो के बीच कैमरे की तेज़ सफ़ेद चमक।</string>
+    <string name="reel_order">क्रम</string>
+    <string name="reel_newest_first">पहले सबसे नई</string>
+    <string name="reel_oldest_first">पहले सबसे पुरानी</string>
+    <string name="reel_speed">रफ़्तार</string>
+    <string name="reel_speed_fast">तेज़</string>
+    <string name="reel_speed_normal">सामान्य</string>
+    <string name="reel_speed_slow">धीमी</string>
+    <string name="reel_size">आकार</string>
+    <string name="reel_photo">फ़ोटो</string>
+    <string name="reel_whole">पूरी</string>
+    <string name="reel_fill">भरें</string>
+    <string name="reel_end_card">आख़िरी कार्ड</string>
+    <string name="reel_on">चालू</string>
+    <string name="reel_off">बंद</string>
+    <string name="reel_years_range">{years} · {from} से {to} तक</string>
+    <string name="reel_making">आपकी रील बन रही है</string>
+    <string name="reel_making_note">आपके फ़ोन पर बनी। आपकी फ़ोटो कभी बाहर नहीं जातीं।</string>
+    <string name="reel_failed">रील नहीं बन सकी। फिर कोशिश करें।</string>
+    <string name="reel_need_two">रील के लिए दो या ज़्यादा फ़ोटो चुनें</string>
+    <plurals name="reel_too_many">
+        <item quantity="one">एक रील में ज़्यादा से ज़्यादा {n} फ़ोटो आती है</item>
+        <item quantity="other">एक रील में ज़्यादा से ज़्यादा {n} फ़ोटो आती हैं, इसलिए पहली {n} ली जाती हैं</item>
+    </plurals>
+    <string name="reel_save">सहेजें</string>
+    <string name="toast_reel_saved">Movies/Flashback में सहेजा गया</string>
+
+    <!-- Accessibility, permissions, selection, albums, places, reels and info -->
+    <string name="open_settings">सेटिंग्स खोलें</string>
+    <string name="limited_access">सीमित अनुमति</string>
+    <string name="limited_access_note">सिर्फ़ आपकी चुनी फ़ोटो दिख रही हैं। कभी भी और जोड़ें।</string>
+    <string name="manage_photos">बदलें</string>
+    <string name="select_all">सब चुनें</string>
+    <string name="clear_selection">हटाएँ</string>
+    <string name="select_year">साल चुनें</string>
+    <string name="deselect_year">चुनाव हटाएँ</string>
+    <string name="undo">वापस लें</string>
+    <string name="photo_unavailable">फ़ोटो उपलब्ध नहीं</string>
+    <string name="retry">फिर कोशिश करें</string>
+    <string name="loading_hd">पूरी फ़ोटो लोड हो रही है…</string>
+    <string name="remove_from_album">एल्बम से हटाएँ</string>
+    <string name="already_in_album">पहले से {name} में है</string>
+    <string name="album_empty">इस एल्बम में अभी कोई फ़ोटो नहीं।</string>
+    <string name="album_deleted">{name} मिटाया गया</string>
+    <string name="home_city">घर का शहर</string>
+    <string name="change">बदलें</string>
+    <string name="places_scanning">आपकी फ़ोटो देखी जा रही हैं…</string>
+    <string name="reel_reduce_motion_note">मोशन कम करें चालू है, इसलिए फ़्लैश की जगह हल्का फ़ेड है।</string>
+    <string name="reel_playing">चल रही है</string>
+    <string name="reel_paused">रुकी है</string>
+    <string name="day_upcoming">{day}, आने वाला</string>
+    <string name="share_failed">शेयर शीट नहीं खुल सकी।</string>
+    <string name="info">जानकारी</string>
+    <string name="show_this_day">यह दिन दिखाएँ</string>
+    <string name="licenses">ओपन सोर्स लाइसेंस</string>
+</language>

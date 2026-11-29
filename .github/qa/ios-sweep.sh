@@ -31,7 +31,7 @@ fresh() {
   cp /tmp/photos/*.jpg "$DATA/Library/Application Support/samples/"
 }
 apple_lang() { case $1 in zh) echo zh-Hans;; pt) echo pt-BR;; *) echo "$1";; esac; }
-apple_locale() { case $1 in ar) echo ar_SA;; zh) echo zh_CN;; pt) echo pt_BR;; fr) echo fr_FR;; es) echo es_ES;; *) echo en_US;; esac; }
+apple_locale() { case $1 in ar) echo ar_SA;; zh) echo zh_CN;; pt) echo pt_BR;; fr) echo fr_FR;; es) echo es_ES;; ur) echo ur_PK;; bn) echo bn_BD;; fa) echo fa_IR;; hi) echo hi_IN;; *) echo en_US;; esac; }
 shot() {
   xcrun simctl io "$DEVICE" screenshot "$OUT/$1.png"
 }

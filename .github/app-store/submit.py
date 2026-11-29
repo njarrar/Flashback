@@ -239,11 +239,16 @@ def add_languages(app, version):
         want_name = text(folder, "name.txt")
         want_sub = text(folder, "subtitle.txt")
         if folder.name not in by_locale:
-            call("POST", "/v1/appInfoLocalizations", {"data": {
+            # The App Store takes fewer languages than the app speaks (no Persian), so a
+            # language it refuses is skipped and the app still ships in it.
+            if call("POST", "/v1/appInfoLocalizations", {"data": {
                 "type": "appInfoLocalizations",
                 "attributes": {"locale": folder.name, "name": want_name,
                                "subtitle": want_sub, "privacyPolicyUrl": en.get("privacyPolicyUrl")},
-                "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}}}})
+                "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}}}},
+                    soft=True) is None:
+                print(f"The App Store does not take {folder.name}, so it has no store page there.")
+                continue
             print(f"Added {folder.name} name and subtitle.")
         else:
             existing = by_locale[folder.name]
@@ -266,9 +271,12 @@ def add_languages(app, version):
                           "keywords": text(folder, "keywords.txt"), "supportUrl": en.get("supportUrl")}
             if en.get("marketingUrl"):
                 attributes["marketingUrl"] = en["marketingUrl"]
-            call("POST", "/v1/appStoreVersionLocalizations", {"data": {
+            if call("POST", "/v1/appStoreVersionLocalizations", {"data": {
                 "type": "appStoreVersionLocalizations", "attributes": attributes,
-                "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}})
+                "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}},
+                    soft=True) is None:
+                print(f"The App Store does not take {folder.name}, so it has no store page there.")
+                continue
             print(f"Added {folder.name} store page.")
 
 

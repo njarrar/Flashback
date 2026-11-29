@@ -20,7 +20,7 @@ PRIVATE BY DESIGN
 • Nothing is uploaded, tracked or sold. Flashback itself never goes online. If you use iCloud Photos, Apple may download a photo from iCloud when you open it.
 
 MADE FOR EVERYONE
-• English, French, Spanish, Arabic, Portuguese and Chinese (simplified), with full right to left layout in Arabic.
+• English, French, Spanish, Arabic, Portuguese, Chinese (simplified), Urdu, Bengali, Persian and Hindi, with full right to left layout in Arabic, Urdu and Persian.
 • Light and dark mode.
 • Large text and screen reader support.
 

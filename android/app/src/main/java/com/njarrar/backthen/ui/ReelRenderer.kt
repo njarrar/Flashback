@@ -53,13 +53,14 @@ class ReelCard(photo: Photo, now: LocalDate = LocalDate.now()) {
 /** The app font, as plain Android typefaces for drawing on a canvas. */
 class ReelFonts(private val ctx: Context) {
     private val arabic = L.lang.arabicScript
-    private fun font(nunito: Int, tajawal: Int, fallback: Int) =
-        runCatching { ResourcesCompat.getFont(ctx, if (arabic) tajawal else nunito) }.getOrNull()
+    private val vazirmatn = L.lang.font == "vazirmatn"
+    private fun font(nunito: Int, tajawal: Int, vazir: Int, fallback: Int) =
+        runCatching { ResourcesCompat.getFont(ctx, if (vazirmatn) vazir else if (arabic) tajawal else nunito) }.getOrNull()
             ?: Typeface.create(Typeface.DEFAULT, fallback)
-    val black = font(R.font.nunito_black, R.font.tajawal_black, Typeface.BOLD)
-    val heavy = font(R.font.nunito_extrabold, R.font.tajawal_extrabold, Typeface.BOLD)
-    val bold = font(R.font.nunito_bold, R.font.tajawal_bold, Typeface.BOLD)
-    val semibold = font(R.font.nunito_semibold, R.font.tajawal_bold, Typeface.NORMAL)
+    val black = font(R.font.nunito_black, R.font.tajawal_black, R.font.vazirmatn_black, Typeface.BOLD)
+    val heavy = font(R.font.nunito_extrabold, R.font.tajawal_extrabold, R.font.vazirmatn_extrabold, Typeface.BOLD)
+    val bold = font(R.font.nunito_bold, R.font.tajawal_bold, R.font.vazirmatn_bold, Typeface.BOLD)
+    val semibold = font(R.font.nunito_semibold, R.font.tajawal_bold, R.font.vazirmatn_semibold, Typeface.NORMAL)
     val icon: Bitmap? = runCatching { BitmapFactory.decodeResource(ctx.resources, R.drawable.reel_icon) }.getOrNull()
 }
 

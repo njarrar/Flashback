@@ -1,1 +1,1 @@
-Corrige um travamento ao abrir o app pelo lembrete diário e um congelamento que alguns celulares tinham enquanto o widget carregava uma foto.
+O Flashback agora fala urdu, bengali, persa e hindi, com layout da direita para a esquerda em urdu e persa.

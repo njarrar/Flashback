@@ -22,9 +22,9 @@ final class LangTests: XCTestCase {
     }
 
     func testAppShipsEveryLanguage() {
-        XCTAssertEqual(Set(L.available), ["ar", "en", "es", "fr", "pt", "zh"])
+        XCTAssertEqual(Set(L.available), ["ar", "bn", "en", "es", "fa", "fr", "hi", "pt", "ur", "zh"])
         // The build step makes an .lproj folder per language, which is what tells iOS the app speaks it.
-        for code in ["ar", "en", "es", "fr", "pt", "zh-Hans", "zh-Hant"] {
+        for code in ["ar", "bn", "en", "es", "fa", "fr", "hi", "pt", "ur", "zh-Hans", "zh-Hant"] {
             XCTAssertTrue(Bundle.main.localizations.contains(code), "no \(code).lproj in the app")
         }
     }
@@ -47,7 +47,7 @@ final class LangTests: XCTestCase {
                 XCTAssertNotNil(mine["other"], "\(code) \(key) has no 'other' form")
                 let required: [String] = switch code {
                 case "ar": key == "ago_years" ? ["one", "two", "few", "many", "other"] : ["zero", "one", "two", "few", "many", "other"]
-                case "es", "fr", "pt": ["one", "other"]
+                case "es", "fr", "pt", "ur", "bn", "fa", "hi": ["one", "other"]
                 case "zh": ["other"]
                 default: ["other"]
                 }
@@ -130,6 +130,49 @@ final class LangTests: XCTestCase {
         XCTAssertEqual(MonthDay(month: 9, day: 16).label, "10月16日")
         XCTAssertEqual(L.pick(preferred: ["zh-Hans-CN"], available: L.available).code, "zh")
         XCTAssertEqual(L.pick(preferred: ["pt-BR"], available: L.available).code, "pt")
+    }
+
+    func testUrduBengaliPersianHindi() throws {
+        L.use(try load("ur"), locale: Locale(identifier: "ur_PK"))
+        XCTAssertEqual(L.p("photos", 1), "1 تصویر")
+        XCTAssertEqual(L.p("photos", 3), "3 تصاویر")
+        XCTAssertEqual(L.s("tab_today"), "آج")
+        L.use(try load("fa"), locale: Locale(identifier: "fa_IR@numbers=arabext"))
+        // Persian uses "one" for 0 and 1, and Persian digits.
+        XCTAssertEqual(pluralForm(0, language: "fa"), "one")
+        XCTAssertEqual(L.p("ago_years", 3), "۳ سال پیش")
+        XCTAssertEqual(L.num(2021), "۲۰۲۱")
+        L.use(try load("hi"), locale: Locale(identifier: "hi_IN"))
+        XCTAssertEqual(L.p("years", 4), "4 साल")
+        XCTAssertEqual(L.s("tab_today"), "आज")
+        L.use(try load("bn"), locale: Locale(identifier: "bn_BD"))
+        XCTAssertEqual(L.s("tab_today"), "আজ")
+        for code in ["ur", "fa"] {
+            let lang = try load(code)
+            XCTAssertTrue(lang.rtl && lang.arabicScript, "\(code) should be right to left in Arabic script")
+            XCTAssertEqual(lang.font, "vazirmatn", "\(code) needs Vazirmatn")
+        }
+        for code in ["hi", "bn"] {
+            let lang = try load(code)
+            XCTAssertFalse(lang.rtl || lang.arabicScript, "\(code) should be left to right")
+        }
+        XCTAssertEqual(L.pick(preferred: ["ur-PK"], available: L.available).code, "ur")
+        XCTAssertEqual(L.pick(preferred: ["bn-BD"], available: L.available).code, "bn")
+        XCTAssertEqual(L.pick(preferred: ["fa-IR"], available: L.available).code, "fa")
+        XCTAssertEqual(L.pick(preferred: ["hi-IN"], available: L.available).code, "hi")
+    }
+
+    /// Persian and Urdu letters that Tajawal lacks are all in Vazirmatn, in every weight.
+    func testPersianFontHasPersianAndUrduLetters() {
+        Nunito.register()
+        for name in ["Vazirmatn-Regular", "Vazirmatn-Medium", "Vazirmatn-SemiBold", "Vazirmatn-Bold", "Vazirmatn-ExtraBold", "Vazirmatn-Black"] {
+            let font = UIFont(name: name, size: 16)
+            XCTAssertNotNil(font, "\(name) is not in the app")
+            guard let font else { continue }
+            let chars = Array("پچژگکیےٹڈڑںہھ ۲۰۲۱".utf16)
+            var glyphs = [CGGlyph](repeating: 0, count: chars.count)
+            XCTAssertTrue(CTFontGetGlyphsForCharacters(font as CTFont, chars, &glyphs, chars.count), "\(name) lacks Persian or Urdu letters")
+        }
     }
 
     func testMissingWordsFallBackToEnglish() {

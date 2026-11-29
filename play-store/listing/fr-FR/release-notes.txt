@@ -1,1 +1,1 @@
-Corrige un plantage à l'ouverture de l'app depuis le rappel quotidien, et un blocage sur certains téléphones pendant que le widget chargeait une photo.
+Flashback parle maintenant ourdou, bengali, persan et hindi, avec une mise en page de droite à gauche en ourdou et en persan.

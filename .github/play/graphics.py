@@ -21,7 +21,13 @@ TAGLINES = {
     "ar": "صورك في مثل هذا اليوم، كل عام",
     "pt": "Suas fotos deste dia, todo ano",
     "zh": "每一年的今天，你的照片",
+    "ur": "اس دن کی آپ کی تصاویر، ہر سال",
+    "bn": "এই দিনের আপনার ছবি, প্রতি বছর",
+    "fa": "عکس‌های شما از همین روز، هر سال",
+    "hi": "इस दिन की आपकी फ़ोटो, हर साल",
 }
+RTL = {"ar", "fa", "ur"}
+NOTO = pathlib.Path("/usr/share/fonts/truetype/noto")
 
 
 def foreground(size):
@@ -67,7 +73,7 @@ def wrap(draw, text, f, width, kw):
 def feature(out, lang):
     W, H = 1024, 500
     img = Image.new("RGBA", (W, H), BLUE + (255,))
-    rtl = lang == "ar"
+    rtl = lang in RTL
     # Soft circles for depth.
     deco = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(deco)
@@ -79,9 +85,17 @@ def feature(out, lang):
     img.alpha_composite(art, (cx - 235, 250 - 235))
 
     draw = ImageDraw.Draw(img)
-    kw = {"direction": "rtl", "language": "ar"} if rtl else {}
+    kw = {"direction": "rtl", "language": lang} if rtl else {}
     title_f = font("nunito_black.ttf", 96)
-    tag_f = cjk("Bold", 44) if lang == "zh" else font("tajawal_bold.ttf" if rtl else "nunito_bold.ttf", 44)
+    if lang == "zh":
+        tag_f = cjk("Bold", 44)
+    elif lang in ("bn", "hi"):
+        script = "Bengali" if lang == "bn" else "Devanagari"
+        tag_f = ImageFont.truetype(str(NOTO / f"NotoSans{script}-Bold.ttf"), 44)
+    else:
+        # Persian and Urdu letters are missing from Tajawal, so they use Vazirmatn like the app.
+        name = {"ar": "tajawal_bold.ttf", "fa": "vazirmatn_bold.ttf", "ur": "vazirmatn_bold.ttf"}
+        tag_f = font(name.get(lang, "nunito_bold.ttf"), 44)
     x0, width = (430, 540) if rtl else (64, 520)
     lines = wrap(draw, TAGLINES[lang], tag_f, width, kw)
     block = 110 + 58 * len(lines)

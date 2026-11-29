@@ -13,8 +13,8 @@ android {
         applicationId = "com.njarrar.backthen"
         minSdk = 26
         targetSdk = 36
-        versionCode = 30
-        versionName = "1.29.0"
+        versionCode = 31
+        versionName = "1.30.0"
         resourceConfigurations += listOf("en", "ar", "es", "fr", "pt", "zh")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

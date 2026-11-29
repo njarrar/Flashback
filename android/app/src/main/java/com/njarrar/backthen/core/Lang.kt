@@ -22,6 +22,8 @@ class Strings(
     val rtl: Boolean = false,
     /** Written in Arabic script: the app switches to an Arabic font and drops tight letter spacing. */
     val arabicScript: Boolean = false,
+    /** The font for this language when it is not the usual one ("vazirmatn" for Persian and Urdu). */
+    val font: String = "",
     val strings: Map<String, String> = emptyMap(),
     val plurals: Map<String, Map<String, String>> = emptyMap(),
 ) {
@@ -45,6 +47,7 @@ class Strings(
                 name = root.getAttribute("name"),
                 rtl = root.getAttribute("dir") == "rtl",
                 arabicScript = root.getAttribute("script") == "arabic",
+                font = root.getAttribute("font"),
                 strings = children(root, "string").associate { it.getAttribute("name") to it.textContent },
                 plurals = children(root, "plurals").associate { p ->
                     p.getAttribute("name") to children(p, "item").associate { it.getAttribute("quantity") to it.textContent }

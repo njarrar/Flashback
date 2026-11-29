@@ -62,7 +62,7 @@ class OnPhoneTextTest {
         (english.strings.keys + english.plurals.keys).any { it.contains('_') && text.contains(it) }
 
     @Test fun everyLanguageFileLoadsOnThePhone() {
-        assertEquals(listOf("ar", "en", "es", "fr", "pt", "zh"), codes)
+        assertEquals(listOf("ar", "bn", "en", "es", "fa", "fr", "hi", "pt", "ur", "zh"), codes)
         assertTrue("en.xml read as empty", english.strings.size > 100)
         for (code in codes) {
             startLanguage(ctx, only = code)

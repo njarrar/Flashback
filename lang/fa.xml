@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Persian (Farsi). Right to left, in Arabic script, with the Vazirmatn font because
+     Tajawal lacks Persian letters. Persian uses "one" for 0 and 1, and the noun stays
+     singular after a number, so both forms read the same. -->
+<language name="فارسی" dir="rtl" script="arabic" font="vazirmatn">
+
+    <!-- Shared -->
+    <string name="app_name">Flashback</string>
+    <string name="cancel">لغو</string>
+    <string name="close">بستن</string>
+    <string name="create">ساختن</string>
+    <string name="save">ذخیره</string>
+    <string name="not_now">حالا نه</string>
+    <string name="share">اشتراک‌گذاری</string>
+    <string name="more">بیشتر</string>
+    <string name="options">گزینه‌ها</string>
+    <string name="settings">تنظیمات</string>
+    <string name="loading">در حال بارگذاری</string>
+    <string name="today">امروز</string>
+    <string name="photo">عکس</string>
+
+    <plurals name="photos">
+        <item quantity="one">{n} عکس</item>
+        <item quantity="other">{n} عکس</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">{n} سال</item>
+        <item quantity="other">{n} سال</item>
+    </plurals>
+    <plurals name="skipped_days">
+        <item quantity="one">{n} روز بدون عکس رد شد</item>
+        <item quantity="other">{n} روز بدون عکس رد شد</item>
+    </plurals>
+    <plurals name="trips">
+        <item quantity="one">{n} سفر</item>
+        <item quantity="other">{n} سفر</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">{n} روز</item>
+        <item quantity="other">{n} روز</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="one">{n} آلبوم</item>
+        <item quantity="other">{n} آلبوم</item>
+    </plurals>
+    <plurals name="ago_years">
+        <item quantity="one">{n} سال پیش</item>
+        <item quantity="other">{n} سال پیش</item>
+    </plurals>
+    <string name="ago_this_year">پیش‌تر در همین سال</string>
+    <string name="photos_from_years">{photos} در {years}</string>
+    <string name="weekday_photos">{weekday}، {photos}</string>
+    <string name="ago_weekday">{ago} · {weekday}</string>
+    <string name="ago_weekday_photos">{ago} · {weekday}، {photos}</string>
+    <string name="photo_from">عکس از {date}</string>
+    <string name="favorite_photo_from">عکس محبوب از {date}</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">امروز</string>
+    <string name="tab_favorites">محبوب‌ها</string>
+    <string name="tab_albums">آلبوم‌ها</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">ببینید این روز در هر سال چه شکلی بود.</string>
+    <string name="welcome_body">Flashback عکس‌هایی را که در سال‌های گذشته در تاریخ امروز گرفته‌اید پیدا می‌کند و بر اساس سال مرتب می‌کند.</string>
+    <string name="welcome_denied">بدون دسترسی به عکس‌ها چیزی برای نمایش نیست. می‌توانید بعداً در تنظیمات اجازه دهید.</string>
+    <string name="show_my_photos">عکس‌هایم را نشان بده</string>
+    <string name="privacy_line">عکس‌هایتان روی همین گوشی می‌مانند.</string>
+
+    <!-- Daily reminder, on the welcome screen and in the notification -->
+    <string name="reminder_title_years">{day} عکس‌هایی از {years} دارد</string>
+    <string name="reminder_title_any">{day} عکس‌هایی از سال‌های گذشته دارد</string>
+    <string name="reminder_body_oldest">قدیمی‌ترینش از {year} است. برای مرور ضربه بزنید.</string>
+    <string name="reminder_body">برای مرور گذشته ضربه بزنید.</string>
+    <string name="reminder_onboarding_title">روزی یک یادآوری</string>
+    <string name="reminder_onboarding_body">فقط در روزهایی که از سال‌های گذشته عکس دارند. ساعتش را بعداً می‌توانید عوض کنید.</string>
+    <string name="turn_on_reminder">روشن کردن یادآوری</string>
+
+    <!-- Today -->
+    <string name="today_loading">در حال گشتن در عکس‌های شما…</string>
+    <string name="today_none">در این تاریخ عکسی نیست</string>
+    <string name="pick_another_day">روز دیگری انتخاب کنید</string>
+    <string name="layout_cards">کارت‌های سال</string>
+    <string name="place_card_range">{trips}، از {first} تا {last}. {photos}.</string>
+    <string name="place_card_one">{trips}، {first}. {photos}.</string>
+    <string name="place_been_before">قبلاً به {city} آمده‌اید</string>
+    <string name="trips_photos">{trips} · {photos}</string>
+    <string name="days_photos">{days}، {photos}</string>
+    <string name="see_city">دیدن {city}</string>
+    <string name="places_title">جاهایی که دوباره به آن‌ها سر می‌زنید</string>
+    <string name="places_note">وقتی در شهری هستید که قبلاً به آن رفته‌اید، «امروز» عکس‌های سفرهای قبلی‌تان را نشان می‌دهد. موقعیت شما روی همین گوشی می‌ماند. فهرست شهرها از GeoNames (CC BY 4.0).</string>
+    <string name="places_ask_title">عکس‌های جاهایی که دوباره می‌روید نشان داده شود؟</string>
+    <string name="places_ask_body">وقتی به شهری می‌روید که قبلاً آنجا بوده‌اید، Flashback عکس‌های دفعهٔ قبل را نشان می‌دهد.</string>
+    <string name="places_ask_private">فقط شهر، که روی همین گوشی پیدا می‌شود. چیزی به جایی فرستاده نمی‌شود.</string>
+    <string name="places_ask_open_only">فقط وقتی برنامه باز است بررسی می‌شود.</string>
+    <string name="places_ask_settings">هر وقت خواستید در تنظیمات خاموشش کنید.</string>
+    <string name="turn_on">روشن کردن</string>
+    <string name="toast_location_off">برای دیدن مکان‌ها اجازهٔ موقعیت مکانی بدهید</string>
+    <string name="ios_location_permission">Flashback شهری را که در آن هستید پیدا می‌کند تا عکس‌های سفرهای قبلی‌تان به آنجا را نشان دهد. موقعیت شما روی همین آیفون می‌ماند.</string>
+    <string name="previous_day_photos">روز قبلی با عکس</string>
+    <string name="next_day_photos">روز بعدی با عکس</string>
+    <string name="back_to_today">برگشت به امروز</string>
+    <string name="select">انتخاب</string>
+    <string name="select_hint">برای انتخاب روی عکس‌ها ضربه بزنید</string>
+    <string name="n_selected">{photos} انتخاب شد</string>
+    <string name="album">آلبوم</string>
+    <string name="share_year">اشتراک‌گذاری {year}</string>
+    <string name="empty_no_sources_title">هیچ عکسی وصل نیست</string>
+    <string name="empty_title">هنوز چیزی از {day} نیست</string>
+    <string name="empty_no_sources_ios">به Flashback اجازه دهید از Apple Photos استفاده کند تا این روز را در سال‌های گذشته ببینید.</string>
+    <string name="empty_no_sources_android">به Flashback اجازه دهید از عکس‌های گوشی‌تان استفاده کند تا این روز را در سال‌های گذشته ببینید.</string>
+    <string name="empty_nearby">در سال‌های گذشته در این تاریخ عکسی نگرفته‌اید. این روزهای نزدیک عکس دارند.</string>
+    <string name="empty_none">در سال‌های گذشته در این تاریخ عکسی نگرفته‌اید.</string>
+    <string name="connect_photos">وصل کردن عکس‌ها</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">ماه قبل</string>
+    <string name="next_month">ماه بعد</string>
+    <string name="day_no_photos">{day}، بدون عکس</string>
+    <string name="day_photos_from">{day}، {photos} در {years}</string>
+
+    <!-- Photo viewer -->
+    <string name="favorite">محبوب</string>
+    <string name="favorite_short">محبوب</string>
+    <string name="unfavorite">حذف از محبوب‌ها</string>
+    <string name="add_to_album">افزودن به آلبوم</string>
+    <string name="photo_n_of">عکس {n} از {total}</string>
+    <string name="n_of_total">{n} از {total}</string>
+
+    <!-- Favorites -->
+    <string name="favorites_none">هنوز چیزی ذخیره نشده</string>
+    <string name="favorites_empty_title">هنوز محبوبی ندارید</string>
+    <string name="favorites_empty_body">هر عکسی را باز کنید و روی قلب ضربه بزنید. اینجا می‌ماند، از هر روزی که باشد.</string>
+
+    <!-- Albums -->
+    <string name="new_album">جدید</string>
+    <string name="albums_empty_title">هنوز آلبومی ندارید</string>
+    <string name="albums_empty_body">در «امروز» روی «انتخاب» ضربه بزنید، چند عکس بردارید، بعد روی «آلبوم» ضربه بزنید.</string>
+    <string name="album_made">{photos} · ساخته‌شده در {date}</string>
+    <string name="share_album">اشتراک‌گذاری آلبوم</string>
+    <string name="save_to_photos">ذخیره در Photos</string>
+    <string name="save_to_gallery">ذخیره در گالری</string>
+    <string name="rename">تغییر نام</string>
+    <string name="rename_album">تغییر نام آلبوم</string>
+    <string name="album_name">نام آلبوم</string>
+    <string name="delete_album">حذف آلبوم</string>
+    <string name="delete_album_confirm">«{name}» حذف شود؟</string>
+    <string name="delete_album_note">عکس‌ها در کتابخانهٔ شما می‌مانند.</string>
+    <string name="new_album_name">نام آلبوم جدید</string>
+    <string name="album_name_example">مثلاً پاییز در شهر</string>
+    <string name="add_to_existing">یا به یک آلبوم موجود اضافه کنید</string>
+    <string name="add_to_named">افزودن به {name}</string>
+
+    <!-- Settings -->
+    <string name="photo_sources">منبع عکس‌ها</string>
+    <string name="phone_photos">عکس‌های این گوشی</string>
+    <string name="connected">وصل است</string>
+    <string name="not_connected">وصل نیست</string>
+    <string name="daily_reminder">یادآوری روزانه</string>
+    <string name="change_reminder_time">تغییر ساعت یادآوری</string>
+    <string name="reminder_settings_note">فقط در روزهایی که از سال‌های گذشته عکس دارند. برای تغییر، روی ساعت ضربه بزنید.</string>
+
+    <!-- Hidden dates, layout and the share sheet -->
+    <string name="you_hid_date">این تاریخ را پنهان کرده‌اید</string>
+    <string name="hide_date">پنهان کردن تاریخ</string>
+    <string name="hide_day">پنهان کردن {day}</string>
+    <string name="show_day_again">نمایش دوبارهٔ {day}</string>
+    <string name="hidden_note">تاریخ‌های پنهان خودبه‌خود یا در یادآوری‌ها نمی‌آیند.</string>
+    <string name="hidden_dates">تاریخ‌های پنهان</string>
+    <string name="show">نمایش</string>
+    <string name="day_is_hidden">{day} پنهان است</string>
+    <string name="hidden_body">خودبه‌خود یا در یادآوری‌ها نمی‌آید.</string>
+    <string name="show_it_again">دوباره نشانش بده</string>
+    <string name="toast_day_hidden">{day} پنهان شد</string>
+    <string name="toast_day_shown">{day} دوباره نمایش داده شد</string>
+    <string name="layout">چیدمان</string>
+    <string name="layout_all_years">همهٔ سال‌ها</string>
+    <string name="layout_one_year">هر بار یک سال</string>
+    <string name="newest">جدیدترین</string>
+    <string name="oldest">قدیمی‌ترین</string>
+    <string name="save_copies_photos">ذخیره در یک آلبوم در Photos</string>
+    <string name="save_copies_gallery">ذخیرهٔ نسخه‌ها در Pictures</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="toast_reminder_set">یادآوری روزانه برای {time} تنظیم شد</string>
+    <string name="toast_apple_connected">Apple Photos وصل شد</string>
+    <string name="toast_notifications_off">اعلان‌ها در تنظیمات خاموش است</string>
+    <string name="toast_allow_access">در تنظیمات اجازهٔ دسترسی به عکس‌ها را بدهید</string>
+    <string name="toast_favorited">به محبوب‌ها اضافه شد</string>
+    <string name="toast_unfavorited">از محبوب‌ها حذف شد</string>
+    <string name="toast_album_created">آلبوم ساخته شد</string>
+    <string name="toast_added_to">به {name} اضافه شد</string>
+    <string name="toast_allow_save">برای ذخیره، اجازهٔ دسترسی به عکس‌ها را بدهید</string>
+    <string name="toast_saved_photos">در Photos ذخیره شد</string>
+    <string name="toast_saved_gallery">در Pictures/Flashback ذخیره شد</string>
+    <string name="toast_save_failed">آلبوم ذخیره نشد</string>
+
+    <!-- iPhone photo access prompts -->
+    <string name="ios_photos_permission">Flashback عکس‌هایی را که در سال‌های گذشته در این روز گرفته‌اید نشان می‌دهد.</string>
+    <string name="ios_photos_add_permission">Flashback هر وقت بخواهید آلبوم‌ها و ریل‌هایتان را در Photos ذخیره می‌کند.</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">در چنین روزی</string>
+    <string name="widget_description">عکسی از همین روز در یکی از سال‌های گذشته</string>
+    <string name="widget_empty">هنوز عکسی از این روز نیست</string>
+    <string name="widget_open_app">برای دیدن عکس‌های این روز Flashback را باز کنید</string>
+
+    <!-- Sample albums for the README screenshots -->
+    <string name="demo_album_fall">آخر هفته‌های پاییز</string>
+    <string name="demo_album_garden">باغ مادربزرگ</string>
+
+    <!-- Reels: a short video of picked photos, each stamped with its date -->
+    <string name="reel">ریل</string>
+    <string name="make_reel">ساختن ریل</string>
+    <string name="reel_title">ریل جدید</string>
+    <string name="reel_preview">پیش‌نمایش ریل</string>
+    <string name="reel_play">پخش</string>
+    <string name="reel_pause">توقف</string>
+    <string name="reel_tab_stamp">مهر تاریخ</string>
+    <string name="reel_tab_transition">گذار</string>
+    <string name="reel_look_year">سال بزرگ</string>
+    <string name="reel_look_film">تاریخ فیلمی</string>
+    <string name="reel_look_clean">ساده</string>
+    <string name="reel_move_fade">محو</string>
+    <string name="reel_move_slide">کشویی</string>
+    <string name="reel_move_zoom">زوم</string>
+    <string name="reel_move_flash">فلاش</string>
+    <string name="reel_move_fade_note">هر عکس آرام در عکس بعدی محو می‌شود.</string>
+    <string name="reel_move_slide_note">عکس‌ها از کنار وارد می‌شوند.</string>
+    <string name="reel_move_zoom_note">عکس قبلی بزرگ و محو می‌شود و عکس بعدی جا می‌افتد.</string>
+    <string name="reel_move_flash_note">یک فلاش سفید و سریع دوربین بین عکس‌ها.</string>
+    <string name="reel_order">ترتیب</string>
+    <string name="reel_newest_first">اول جدیدترین</string>
+    <string name="reel_oldest_first">اول قدیمی‌ترین</string>
+    <string name="reel_speed">سرعت</string>
+    <string name="reel_speed_fast">تند</string>
+    <string name="reel_speed_normal">معمولی</string>
+    <string name="reel_speed_slow">کند</string>
+    <string name="reel_size">اندازه</string>
+    <string name="reel_photo">عکس</string>
+    <string name="reel_whole">کامل</string>
+    <string name="reel_fill">پر</string>
+    <string name="reel_end_card">کارت پایانی</string>
+    <string name="reel_on">روشن</string>
+    <string name="reel_off">خاموش</string>
+    <string name="reel_years_range">{years} · از {from} تا {to}</string>
+    <string name="reel_making">در حال ساختن ریل شما</string>
+    <string name="reel_making_note">روی گوشی شما ساخته می‌شود. عکس‌هایتان هرگز از آن بیرون نمی‌روند.</string>
+    <string name="reel_failed">ساختن ریل نشد. دوباره امتحان کنید.</string>
+    <string name="reel_need_two">برای ریل دو عکس یا بیشتر انتخاب کنید</string>
+    <plurals name="reel_too_many">
+        <item quantity="one">هر ریل حداکثر {n} عکس دارد</item>
+        <item quantity="other">هر ریل حداکثر {n} عکس دارد، پس {n} عکس اول را برمی‌دارد</item>
+    </plurals>
+    <string name="reel_save">ذخیره</string>
+    <string name="toast_reel_saved">در Movies/Flashback ذخیره شد</string>
+
+    <!-- Accessibility, permissions, selection, albums, places, reels and info -->
+    <string name="open_settings">باز کردن تنظیمات</string>
+    <string name="limited_access">دسترسی محدود</string>
+    <string name="limited_access_note">فقط عکس‌هایی که انتخاب کرده‌اید نشان داده می‌شوند. هر وقت خواستید بیشتر اضافه کنید.</string>
+    <string name="manage_photos">مدیریت</string>
+    <string name="select_all">انتخاب همه</string>
+    <string name="clear_selection">پاک کردن</string>
+    <string name="select_year">انتخاب سال</string>
+    <string name="deselect_year">لغو انتخاب</string>
+    <string name="undo">واگرد</string>
+    <string name="photo_unavailable">عکس در دسترس نیست</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="loading_hd">در حال بارگذاری عکس کامل…</string>
+    <string name="remove_from_album">حذف از آلبوم</string>
+    <string name="already_in_album">از قبل در {name} است</string>
+    <string name="album_empty">این آلبوم هنوز عکسی ندارد.</string>
+    <string name="album_deleted">{name} حذف شد</string>
+    <string name="home_city">شهر خانه</string>
+    <string name="change">تغییر</string>
+    <string name="places_scanning">در حال بررسی عکس‌ها…</string>
+    <string name="reel_reduce_motion_note">«کاهش حرکت» روشن است، پس فلاش با محو ملایم انجام می‌شود.</string>
+    <string name="reel_playing">در حال پخش</string>
+    <string name="reel_paused">متوقف</string>
+    <string name="day_upcoming">{day}، در پیش رو</string>
+    <string name="share_failed">صفحهٔ اشتراک‌گذاری باز نشد.</string>
+    <string name="info">اطلاعات</string>
+    <string name="show_this_day">نمایش این روز</string>
+    <string name="licenses">مجوزهای متن‌باز</string>
+</language>
