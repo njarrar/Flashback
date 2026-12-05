@@ -15,12 +15,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 ROOT = pathlib.Path(__file__).parents[2]
 FONTS = ROOT / "ios" / "BackThen" / "Fonts"
 # Folder in app-store/screenshots: (listing locale for the captions, raw shots to use).
-# The app has no German, Japanese, Korean or Russian yet, so those store pages show the
-# English app with headlines in their own language. A Traditional Chinese phone gets the
-# simplified Chinese app, so its page shows that.
 LOCALES = {"en": ("en-US", "en"), "fr": ("fr-FR", "fr"), "es": ("es-ES", "es"), "ar": ("ar-SA", "ar"),
-           "pt": ("pt-BR", "pt"), "zh": ("zh-Hans", "zh"), "de": ("de-DE", "en"), "ja": ("ja", "en"),
-           "ko": ("ko", "en"), "ru": ("ru", "en"), "zh-Hant": ("zh-Hant", "zh")}
+           "pt": ("pt-BR", "pt"), "zh": ("zh-Hans", "zh"), "de": ("de-DE", "de"), "ja": ("ja", "ja"),
+           "ko": ("ko", "ko"), "ru": ("ru", "ru"), "zh-Hant": ("zh-Hant", "zh-Hant"),
+           "tr": ("tr", "tr"), "it": ("it", "it"), "id": ("id", "id"), "vi": ("vi", "vi")}
 # Chinese, Japanese and Korean come from the system Noto Sans CJK (apt package fonts-noto-cjk).
 CJK_NAMES = {"zh": "Noto Sans CJK SC", "zh-Hant": "Noto Sans CJK TC", "ja": "Noto Sans CJK JP",
              "ko": "Noto Sans CJK KR"}
