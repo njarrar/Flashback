@@ -18,7 +18,12 @@ FONTS = ROOT / "ios" / "BackThen" / "Fonts"
 LOCALES = {"en": ("en-US", "en"), "fr": ("fr-FR", "fr"), "es": ("es-ES", "es"), "ar": ("ar-SA", "ar"),
            "pt": ("pt-BR", "pt"), "zh": ("zh-Hans", "zh"), "de": ("de-DE", "de"), "ja": ("ja", "ja"),
            "ko": ("ko", "ko"), "ru": ("ru", "ru"), "zh-Hant": ("zh-Hant", "zh-Hant"),
-           "tr": ("tr", "tr"), "it": ("it", "it"), "id": ("id", "id"), "vi": ("vi", "vi")}
+           "tr": ("tr", "tr"), "it": ("it", "it"), "id": ("id", "id"), "vi": ("vi", "vi"),
+           "ur": ("ur-PK", "ur"), "bn": ("bn-BD", "bn"), "hi": ("hi", "hi")}
+# Right to left, in Arabic script.
+RTL = {"ar", "ur"}
+# Bengali and Hindi come from the system Noto fonts (apt package fonts-noto-core).
+NOTO = pathlib.Path("/usr/share/fonts/truetype/noto")
 # Chinese, Japanese and Korean come from the system Noto Sans CJK (apt package fonts-noto-cjk).
 CJK_NAMES = {"zh": "Noto Sans CJK SC", "zh-Hant": "Noto Sans CJK TC", "ja": "Noto Sans CJK JP",
              "ko": "Noto Sans CJK KR"}
@@ -48,8 +53,14 @@ def cjk(lang, bold, size):
 def font(lang, bold, size):
     if lang in CJK_NAMES:
         return cjk(lang, bold, size)
+    if lang in ("bn", "hi"):
+        script = "Bengali" if lang == "bn" else "Devanagari"
+        return ImageFont.truetype(str(NOTO / f"NotoSans{script}-{'Bold' if bold else 'Regular'}.ttf"), size)
     if lang == "ar":
         name = "Tajawal-Black.ttf" if bold else "Tajawal-Medium.ttf"
+    elif lang == "ur":
+        # Tajawal lacks Urdu letters, so Urdu uses Vazirmatn like the app.
+        name = "Vazirmatn-Black.ttf" if bold else "Vazirmatn-Medium.ttf"
     else:
         name = "Nunito-Black.ttf" if bold else "Nunito-SemiBold.ttf"
     return ImageFont.truetype(str(FONTS / name), size)
@@ -143,8 +154,8 @@ def calendar_card(shot):
 
 
 def frame(raw, lang, head, sub):
-    rtl = lang == "ar"
-    kw = {"direction": "rtl", "language": "ar"} if rtl else {}
+    rtl = lang in RTL
+    kw = {"direction": "rtl", "language": lang} if rtl else {}
     im = backdrop()
     d = ImageDraw.Draw(im)
     size = 120

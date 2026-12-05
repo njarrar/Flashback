@@ -57,8 +57,8 @@ def search(raws, lang, head, sub):
     w, h = 3840, 2560
     im = backdrop(w, h)
     d = ImageDraw.Draw(im)
-    rtl = lang == "ar"
-    kw = {"direction": "rtl", "language": "ar"} if rtl else {}
+    rtl = lang in frame.RTL
+    kw = {"direction": "rtl", "language": lang} if rtl else {}
     text_w = 1700
     size = 230
     hf = frame.font(lang, True, size)

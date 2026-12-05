@@ -181,10 +181,10 @@ jobs:
           cp /tmp/photos/*.jpg "$DATA/Library/Application Support/samples/"
           APP=com.njarrar.backthen
           locale() { case $1 in en) echo en_US;; fr) echo fr_FR;; es) echo es_ES;; ar) echo ar_SA;; pt) echo pt_BR;; zh) echo zh_CN;;
-            de) echo de_DE;; ja) echo ja_JP;; ko) echo ko_KR;; ru) echo ru_RU;; zh-Hant) echo zh_TW;; tr) echo tr_TR;; it) echo it_IT;; id) echo id_ID;; vi) echo vi_VN;; esac; }
+            de) echo de_DE;; ja) echo ja_JP;; ko) echo ko_KR;; ru) echo ru_RU;; zh-Hant) echo zh_TW;; tr) echo tr_TR;; it) echo it_IT;; id) echo id_ID;; vi) echo vi_VN;; ur) echo ur_PK;; bn) echo bn_BD;; hi) echo hi_IN;; esac; }
           # The phone language: Portuguese as in Brazil, simplified Chinese.
           plang() { case $1 in pt) echo pt-BR;; zh) echo zh-Hans;; *) echo $1;; esac; }
-          LANGS="en fr es ar pt zh de ja ko ru zh-Hant tr it id vi"
+          LANGS="en fr es ar pt zh de ja ko ru zh-Hant tr it id vi ur bn hi"
           # The welcome screen only shows before a demo scene runs, so take it first in each language.
           for lang in $LANGS; do
             mkdir -p "shots/$lang"
@@ -232,7 +232,7 @@ jobs:
         run: |
           # Arabic needs Pillow's raqm layout, which loads FriBiDi from the system. Chinese
           # headlines use Noto Sans CJK.
-          sudo apt-get update -q && sudo apt-get install -y -q libfribidi0 fonts-noto-cjk
+          sudo apt-get update -q && sudo apt-get install -y -q libfribidi0 fonts-noto-cjk fonts-noto-core
           python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow
           /tmp/venv/bin/python .github/screenshots/frame.py /tmp/shots /tmp/framed
           # Header and search results images (iOS 27), in each store language.
