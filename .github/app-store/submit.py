@@ -342,7 +342,10 @@ def screenshots(version):
     the iPhone screenshots there. A language whose shots are already the same is left alone."""
     for loc in call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]:
         locale = loc["attributes"]["locale"]
-        files = sorted((SHOTS / locale.split("-")[0]).glob("*.png"))
+        # A folder for the exact locale (zh-Hant, ja) wins over one for the language (en for
+        # en-GB, en-AU and en-CA).
+        folder = SHOTS / locale if (SHOTS / locale).is_dir() else SHOTS / locale.split("-")[0]
+        files = sorted(folder.glob("*.png"))
         if not files:
             print(f"No screenshots for {locale} in the repo, so its screenshots stay.")
             continue

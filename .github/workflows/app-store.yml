@@ -3,8 +3,10 @@ name: App Store
 # Makes everything the App Store upload needs:
 #   a signed build, sent to App Store Connect (TestFlight) when the signing secrets are set
 #   app-store/screenshots/<lang>/   6.9" iPhone screenshots in English, French, Spanish, Arabic,
-#                                   Portuguese and Chinese,
+#                                   Portuguese and Chinese, plus German, Japanese, Korean, Russian
+#                                   and Traditional Chinese store pages (English or Chinese app),
 #                                   in a phone frame with a headline (.github/screenshots/frame.py)
+#   app-store/creative/<lang>/      header and search results images (.github/screenshots/creative.py)
 # Run it from the Actions tab (App Store, Run workflow). See app-store/README.md.
 # A push that changes this file only checks that the app still builds for a real iPhone
 # and takes fresh screenshots. Nothing goes to Apple.
@@ -231,17 +233,23 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q libfribidi0 fonts-noto-cjk
           python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow
           /tmp/venv/bin/python .github/screenshots/frame.py /tmp/shots /tmp/framed
+          # Header and search results images (iOS 27), in each store language.
+          /tmp/venv/bin/python .github/screenshots/creative.py /tmp/shots /tmp/creative
       - uses: actions/upload-artifact@v4
         with: { name: app-store-screenshots-framed, path: /tmp/framed }
+      - uses: actions/upload-artifact@v4
+        with: { name: app-store-creative, path: /tmp/creative }
       - name: Commit
         run: |
           rm -rf app-store/screenshots
           mkdir -p app-store
           cp -r /tmp/framed app-store/screenshots
-          ls -R app-store/screenshots
+          rm -rf app-store/creative
+          cp -r /tmp/creative app-store/creative
+          ls -R app-store/screenshots app-store/creative
           git config user.name "njarrar"
           git config user.email "njarrar@gmail.com"
-          git add app-store/screenshots
+          git add app-store/screenshots app-store/creative
           git diff --cached --quiet || git commit -m "Update App Store screenshots"
           # Other workflows commit to the same branch, so catch up before pushing.
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done

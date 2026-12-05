@@ -14,8 +14,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 ROOT = pathlib.Path(__file__).parents[2]
 FONTS = ROOT / "ios" / "BackThen" / "Fonts"
-LOCALES = {"en": "en-US", "fr": "fr-FR", "es": "es-ES", "ar": "ar-SA", "pt": "pt-BR", "zh": "zh-Hans"}
-# Chinese comes from the system Noto Sans CJK (apt package fonts-noto-cjk).
+# Folder in app-store/screenshots: (listing locale for the captions, raw shots to use).
+# The app has no German, Japanese, Korean or Russian yet, so those store pages show the
+# English app with headlines in their own language. A Traditional Chinese phone gets the
+# simplified Chinese app, so its page shows that.
+LOCALES = {"en": ("en-US", "en"), "fr": ("fr-FR", "fr"), "es": ("es-ES", "es"), "ar": ("ar-SA", "ar"),
+           "pt": ("pt-BR", "pt"), "zh": ("zh-Hans", "zh"), "de": ("de-DE", "en"), "ja": ("ja", "en"),
+           "ko": ("ko", "en"), "ru": ("ru", "en"), "zh-Hant": ("zh-Hant", "zh")}
+# Chinese, Japanese and Korean come from the system Noto Sans CJK (apt package fonts-noto-cjk).
+CJK_NAMES = {"zh": "Noto Sans CJK SC", "zh-Hant": "Noto Sans CJK TC", "ja": "Noto Sans CJK JP",
+             "ko": "Noto Sans CJK KR"}
 CJK = pathlib.Path("/usr/share/fonts/opentype/noto")
 # (raw file, framed file), in store order: real photos first, the welcome screen last.
 SHOTS = [("2-today", "1-today"), ("3-calendar", "2-calendar"), ("4-viewer", "3-viewer"),
@@ -29,19 +37,19 @@ BEZEL = (18, 18, 20)
 PHONE_W = 1000  # screen width inside the frame
 
 
-def cjk(bold, size):
-    """Noto Sans CJK SC: each .ttc holds several CJK fonts, so find the simplified Chinese one."""
+def cjk(lang, bold, size):
+    """Each Noto Sans CJK .ttc holds several fonts, so find the one for this language."""
     path = str(CJK / ("NotoSansCJK-Bold.ttc" if bold else "NotoSansCJK-Regular.ttc"))
     for i in range(10):
         f = ImageFont.truetype(path, size, index=i)
-        if f.getname()[0] == "Noto Sans CJK SC":
+        if f.getname()[0] == CJK_NAMES[lang]:
             return f
-    sys.exit(f"No Noto Sans CJK SC in {path}")
+    sys.exit(f"No {CJK_NAMES[lang]} in {path}")
 
 
 def font(lang, bold, size):
-    if lang == "zh":
-        return cjk(bold, size)
+    if lang in CJK_NAMES:
+        return cjk(lang, bold, size)
     if lang == "ar":
         name = "Tajawal-Black.ttf" if bold else "Tajawal-Medium.ttf"
     else:
@@ -83,11 +91,25 @@ def shadow(im, box, r, alpha, blur):
 
 
 def wrap(d, text, f, width, kw):
-    """Splits text into lines no wider than width, as evenly as it can. Chinese has no
-    spaces, so it can break between any two characters."""
-    cjk = any("\u4e00" <= c <= "\u9fff" for c in text)
+    """Splits text into lines no wider than width, as evenly as it can. Chinese and
+    Japanese have no spaces, so they can break between any two characters."""
+    cjk = any("\u4e00" <= c <= "\u9fff" or "\u3040" <= c <= "\u30ff" for c in text)
     sep = "" if cjk else " "
-    words = list(text) if cjk else text.split()
+    words = text.split()
+    if cjk:
+        # A line may not start with a closing mark such as 。 or ，, so it stays with the
+        # character before it.
+        words = []
+        for c in text:
+            if words and c in "。、，．！？：；）」』":
+                words[-1] += c
+            else:
+                words.append(c)
+    if cjk and d.textlength(text, font=f, **kw) > width:
+        # Two sentences split best at the full stop between them.
+        lines = [x + "。" for x in text.rstrip("。").split("。")]
+        if len(lines) == 2 and all(d.textlength(l, font=f, **kw) <= width for l in lines):
+            return lines
     for n in range(1, len(words) + 1):
         # Try n lines: fill each to about len/n characters, then check the widths.
         lines, line, goal = [], [], len(text) / n
@@ -173,7 +195,7 @@ def frame(raw, lang, head, sub):
 
 
 def captions(lang):
-    text = (ROOT / "app-store" / "listing" / LOCALES[lang] / "captions.txt").read_text(encoding="utf-8")
+    text = (ROOT / "app-store" / "listing" / LOCALES[lang][0] / "captions.txt").read_text(encoding="utf-8")
     blocks = [b.strip().split("\n") for b in text.strip().split("\n\n")]
     if len(blocks) != len(SHOTS) or any(len(b) != 2 for b in blocks):
         sys.exit(f"captions.txt for {lang} needs {len(SHOTS)} blocks of two lines.")
@@ -184,12 +206,12 @@ def main():
     src, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
     if not features.check("raqm"):
         sys.exit("Pillow has no raqm, so Arabic would come out in the wrong order.")
-    for lang in LOCALES:
-        if not (src / lang).is_dir():
+    for lang, (_, raws) in LOCALES.items():
+        if not (src / raws).is_dir():
             continue
         (out / lang).mkdir(parents=True, exist_ok=True)
         for (raw, framed), (head, sub) in zip(SHOTS, captions(lang)):
-            frame(src / lang / f"{raw}.png", lang, head, sub).save(out / lang / f"{framed}.png", optimize=True)
+            frame(src / raws / f"{raw}.png", lang, head, sub).save(out / lang / f"{framed}.png", optimize=True)
             print(out / lang / f"{framed}.png")
 
 

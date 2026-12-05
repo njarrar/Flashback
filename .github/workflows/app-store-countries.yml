@@ -1,0 +1,32 @@
+name: App Store countries
+
+# Lists where the iPhone app is on sale and turns on the countries asked for. A push of
+# this file or its script on a work branch turns on the EU countries.
+on:
+  workflow_dispatch:
+    inputs:
+      turn_on:
+        description: Country codes to turn on (like "FRA DEU"), or EU. Empty only lists.
+        type: string
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: [".github/app-store/countries.py", ".github/workflows/app-store-countries.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  countries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Countries
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          TURN_ON: ${{ github.event_name == 'push' && 'EU' || inputs.turn_on }}
+        run: |
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q "pyjwt[crypto]" requests
+          /tmp/venv/bin/python .github/app-store/countries.py | tee -a "$GITHUB_STEP_SUMMARY"
