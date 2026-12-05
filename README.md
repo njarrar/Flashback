@@ -124,6 +124,25 @@ rather than take shots without real photos.
   that grows with the system text size; a large top app bar and navigation bar on
   Android. Light and dark mode.
 
+## What's new in 1.31
+
+The App Store page now speaks the languages of the countries Apple Ads runs in. The apps
+themselves are the same as 1.30.
+
+- **Ten more App Store languages.** Store text and framed screenshots in German, Japanese,
+  Korean, Russian and Traditional Chinese, plus English for the UK, Australia and Canada,
+  Spanish for Mexico and French for Canada (`app-store/listing/`). The app has no German,
+  Japanese, Korean or Russian yet, so those pages show the English app with headlines in
+  their own language, and say so in the description. A Traditional Chinese phone gets the
+  simplified Chinese app.
+- **Header and search results images.** `app-store/creative/<lang>/` holds a 21:9 product
+  page header and a 3:2 search results image for each store language, made by
+  `.github/screenshots/creative.py` from the App Store screenshots. iOS 27 shows them on
+  the store page and in search, and Apple Ads uses them for Today tab and search results
+  ads. Upload them in App Store Connect (see `app-store/README.md`).
+- **App Store countries workflow.** Lists the countries the iPhone app is on sale in, and
+  turns on the ones asked for (or all EU countries).
+
 ## What's new in 1.30
 
 Four new languages, for Pakistan, Bangladesh, Iran and India.

@@ -1,0 +1,1 @@
+Flashback now speaks Urdu, Bengali, Persian and Hindi, with right to left layout in Urdu and Persian.
