@@ -25,6 +25,15 @@ TAGLINES = {
     "bn": "এই দিনের আপনার ছবি, প্রতি বছর",
     "fa": "عکس‌های شما از همین روز، هر سال",
     "hi": "इस दिन की आपकी फ़ोटो, हर साल",
+    "de": "Deine Fotos von diesem Tag, jedes Jahr",
+    "it": "Le tue foto di questo giorno, ogni anno",
+    "ru": "Ваши фото этого дня, каждый год",
+    "tr": "Bu günün fotoğrafları, her yıl",
+    "id": "Fotomu dari hari ini, setiap tahun",
+    "vi": "Ảnh của bạn vào ngày này, mỗi năm",
+    "ja": "毎年のこの日の、あなたの写真",
+    "ko": "해마다 오늘, 당신의 사진",
+    "zh-Hant": "每一年的今天，你的照片",
 }
 RTL = {"ar", "fa", "ur"}
 NOTO = pathlib.Path("/usr/share/fonts/truetype/noto")
@@ -43,15 +52,20 @@ def icon(out):
     img.convert("RGB").save(out / "icon-512.png", optimize=True)
 
 
-def cjk(name, size):
-    """Noto Sans CJK SC from the system (apt package fonts-noto-cjk). Each .ttc holds
-    several CJK fonts, so find the simplified Chinese one."""
+# Noto Sans CJK has one font per region; each language uses its own letter shapes.
+CJK = {"zh": "Noto Sans CJK SC", "zh-Hant": "Noto Sans CJK TC", "ja": "Noto Sans CJK JP",
+       "ko": "Noto Sans CJK KR"}
+
+
+def cjk(name, size, lang="zh"):
+    """Noto Sans CJK from the system (apt package fonts-noto-cjk). Each .ttc holds
+    several CJK fonts, so find the one for this language."""
     path = f"/usr/share/fonts/opentype/noto/NotoSansCJK-{name}.ttc"
     for i in range(10):
         f = ImageFont.truetype(path, size, index=i)
-        if f.getname()[0] == "Noto Sans CJK SC":
+        if f.getname()[0] == CJK[lang]:
             return f
-    sys.exit(f"No Noto Sans CJK SC in {path}")
+    sys.exit(f"No {CJK[lang]} in {path}")
 
 
 def font(name, size):
@@ -59,14 +73,21 @@ def font(name, size):
 
 
 def wrap(draw, text, f, width, kw):
-    """One line if it fits, else two lines of about the same width. Chinese has no
-    spaces, so it can break between any two characters."""
+    """One line if it fits, else two lines of about the same width."""
     if draw.textlength(text, font=f, **kw) <= width:
         return [text]
-    cjk = any("\u4e00" <= c <= "\u9fff" for c in text)
+    # Chinese and Japanese have no spaces, so they can break between any two characters.
+    cjk = any("\u4e00" <= c <= "\u9fff" or "\u3040" <= c <= "\u30ff" for c in text)
     sep = "" if cjk else " "
     words = list(text) if cjk else text.split()
-    splits = [(sep.join(words[:i]), sep.join(words[i:])) for i in range(1, len(words))]
+    # A line may not start with a comma or full stop.
+    splits = [(sep.join(words[:i]), sep.join(words[i:])) for i in range(1, len(words))
+              if not words[i][:1] in "、。，．・！？」"]
+    if cjk:
+        # Break after a comma when both lines still fit.
+        commas = [t for t in splits if t[0][-1] in "、，"]
+        if commas:
+            splits = commas
     return list(min(splits, key=lambda t: max(draw.textlength(x, font=f, **kw) for x in t)))
 
 
@@ -87,8 +108,8 @@ def feature(out, lang):
     draw = ImageDraw.Draw(img)
     kw = {"direction": "rtl", "language": lang} if rtl else {}
     title_f = font("nunito_black.ttf", 96)
-    if lang == "zh":
-        tag_f = cjk("Bold", 44)
+    if lang in CJK:
+        tag_f = cjk("Bold", 44, lang)
     elif lang in ("bn", "hi"):
         script = "Bengali" if lang == "bn" else "Devanagari"
         tag_f = ImageFont.truetype(str(NOTO / f"NotoSans{script}-Bold.ttf"), 44)

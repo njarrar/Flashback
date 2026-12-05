@@ -20,7 +20,7 @@ PRIVADO DESDE O INÍCIO
 • Nada é enviado, rastreado ou vendido. O app nem pede permissão de internet.
 
 FEITO PARA TODOS
-• Inglês, francês, espanhol, árabe, português, chinês (simplificado), urdu, bengali, persa e hindi, com layout completo da direita para a esquerda em árabe, urdu e persa.
+• 19 idiomas, incluindo alemão, japonês, coreano, russo, turco, italiano, indonésio, vietnamita e chinês, com layout da direita para a esquerda em árabe, urdu e persa.
 • Modo claro e modo escuro.
 • Texto grande e suporte a leitores de tela.
 

@@ -69,7 +69,8 @@ def send(api, aab, store, track, send_bundle, send_listing, status):
                 if video_url:
                     body["video"] = video_url
             edits.listings().update(**ids, language=l, body=body).execute()
-            lang = l.split("-")[0]
+            # Store art folders go by app language; Play calls Traditional Chinese zh-TW.
+            lang = {"zh-TW": "zh-Hant"}.get(l, l.split("-")[0])
             images = [("icon", store / "graphics/icon-512.png"),
                       ("featureGraphic", store / "graphics" / lang / "feature-graphic.png")]
             shots = sorted((store / "screenshots" / lang).glob("*.png"))
