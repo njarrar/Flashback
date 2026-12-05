@@ -124,6 +124,26 @@ rather than take shots without real photos.
   that grows with the system text size; a large top app bar and navigation bar on
   Android. Light and dark mode.
 
+## What's new in 1.32
+
+Nine more languages, so the apps now speak 19.
+
+- **German, Italian, Russian, Turkish, Indonesian, Vietnamese, Japanese, Korean and
+  Traditional Chinese.** New files in `lang/` (`de`, `it`, `ru`, `tr`, `id`, `vi`, `ja`,
+  `ko`, `zh-Hant`), read by both apps. Russian has its own plural forms (1 год, 3 года,
+  5 лет). Nunito already has the German, Turkish, Vietnamese and Russian letters;
+  Japanese, Korean and Chinese use the phone's own fonts.
+- **Traditional Chinese for Taiwan and Hong Kong.** Phones set to `zh-TW`, `zh-HK` or
+  `zh-MO` (or any `zh-Hant`) now open in Traditional Chinese instead of simplified.
+- **Store pages.** Google Play gets text, release notes, screenshots and a feature graphic
+  in all nine. The App Store gets Turkish, Italian, Indonesian and Vietnamese pages, and
+  the German, Japanese, Korean, Russian and Traditional Chinese pages from 1.31 now show
+  the app in their own language, with matching header and search results images.
+- **Widget picker text** in each new language on Android, and the Android build now keeps
+  the Urdu, Bengali, Persian and Hindi widget text it used to drop.
+- **Release checks** cover all 19 languages: plural forms, store folders, the on-phone
+  tests and the screen sweeps.
+
 ## What's new in 1.31
 
 The App Store page now speaks the languages of the countries Apple Ads runs in. The apps
