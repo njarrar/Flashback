@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian. Cyrillic, drawn with Nunito. Russian uses "one", "few" and "many" for whole
+     numbers; "other" covers fractions and is kept for safety. -->
+<language name="Русский" dir="ltr" script="cyrillic">
+
+    <!-- Shared -->
+    <string name="app_name">Flashback</string>
+    <string name="cancel">Отмена</string>
+    <string name="close">Закрыть</string>
+    <string name="create">Создать</string>
+    <string name="save">Сохранить</string>
+    <string name="not_now">Не сейчас</string>
+    <string name="share">Поделиться</string>
+    <string name="more">Ещё</string>
+    <string name="options">Параметры</string>
+    <string name="settings">Настройки</string>
+    <string name="loading">Загрузка</string>
+    <string name="today">Сегодня</string>
+    <string name="photo">Фото</string>
+
+    <plurals name="photos">
+        <item quantity="one">{n} фото</item>
+        <item quantity="few">{n} фото</item>
+        <item quantity="many">{n} фото</item>
+        <item quantity="other">{n} фото</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">{n} год</item>
+        <item quantity="few">{n} года</item>
+        <item quantity="many">{n} лет</item>
+        <item quantity="other">{n} года</item>
+    </plurals>
+    <plurals name="skipped_days">
+        <item quantity="one">Пропущен {n} день без фото</item>
+        <item quantity="few">Пропущено {n} дня без фото</item>
+        <item quantity="many">Пропущено {n} дней без фото</item>
+        <item quantity="other">Пропущено {n} дня без фото</item>
+    </plurals>
+    <plurals name="trips">
+        <item quantity="one">{n} поездка</item>
+        <item quantity="few">{n} поездки</item>
+        <item quantity="many">{n} поездок</item>
+        <item quantity="other">{n} поездки</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">{n} день</item>
+        <item quantity="few">{n} дня</item>
+        <item quantity="many">{n} дней</item>
+        <item quantity="other">{n} дня</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="one">{n} альбом</item>
+        <item quantity="few">{n} альбома</item>
+        <item quantity="many">{n} альбомов</item>
+        <item quantity="other">{n} альбома</item>
+    </plurals>
+    <plurals name="ago_years">
+        <item quantity="one">{n} год назад</item>
+        <item quantity="few">{n} года назад</item>
+        <item quantity="many">{n} лет назад</item>
+        <item quantity="other">{n} года назад</item>
+    </plurals>
+    <string name="ago_this_year">Ранее в этом году</string>
+    <string name="photos_from_years">{photos} за {years}</string>
+    <string name="weekday_photos">{weekday}, {photos}</string>
+    <string name="ago_weekday">{ago} · {weekday}</string>
+    <string name="ago_weekday_photos">{ago} · {weekday}, {photos}</string>
+    <string name="photo_from">Фото от {date}</string>
+    <string name="favorite_photo_from">Избранное фото от {date}</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">Сегодня</string>
+    <string name="tab_favorites">Избранное</string>
+    <string name="tab_albums">Альбомы</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Каким был этот день в каждом году.</string>
+    <string name="welcome_body">Flashback находит фото, снятые в этот день в прошлые годы, и раскладывает их по годам.</string>
+    <string name="welcome_denied">Без доступа к фото показывать нечего. Его можно дать позже в Настройках.</string>
+    <string name="show_my_photos">Показать мои фото</string>
+    <string name="privacy_line">Ваши фото остаются на этом телефоне.</string>
+
+    <!-- Daily reminder, on the welcome screen and in the notification -->
+    <string name="reminder_title_years">{day}: фото за {years}</string>
+    <string name="reminder_title_any">{day}: фото прошлых лет</string>
+    <string name="reminder_body_oldest">Самое старое снято в {year}. Нажмите, чтобы вспомнить.</string>
+    <string name="reminder_body">Нажмите, чтобы вспомнить.</string>
+    <string name="reminder_onboarding_title">Одно напоминание в день</string>
+    <string name="reminder_onboarding_body">Только в дни, когда есть фото прошлых лет. Время можно изменить позже.</string>
+    <string name="turn_on_reminder">Включить напоминание</string>
+
+    <!-- Today -->
+    <string name="today_loading">Просматриваем вашу медиатеку…</string>
+    <string name="today_none">В этот день нет фото</string>
+    <string name="pick_another_day">Выбрать другой день</string>
+    <string name="layout_cards">Карточки по годам</string>
+    <string name="place_card_range">{trips}, с {first} по {last}. {photos}.</string>
+    <string name="place_card_one">{trips}, {first}. {photos}.</string>
+    <string name="place_been_before">Вы уже бывали здесь: {city}</string>
+    <string name="trips_photos">{trips} · {photos}</string>
+    <string name="days_photos">{days}, {photos}</string>
+    <string name="see_city">Смотреть: {city}</string>
+    <string name="places_title">Места, куда вы возвращаетесь</string>
+    <string name="places_note">Когда вы в городе, где уже бывали, «Сегодня» показывает фото из прошлых поездок. Ваше местоположение остаётся на этом телефоне. Список городов: GeoNames (CC BY 4.0).</string>
+    <string name="places_ask_title">Показывать фото из мест, куда вы возвращаетесь?</string>
+    <string name="places_ask_body">Когда вы приезжаете в город, где уже бывали, Flashback показывает фото с прошлого раза.</string>
+    <string name="places_ask_private">Только город, и определяется он на этом телефоне. Ничего никуда не отправляется.</string>
+    <string name="places_ask_open_only">Проверяется, только пока приложение открыто.</string>
+    <string name="places_ask_settings">Можно выключить в любой момент в Настройках.</string>
+    <string name="turn_on">Включить</string>
+    <string name="toast_location_off">Разрешите геопозицию, чтобы видеть места</string>
+    <string name="ios_location_permission">Flashback определяет ваш город, чтобы показать фото из прошлых поездок туда. Ваше местоположение остаётся на этом iPhone.</string>
+    <string name="previous_day_photos">Предыдущий день с фото</string>
+    <string name="next_day_photos">Следующий день с фото</string>
+    <string name="back_to_today">Вернуться к сегодня</string>
+    <string name="select">Выбрать</string>
+    <string name="select_hint">Нажимайте на фото, чтобы выбрать</string>
+    <string name="n_selected">Выбрано: {photos}</string>
+    <string name="album">Альбом</string>
+    <string name="share_year">Поделиться: {year}</string>
+    <string name="empty_no_sources_title">Фото не подключены</string>
+    <string name="empty_title">За {day} пока ничего</string>
+    <string name="empty_no_sources_ios">Разрешите Flashback доступ к Apple Фото, чтобы увидеть этот день в прошлые годы.</string>
+    <string name="empty_no_sources_android">Разрешите Flashback доступ к фото на телефоне, чтобы увидеть этот день в прошлые годы.</string>
+    <string name="empty_nearby">В этот день в прошлые годы вы не снимали. А в эти соседние дни снимали.</string>
+    <string name="empty_none">В этот день в прошлые годы вы не снимали.</string>
+    <string name="connect_photos">Подключить фото</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">Предыдущий месяц</string>
+    <string name="next_month">Следующий месяц</string>
+    <string name="day_no_photos">{day}, нет фото</string>
+    <string name="day_photos_from">{day}, {photos} за {years}</string>
+
+    <!-- Photo viewer -->
+    <string name="favorite">В избранное</string>
+    <string name="favorite_short">Избранное</string>
+    <string name="unfavorite">Убрать из избранного</string>
+    <string name="add_to_album">Добавить в альбом</string>
+    <string name="photo_n_of">Фото {n} из {total}</string>
+    <string name="n_of_total">{n} из {total}</string>
+
+    <!-- Favorites -->
+    <string name="favorites_none">Пока ничего не сохранено</string>
+    <string name="favorites_empty_title">Избранного пока нет</string>
+    <string name="favorites_empty_body">Откройте любое фото и нажмите на сердце. Оно останется здесь, с какого бы дня ни было.</string>
+
+    <!-- Albums -->
+    <string name="new_album">Новый</string>
+    <string name="albums_empty_title">Альбомов пока нет</string>
+    <string name="albums_empty_body">В разделе «Сегодня» нажмите «Выбрать», отметьте несколько фото и нажмите «Альбом».</string>
+    <string name="album_made">{photos} · создан {date}</string>
+    <string name="share_album">Поделиться альбомом</string>
+    <string name="save_to_photos">Сохранить в Фото</string>
+    <string name="save_to_gallery">Сохранить в галерею</string>
+    <string name="rename">Переименовать</string>
+    <string name="rename_album">Переименовать альбом</string>
+    <string name="album_name">Название альбома</string>
+    <string name="delete_album">Удалить альбом</string>
+    <string name="delete_album_confirm">Удалить «{name}»?</string>
+    <string name="delete_album_note">Фото останутся в вашей медиатеке.</string>
+    <string name="new_album_name">Название нового альбома</string>
+    <string name="album_name_example">Например, Осень в городе</string>
+    <string name="add_to_existing">Или добавьте в готовый альбом</string>
+    <string name="add_to_named">Добавить в «{name}»</string>
+
+    <!-- Settings -->
+    <string name="photo_sources">Источники фото</string>
+    <string name="phone_photos">Фото на этом телефоне</string>
+    <string name="connected">Подключено</string>
+    <string name="not_connected">Не подключено</string>
+    <string name="daily_reminder">Ежедневное напоминание</string>
+    <string name="change_reminder_time">Изменить время напоминания</string>
+    <string name="reminder_settings_note">Только в дни, когда есть фото прошлых лет. Нажмите на время, чтобы изменить его.</string>
+
+    <!-- Hidden dates, layout and the share sheet -->
+    <string name="you_hid_date">Вы скрыли эту дату</string>
+    <string name="hide_date">Скрыть дату</string>
+    <string name="hide_day">Скрыть {day}</string>
+    <string name="show_day_again">Снова показывать {day}</string>
+    <string name="hidden_note">Скрытые даты не появляются сами и не приходят в напоминаниях.</string>
+    <string name="hidden_dates">Скрытые даты</string>
+    <string name="show">Показать</string>
+    <string name="day_is_hidden">{day}: дата скрыта</string>
+    <string name="hidden_body">Она не появится сама и не придёт в напоминании.</string>
+    <string name="show_it_again">Снова показывать</string>
+    <string name="toast_day_hidden">{day}: скрыто</string>
+    <string name="toast_day_shown">{day}: снова видно</string>
+    <string name="layout">Вид</string>
+    <string name="layout_all_years">Все годы</string>
+    <string name="layout_one_year">По одному году</string>
+    <string name="newest">Сначала новые</string>
+    <string name="oldest">Сначала старые</string>
+    <string name="save_copies_photos">Сохранить в альбом в Фото</string>
+    <string name="save_copies_gallery">Сохранить копии в Pictures</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="toast_reminder_set">Напоминание каждый день в {time}</string>
+    <string name="toast_apple_connected">Apple Фото подключены</string>
+    <string name="toast_notifications_off">Уведомления выключены в Настройках</string>
+    <string name="toast_allow_access">Разрешите доступ к фото в Настройках</string>
+    <string name="toast_favorited">Добавлено в Избранное</string>
+    <string name="toast_unfavorited">Убрано из Избранного</string>
+    <string name="toast_album_created">Альбом создан</string>
+    <string name="toast_added_to">Добавлено в «{name}»</string>
+    <string name="toast_allow_save">Разрешите доступ к фото, чтобы сохранить</string>
+    <string name="toast_saved_photos">Сохранено в Фото</string>
+    <string name="toast_saved_gallery">Сохранено в Pictures/Flashback</string>
+    <string name="toast_save_failed">Не удалось сохранить альбом</string>
+
+    <!-- iPhone photo access prompts -->
+    <string name="ios_photos_permission">Flashback показывает фото, снятые в этот день в прошлые годы.</string>
+    <string name="ios_photos_add_permission">Flashback сохраняет ваши альбомы и ролики в Фото, когда вы просите.</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">В этот день</string>
+    <string name="widget_description">Фото этого дня из прошлого года</string>
+    <string name="widget_empty">За этот день пока нет фото</string>
+    <string name="widget_open_app">Откройте Flashback, чтобы увидеть фото этого дня</string>
+
+    <!-- Sample albums for the README screenshots -->
+    <string name="demo_album_fall">Осенние выходные</string>
+    <string name="demo_album_garden">Бабушкин сад</string>
+
+    <!-- Reels: a short video of picked photos, each stamped with its date -->
+    <string name="reel">Ролик</string>
+    <string name="make_reel">Сделать ролик</string>
+    <string name="reel_title">Новый ролик</string>
+    <string name="reel_preview">Просмотр ролика</string>
+    <string name="reel_play">Играть</string>
+    <string name="reel_pause">Пауза</string>
+    <string name="reel_tab_stamp">Дата</string>
+    <string name="reel_tab_transition">Переход</string>
+    <string name="reel_look_year">Крупный год</string>
+    <string name="reel_look_film">Плёнка</string>
+    <string name="reel_look_clean">Без даты</string>
+    <string name="reel_move_fade">Растворение</string>
+    <string name="reel_move_slide">Сдвиг</string>
+    <string name="reel_move_zoom">Зум</string>
+    <string name="reel_move_flash">Вспышка</string>
+    <string name="reel_move_fade_note">Одно фото плавно перетекает в другое.</string>
+    <string name="reel_move_slide_note">Фото въезжают сбоку.</string>
+    <string name="reel_move_zoom_note">Старое фото растёт и тает, пока появляется следующее.</string>
+    <string name="reel_move_flash_note">Короткая белая вспышка между фото.</string>
+    <string name="reel_order">Порядок</string>
+    <string name="reel_newest_first">Сначала новые</string>
+    <string name="reel_oldest_first">Сначала старые</string>
+    <string name="reel_speed">Скорость</string>
+    <string name="reel_speed_fast">Быстро</string>
+    <string name="reel_speed_normal">Обычно</string>
+    <string name="reel_speed_slow">Медленно</string>
+    <string name="reel_size">Размер</string>
+    <string name="reel_photo">Фото</string>
+    <string name="reel_whole">Целиком</string>
+    <string name="reel_fill">Заполнить</string>
+    <string name="reel_end_card">Финальный кадр</string>
+    <string name="reel_on">Вкл.</string>
+    <string name="reel_off">Выкл.</string>
+    <string name="reel_years_range">{years} · {from}–{to}</string>
+    <string name="reel_making">Делаем ваш ролик</string>
+    <string name="reel_making_note">Создан на вашем телефоне. Фото никуда не уходят.</string>
+    <string name="reel_failed">Не удалось сделать ролик. Попробуйте ещё раз.</string>
+    <string name="reel_need_two">Выберите 2 или больше фото для ролика</string>
+    <plurals name="reel_too_many">
+        <item quantity="one">В ролик входит до {n} фото</item>
+        <item quantity="few">В ролик входит до {n} фото, поэтому взяты первые {n}</item>
+        <item quantity="many">В ролик входит до {n} фото, поэтому взяты первые {n}</item>
+        <item quantity="other">В ролик входит до {n} фото, поэтому взяты первые {n}</item>
+    </plurals>
+    <string name="reel_save">Сохранить</string>
+    <string name="toast_reel_saved">Сохранено в Movies/Flashback</string>
+
+    <!-- Accessibility, permissions, selection, albums, places, reels and info -->
+    <string name="open_settings">Открыть Настройки</string>
+    <string name="limited_access">Ограниченный доступ</string>
+    <string name="limited_access_note">Показаны только выбранные вами фото. Добавить ещё можно в любой момент.</string>
+    <string name="manage_photos">Изменить</string>
+    <string name="select_all">Выбрать все</string>
+    <string name="clear_selection">Сбросить</string>
+    <string name="select_year">Выбрать год</string>
+    <string name="deselect_year">Снять выбор</string>
+    <string name="undo">Отменить</string>
+    <string name="photo_unavailable">Фото недоступно</string>
+    <string name="retry">Повторить</string>
+    <string name="loading_hd">Загружаем полное фото…</string>
+    <string name="remove_from_album">Убрать из альбома</string>
+    <string name="already_in_album">Уже в «{name}»</string>
+    <string name="album_empty">В этом альбоме пока нет фото.</string>
+    <string name="album_deleted">«{name}» удалён</string>
+    <string name="home_city">Родной город</string>
+    <string name="change">Изменить</string>
+    <string name="places_scanning">Просматриваем ваши фото…</string>
+    <string name="reel_reduce_motion_note">Включено «Уменьшение движения», поэтому вместо вспышки мягкое растворение.</string>
+    <string name="reel_playing">Играет</string>
+    <string name="reel_paused">На паузе</string>
+    <string name="day_upcoming">{day}, скоро</string>
+    <string name="share_failed">Не удалось открыть меню «Поделиться».</string>
+    <string name="info">Сведения</string>
+    <string name="show_this_day">Показать этот день</string>
+    <string name="licenses">Лицензии открытого ПО</string>
+</language>

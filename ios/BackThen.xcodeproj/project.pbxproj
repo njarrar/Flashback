@@ -224,6 +224,15 @@
 				bn,
 				fa,
 				hi,
+				de,
+				it,
+				ru,
+				tr,
+				id,
+				vi,
+				ja,
+				ko,
+				"zh-Hant",
 			);
 			mainGroup = B7000000000000000000A004;
 			minimizedProjectReferenceProxies = 1;

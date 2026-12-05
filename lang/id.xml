@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian. Indonesian has one plural form, "other". -->
+<language name="Bahasa Indonesia" dir="ltr" script="latin">
+
+    <!-- Shared -->
+    <string name="app_name">Flashback</string>
+    <string name="cancel">Batal</string>
+    <string name="close">Tutup</string>
+    <string name="create">Buat</string>
+    <string name="save">Simpan</string>
+    <string name="not_now">Nanti saja</string>
+    <string name="share">Bagikan</string>
+    <string name="more">Lainnya</string>
+    <string name="options">Opsi</string>
+    <string name="settings">Pengaturan</string>
+    <string name="loading">Memuat</string>
+    <string name="today">Hari ini</string>
+    <string name="photo">Foto</string>
+
+    <plurals name="photos">
+        <item quantity="other">{n} foto</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="other">{n} tahun</item>
+    </plurals>
+    <plurals name="skipped_days">
+        <item quantity="other">{n} hari tanpa foto dilewati</item>
+    </plurals>
+    <plurals name="trips">
+        <item quantity="other">{n} perjalanan</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">{n} hari</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="other">{n} album</item>
+    </plurals>
+    <plurals name="ago_years">
+        <item quantity="other">{n} tahun lalu</item>
+    </plurals>
+    <string name="ago_this_year">Awal tahun ini</string>
+    <string name="photos_from_years">{photos} dari {years}</string>
+    <string name="weekday_photos">{weekday}, {photos}</string>
+    <string name="ago_weekday">{ago} · {weekday}</string>
+    <string name="ago_weekday_photos">{ago} · {weekday}, {photos}</string>
+    <string name="photo_from">Foto dari {date}</string>
+    <string name="favorite_photo_from">Foto favorit dari {date}</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">Hari ini</string>
+    <string name="tab_favorites">Favorit</string>
+    <string name="tab_albums">Album</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Lihat hari ini di setiap tahun.</string>
+    <string name="welcome_body">Flashback mencari foto yang kamu ambil pada tanggal hari ini di tahun-tahun lalu dan mengurutkannya per tahun.</string>
+    <string name="welcome_denied">Tanpa akses foto, tidak ada yang bisa ditampilkan. Kamu bisa mengizinkannya nanti di Pengaturan.</string>
+    <string name="show_my_photos">Tampilkan fotoku</string>
+    <string name="privacy_line">Fotomu tetap di ponsel ini.</string>
+
+    <!-- Daily reminder, on the welcome screen and in the notification -->
+    <string name="reminder_title_years">{day} punya foto dari {years}</string>
+    <string name="reminder_title_any">{day} punya foto dari tahun-tahun lalu</string>
+    <string name="reminder_body_oldest">Yang tertua dari {year}. Ketuk untuk melihat kembali.</string>
+    <string name="reminder_body">Ketuk untuk melihat kembali.</string>
+    <string name="reminder_onboarding_title">Satu pengingat sehari</string>
+    <string name="reminder_onboarding_body">Hanya pada hari yang punya foto dari tahun-tahun lalu. Jamnya bisa kamu ubah nanti.</string>
+    <string name="turn_on_reminder">Nyalakan pengingat</string>
+
+    <!-- Today -->
+    <string name="today_loading">Mencari di galerimu…</string>
+    <string name="today_none">Tidak ada foto pada tanggal ini</string>
+    <string name="pick_another_day">Pilih hari lain</string>
+    <string name="layout_cards">Kartu tahun</string>
+    <string name="place_card_range">{trips}, dari {first} sampai {last}. {photos}.</string>
+    <string name="place_card_one">{trips}, {first}. {photos}.</string>
+    <string name="place_been_before">Kamu pernah ke {city}</string>
+    <string name="trips_photos">{trips} · {photos}</string>
+    <string name="days_photos">{days}, {photos}</string>
+    <string name="see_city">Lihat {city}</string>
+    <string name="places_title">Tempat yang kamu datangi lagi</string>
+    <string name="places_note">Saat kamu di kota yang pernah kamu datangi, Hari ini menampilkan foto dari perjalanan sebelumnya. Lokasimu tetap di ponsel ini. Daftar kota dari GeoNames (CC BY 4.0).</string>
+    <string name="places_ask_title">Tampilkan foto dari tempat yang kamu datangi lagi?</string>
+    <string name="places_ask_body">Saat kamu mengunjungi kota yang pernah kamu datangi, Flashback menampilkan foto dari kunjungan terakhirmu di sana.</string>
+    <string name="places_ask_private">Hanya kotanya, dihitung di ponsel ini. Tidak ada yang dikirim ke mana pun.</string>
+    <string name="places_ask_open_only">Dicek hanya saat aplikasi terbuka.</string>
+    <string name="places_ask_settings">Matikan kapan saja di Pengaturan.</string>
+    <string name="turn_on">Nyalakan</string>
+    <string name="toast_location_off">Izinkan lokasi untuk melihat tempat</string>
+    <string name="ios_location_permission">Flashback mencari kota tempatmu berada untuk menampilkan foto dari perjalanan sebelumnya ke sana. Lokasimu tetap di iPhone ini.</string>
+    <string name="previous_day_photos">Hari sebelumnya yang ada foto</string>
+    <string name="next_day_photos">Hari berikutnya yang ada foto</string>
+    <string name="back_to_today">Kembali ke hari ini</string>
+    <string name="select">Pilih</string>
+    <string name="select_hint">Ketuk foto untuk memilih</string>
+    <string name="n_selected">{photos} dipilih</string>
+    <string name="album">Album</string>
+    <string name="share_year">Bagikan {year}</string>
+    <string name="empty_no_sources_title">Belum ada foto terhubung</string>
+    <string name="empty_title">Belum ada dari {day}</string>
+    <string name="empty_no_sources_ios">Izinkan Flashback memakai Apple Foto untuk melihat hari ini di tahun-tahun lalu.</string>
+    <string name="empty_no_sources_android">Izinkan Flashback memakai foto di ponselmu untuk melihat hari ini di tahun-tahun lalu.</string>
+    <string name="empty_nearby">Kamu tidak mengambil foto pada tanggal ini di tahun-tahun lalu. Hari-hari di dekatnya ini punya foto.</string>
+    <string name="empty_none">Kamu tidak mengambil foto pada tanggal ini di tahun-tahun lalu.</string>
+    <string name="connect_photos">Hubungkan foto</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">Bulan sebelumnya</string>
+    <string name="next_month">Bulan berikutnya</string>
+    <string name="day_no_photos">{day}, tidak ada foto</string>
+    <string name="day_photos_from">{day}, {photos} dari {years}</string>
+
+    <!-- Photo viewer -->
+    <string name="favorite">Favorit</string>
+    <string name="favorite_short">Favorit</string>
+    <string name="unfavorite">Hapus dari favorit</string>
+    <string name="add_to_album">Tambah ke album</string>
+    <string name="photo_n_of">Foto {n} dari {total}</string>
+    <string name="n_of_total">{n} dari {total}</string>
+
+    <!-- Favorites -->
+    <string name="favorites_none">Belum ada yang disimpan</string>
+    <string name="favorites_empty_title">Belum ada favorit</string>
+    <string name="favorites_empty_body">Buka foto mana saja lalu ketuk hatinya. Foto itu akan disimpan di sini, dari hari apa pun.</string>
+
+    <!-- Albums -->
+    <string name="new_album">Baru</string>
+    <string name="albums_empty_title">Belum ada album</string>
+    <string name="albums_empty_body">Di Hari ini, ketuk Pilih, pilih beberapa foto, lalu ketuk Album.</string>
+    <string name="album_made">{photos} · dibuat {date}</string>
+    <string name="share_album">Bagikan album</string>
+    <string name="save_to_photos">Simpan ke Foto</string>
+    <string name="save_to_gallery">Simpan ke galeri</string>
+    <string name="rename">Ganti nama</string>
+    <string name="rename_album">Ganti nama album</string>
+    <string name="album_name">Nama album</string>
+    <string name="delete_album">Hapus album</string>
+    <string name="delete_album_confirm">Hapus "{name}"?</string>
+    <string name="delete_album_note">Fotonya tetap ada di galerimu.</string>
+    <string name="new_album_name">Nama album baru</string>
+    <string name="album_name_example">mis. Musim gugur di kota</string>
+    <string name="add_to_existing">Atau tambahkan ke album yang ada</string>
+    <string name="add_to_named">Tambah ke {name}</string>
+
+    <!-- Settings -->
+    <string name="photo_sources">Sumber foto</string>
+    <string name="phone_photos">Foto di ponsel ini</string>
+    <string name="connected">Terhubung</string>
+    <string name="not_connected">Tidak terhubung</string>
+    <string name="daily_reminder">Pengingat harian</string>
+    <string name="change_reminder_time">Ubah jam pengingat</string>
+    <string name="reminder_settings_note">Hanya pada hari yang punya foto dari tahun-tahun lalu. Ketuk jamnya untuk mengubah.</string>
+
+    <!-- Hidden dates, layout and the share sheet -->
+    <string name="you_hid_date">Kamu menyembunyikan tanggal ini</string>
+    <string name="hide_date">Sembunyikan tanggal</string>
+    <string name="hide_day">Sembunyikan {day}</string>
+    <string name="show_day_again">Tampilkan {day} lagi</string>
+    <string name="hidden_note">Tanggal tersembunyi tidak muncul sendiri atau di pengingat.</string>
+    <string name="hidden_dates">Tanggal tersembunyi</string>
+    <string name="show">Tampilkan</string>
+    <string name="day_is_hidden">{day} disembunyikan</string>
+    <string name="hidden_body">Tanggal ini tidak akan muncul sendiri atau di pengingat.</string>
+    <string name="show_it_again">Tampilkan lagi</string>
+    <string name="toast_day_hidden">{day} disembunyikan</string>
+    <string name="toast_day_shown">{day} ditampilkan lagi</string>
+    <string name="layout">Tata letak</string>
+    <string name="layout_all_years">Semua tahun</string>
+    <string name="layout_one_year">Satu tahun sekaligus</string>
+    <string name="newest">Terbaru</string>
+    <string name="oldest">Terlama</string>
+    <string name="save_copies_photos">Simpan ke album di Foto</string>
+    <string name="save_copies_gallery">Simpan salinan ke Pictures</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="toast_reminder_set">Pengingat harian diatur ke {time}</string>
+    <string name="toast_apple_connected">Apple Foto terhubung</string>
+    <string name="toast_notifications_off">Notifikasi mati di Pengaturan</string>
+    <string name="toast_allow_access">Izinkan akses foto di Pengaturan</string>
+    <string name="toast_favorited">Ditambahkan ke Favorit</string>
+    <string name="toast_unfavorited">Dihapus dari Favorit</string>
+    <string name="toast_album_created">Album dibuat</string>
+    <string name="toast_added_to">Ditambahkan ke {name}</string>
+    <string name="toast_allow_save">Izinkan akses foto untuk menyimpan</string>
+    <string name="toast_saved_photos">Disimpan ke Foto</string>
+    <string name="toast_saved_gallery">Disimpan ke Pictures/Flashback</string>
+    <string name="toast_save_failed">Tidak bisa menyimpan album</string>
+
+    <!-- iPhone photo access prompts -->
+    <string name="ios_photos_permission">Flashback menampilkan foto yang kamu ambil pada hari ini di tahun-tahun lalu.</string>
+    <string name="ios_photos_add_permission">Flashback menyimpan album dan video reel kamu ke Foto saat kamu memintanya.</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">Pada hari ini</string>
+    <string name="widget_description">Foto dari hari ini di tahun lalu</string>
+    <string name="widget_empty">Belum ada foto dari hari ini</string>
+    <string name="widget_open_app">Buka Flashback untuk melihat foto dari hari ini</string>
+
+    <!-- Sample albums for the README screenshots -->
+    <string name="demo_album_fall">Akhir pekan musim gugur</string>
+    <string name="demo_album_garden">Kebun Nenek</string>
+
+    <!-- Reels: a short video of picked photos, each stamped with its date -->
+    <string name="reel">Reel</string>
+    <string name="make_reel">Buat reel</string>
+    <string name="reel_title">Reel baru</string>
+    <string name="reel_preview">Pratinjau reel</string>
+    <string name="reel_play">Putar</string>
+    <string name="reel_pause">Jeda</string>
+    <string name="reel_tab_stamp">Tanggal</string>
+    <string name="reel_tab_transition">Transisi</string>
+    <string name="reel_look_year">Tahun besar</string>
+    <string name="reel_look_film">Tanggal film</string>
+    <string name="reel_look_clean">Polos</string>
+    <string name="reel_move_fade">Pudar</string>
+    <string name="reel_move_slide">Geser</string>
+    <string name="reel_move_zoom">Zoom</string>
+    <string name="reel_move_flash">Kilat</string>
+    <string name="reel_move_fade_note">Satu foto melebur ke foto berikutnya.</string>
+    <string name="reel_move_slide_note">Foto masuk dari samping.</string>
+    <string name="reel_move_zoom_note">Foto lama membesar dan memudar saat foto berikutnya muncul.</string>
+    <string name="reel_move_flash_note">Kilat kamera putih singkat di antara foto.</string>
+    <string name="reel_order">Urutan</string>
+    <string name="reel_newest_first">Terbaru dulu</string>
+    <string name="reel_oldest_first">Terlama dulu</string>
+    <string name="reel_speed">Kecepatan</string>
+    <string name="reel_speed_fast">Cepat</string>
+    <string name="reel_speed_normal">Normal</string>
+    <string name="reel_speed_slow">Lambat</string>
+    <string name="reel_size">Ukuran</string>
+    <string name="reel_photo">Foto</string>
+    <string name="reel_whole">Utuh</string>
+    <string name="reel_fill">Penuh</string>
+    <string name="reel_end_card">Kartu penutup</string>
+    <string name="reel_on">Nyala</string>
+    <string name="reel_off">Mati</string>
+    <string name="reel_years_range">{years} · {from} sampai {to}</string>
+    <string name="reel_making">Membuat reel-mu</string>
+    <string name="reel_making_note">Dibuat di ponselmu. Fotomu tidak pernah keluar dari ponsel.</string>
+    <string name="reel_failed">Tidak bisa membuat reel. Coba lagi.</string>
+    <string name="reel_need_two">Pilih 2 foto atau lebih untuk reel</string>
+    <plurals name="reel_too_many">
+        <item quantity="other">Satu reel memuat sampai {n} foto, jadi dipakai {n} foto pertama</item>
+    </plurals>
+    <string name="reel_save">Simpan</string>
+    <string name="toast_reel_saved">Disimpan ke Movies/Flashback</string>
+
+    <!-- Accessibility, permissions, selection, albums, places, reels and info -->
+    <string name="open_settings">Buka Pengaturan</string>
+    <string name="limited_access">Akses terbatas</string>
+    <string name="limited_access_note">Hanya menampilkan foto yang kamu pilih. Tambah lagi kapan saja.</string>
+    <string name="manage_photos">Kelola</string>
+    <string name="select_all">Pilih semua</string>
+    <string name="clear_selection">Hapus</string>
+    <string name="select_year">Pilih tahun</string>
+    <string name="deselect_year">Batal pilih</string>
+    <string name="undo">Urungkan</string>
+    <string name="photo_unavailable">Foto tidak tersedia</string>
+    <string name="retry">Coba lagi</string>
+    <string name="loading_hd">Memuat foto penuh…</string>
+    <string name="remove_from_album">Hapus dari album</string>
+    <string name="already_in_album">Sudah ada di {name}</string>
+    <string name="album_empty">Album ini belum punya foto.</string>
+    <string name="album_deleted">{name} dihapus</string>
+    <string name="home_city">Kota asal</string>
+    <string name="change">Ubah</string>
+    <string name="places_scanning">Memindai fotomu…</string>
+    <string name="reel_reduce_motion_note">Kurangi Gerakan menyala, jadi Kilat memakai efek pudar yang lembut.</string>
+    <string name="reel_playing">Diputar</string>
+    <string name="reel_paused">Dijeda</string>
+    <string name="day_upcoming">{day}, akan datang</string>
+    <string name="share_failed">Tidak bisa membuka menu bagikan.</string>
+    <string name="info">Info</string>
+    <string name="show_this_day">Tampilkan tanggal ini</string>
+    <string name="licenses">Lisensi sumber terbuka</string>
+</language>

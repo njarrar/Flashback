@@ -137,13 +137,23 @@ object L {
     fun pick(preferred: List<String>, available: List<String>): Pair<String, String> {
         val have = available.associateBy { it.lowercase() }
         for (tag in preferred) {
-            val parts = tag.replace('_', '-').split('-')
+            val parts = chineseScript(tag.replace('_', '-').split('-'))
             // Try "pt-BR" before "pt".
             for (n in parts.size downTo 1) {
                 have[parts.take(n).joinToString("-").lowercase()]?.let { return it to tag }
             }
         }
         return "en" to "en"
+    }
+
+    /**
+     * Taiwan, Hong Kong and Macau write Chinese in traditional characters, so a tag such as
+     * "zh-TW" with no script reads as "zh-Hant-TW". Other tags come back as they are.
+     */
+    fun chineseScript(parts: List<String>): List<String> {
+        if (parts.size < 2 || !parts[0].equals("zh", ignoreCase = true) || parts[1].length == 4) return parts
+        if (parts[1].lowercase() !in setOf("tw", "hk", "mo")) return parts
+        return listOf(parts[0], "Hant") + parts.drop(1)
     }
 
     /** A word, with its `{name}` slots filled. Numbers are written the language's way. */

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chinese, in simplified characters. Phones set to any Chinese use this file.
+<!-- Chinese, in simplified characters. Phones set to Chinese use this file, except
+     traditional Chinese (zh-Hant, Taiwan, Hong Kong, Macau), which uses zh-Hant.xml.
      Chinese has one plural form, "other". -->
 <language name="简体中文" dir="ltr" script="han">
 

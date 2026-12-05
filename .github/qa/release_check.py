@@ -60,13 +60,17 @@ APPLE = {"name.txt": 30, "subtitle.txt": 30, "keywords.txt": 100, "promotional-t
          "description.txt": 4000, "release-notes.txt": 4000}
 
 
+STORE_ALIASES = {"zh-Hant": ("zh-TW", "zh-HK")}
+
+
 def store(folder, limits):
     """Checks one store's listing folder. Returns {language code: release notes}."""
     out = {}
     dirs = sorted(p for p in (ROOT / folder).iterdir() if p.is_dir())
-    have = {d.name.split("-")[0] for d in dirs}
+    have = {d.name for d in dirs} | {d.name.split("-")[0] for d in dirs}
     for code in langs:
-        if code not in have:
+        # Traditional Chinese is zh-Hant on the App Store and zh-TW on Google Play.
+        if not ({code, *STORE_ALIASES.get(code, ())} & have):
             fail(f"{folder}: no folder for the language \"{code}\".")
     for d in dirs:
         for name, limit in limits.items():
@@ -162,6 +166,15 @@ CLDR_REQUIRED = {
     "ur": {"one", "other"},
     "hi": {"one", "other"},
     "bn": {"one", "other"},
+    "de": {"one", "other"},
+    "it": {"one", "other"},
+    "tr": {"one", "other"},
+    "ru": {"one", "few", "many", "other"},
+    "ja": {"other"},
+    "ko": {"other"},
+    "vi": {"other"},
+    "id": {"other"},
+    "zh-Hant": {"other"},
 }
 
 for code, (s_map, p_map) in parsed_langs.items():
@@ -209,6 +222,7 @@ for res_path in android_res_files:
     res_strings = {e.get("name"): (e.text or "") for e in res_root.findall("string")}
     folder = res_path.parent.name
     code = "en" if folder == "values" else folder.removeprefix("values-")
+    code = {"zh-rTW": "zh-Hant", "zh-rHK": "zh-Hant", "in": "id"}.get(code, code)
     if code in parsed_langs and "widget_description" in res_strings:
         want_wd = parsed_langs[code][0].get("widget_description", "")
         got_wd = res_strings["widget_description"].replace("\\'", "'")

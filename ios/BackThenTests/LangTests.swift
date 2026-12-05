@@ -22,9 +22,9 @@ final class LangTests: XCTestCase {
     }
 
     func testAppShipsEveryLanguage() {
-        XCTAssertEqual(Set(L.available), ["ar", "bn", "en", "es", "fa", "fr", "hi", "pt", "ur", "zh"])
+        XCTAssertEqual(Set(L.available), ["ar", "bn", "de", "en", "es", "fa", "fr", "hi", "id", "it", "ja", "ko", "pt", "ru", "tr", "ur", "vi", "zh", "zh-Hant"])
         // The build step makes an .lproj folder per language, which is what tells iOS the app speaks it.
-        for code in ["ar", "bn", "en", "es", "fa", "fr", "hi", "pt", "ur", "zh-Hans", "zh-Hant"] {
+        for code in ["ar", "bn", "de", "en", "es", "fa", "fr", "hi", "id", "it", "ja", "ko", "pt", "ru", "tr", "ur", "vi", "zh-Hans", "zh-Hant"] {
             XCTAssertTrue(Bundle.main.localizations.contains(code), "no \(code).lproj in the app")
         }
     }
@@ -47,8 +47,9 @@ final class LangTests: XCTestCase {
                 XCTAssertNotNil(mine["other"], "\(code) \(key) has no 'other' form")
                 let required: [String] = switch code {
                 case "ar": key == "ago_years" ? ["one", "two", "few", "many", "other"] : ["zero", "one", "two", "few", "many", "other"]
-                case "es", "fr", "pt", "ur", "bn", "fa", "hi": ["one", "other"]
-                case "zh": ["other"]
+                case "es", "fr", "pt", "ur", "bn", "fa", "hi", "de", "it", "tr": ["one", "other"]
+                case "ru": ["one", "few", "many", "other"]
+                case "zh", "zh-Hant", "ja", "ko", "vi", "id": ["other"]
                 default: ["other"]
                 }
                 for req in required {
@@ -162,12 +163,41 @@ final class LangTests: XCTestCase {
         XCTAssertEqual(L.pick(preferred: ["hi-IN"], available: L.available).code, "hi")
     }
 
+    func testNewLanguages1_32() throws {
+        L.use(try load("de"), locale: Locale(identifier: "de_DE"))
+        XCTAssertEqual(L.p("ago_years", 3), "Vor 3 Jahren")
+        L.use(try load("ru"), locale: Locale(identifier: "ru_RU"))
+        XCTAssertEqual(L.p("years", 1), "1 год")
+        XCTAssertEqual(L.p("years", 3), "3 года")
+        XCTAssertEqual(L.p("years", 5), "5 лет")
+        XCTAssertEqual(L.p("ago_years", 21), "21 год назад")
+        L.use(try load("ja"), locale: Locale(identifier: "ja_JP"))
+        XCTAssertEqual(L.p("ago_years", 3), "3年前")
+        L.use(try load("zh-Hant"), locale: Locale(identifier: "zh_TW"))
+        XCTAssertEqual(L.s("settings"), "設定")
+        XCTAssertEqual(L.pick(preferred: ["zh-TW"], available: L.available).tag, "zh-TW")
+    }
+
+    /// Nunito draws German, Turkish, Vietnamese and Russian letters in every weight.
+    func testNunitoHasLatinExtendedVietnameseAndCyrillic() {
+        Nunito.register()
+        for name in ["Nunito-Regular", "Nunito-Medium", "Nunito-SemiBold", "Nunito-Bold", "Nunito-ExtraBold", "Nunito-Black"] {
+            guard let font = UIFont(name: name, size: 16) else { XCTFail("\(name) is not in the app"); continue }
+            let chars = Array("äöüß ğışİ ạầẩặếộờựđơư ёжщыэюя".utf16)
+            var glyphs = [CGGlyph](repeating: 0, count: chars.count)
+            XCTAssertTrue(CTFontGetGlyphsForCharacters(font as CTFont, chars, &glyphs, chars.count), "\(name) lacks letters")
+        }
+    }
+
     /// The app follows the phone's language, regional ones too, and falls back to English.
     func testPhoneLanguagePicksTheAppLanguage() {
         defer { L.start() }
         let cases = ["ur-PK": "ur", "bn-BD": "bn", "bn-IN": "bn", "fa-IR": "fa", "hi-IN": "hi",
                      "es-CU": "es", "es-419": "es", "ar-EG": "ar", "fr-CA": "fr", "pt-PT": "pt",
-                     "zh-Hans-CN": "zh", "en-GB": "en", "de-DE": "en", "ja-JP": "en", "sw-KE": "en"]
+                     "zh-Hans-CN": "zh", "en-GB": "en", "de-DE": "de", "ja-JP": "ja", "sw-KE": "en",
+                     "zh-TW": "zh-Hant", "zh-HK": "zh-Hant", "zh-Hant-TW": "zh-Hant", "zh-Hant-HK": "zh-Hant",
+                     "zh-Hans-HK": "zh", "zh-CN": "zh", "ko-KR": "ko", "ru-RU": "ru", "tr-TR": "tr",
+                     "id-ID": "id", "it-IT": "it", "vi-VN": "vi"]
         let englishKeys = Set(L.load("en")?.strings.keys.map { $0 } ?? [])
         XCTAssertFalse(englishKeys.isEmpty)
         for (tag, code) in cases {

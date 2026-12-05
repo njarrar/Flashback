@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chinese, in traditional characters, with Taiwan wording. Phones set to zh-Hant,
+     zh-TW, zh-HK or zh-MO use this file. Chinese has one plural form, "other". -->
+<language name="繁體中文" dir="ltr" script="han">
+
+    <!-- Shared -->
+    <string name="app_name">Flashback</string>
+    <string name="cancel">取消</string>
+    <string name="close">關閉</string>
+    <string name="create">建立</string>
+    <string name="save">儲存</string>
+    <string name="not_now">以後再說</string>
+    <string name="share">分享</string>
+    <string name="more">更多</string>
+    <string name="options">選項</string>
+    <string name="settings">設定</string>
+    <string name="loading">正在載入</string>
+    <string name="today">今天</string>
+    <string name="photo">照片</string>
+
+    <plurals name="photos">
+        <item quantity="other">{n} 張照片</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="other">{n}年</item>
+    </plurals>
+    <plurals name="skipped_days">
+        <item quantity="other">已跳過 {n} 天沒有照片的日子</item>
+    </plurals>
+    <plurals name="trips">
+        <item quantity="other">{n} 次旅行</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">{n} 天</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="other">{n} 個相簿</item>
+    </plurals>
+    <plurals name="ago_years">
+        <item quantity="other">{n} 年前</item>
+    </plurals>
+    <string name="ago_this_year">今年早些時候</string>
+    <string name="photos_from_years">{years}，共 {photos}</string>
+    <string name="weekday_photos">{weekday}，{photos}</string>
+    <string name="ago_weekday">{ago} · {weekday}</string>
+    <string name="ago_weekday_photos">{ago} · {weekday}，{photos}</string>
+    <string name="photo_from">{date}的照片</string>
+    <string name="favorite_photo_from">{date}的收藏照片</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">今天</string>
+    <string name="tab_favorites">收藏</string>
+    <string name="tab_albums">相簿</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">看看每一年的今天是什麼樣子。</string>
+    <string name="welcome_body">Flashback 會找出你往年今天拍的照片，並按年份排列。</string>
+    <string name="welcome_denied">沒有照片存取權限，就沒有內容可以顯示。你可以稍後在「設定」中允許。</string>
+    <string name="show_my_photos">檢視我的照片</string>
+    <string name="privacy_line">你的照片只留在這部手機上。</string>
+
+    <!-- Daily reminder, on the welcome screen and in the notification -->
+    <string name="reminder_title_years">{day}有{years}的照片</string>
+    <string name="reminder_title_any">{day}有往年的照片</string>
+    <string name="reminder_body_oldest">最早的一張拍於{year}年。點一下回顧。</string>
+    <string name="reminder_body">點一下回顧。</string>
+    <string name="reminder_onboarding_title">每天一條提醒</string>
+    <string name="reminder_onboarding_body">只在有往年照片的日子提醒。時間可以稍後更改。</string>
+    <string name="turn_on_reminder">開啟提醒</string>
+
+    <!-- Today -->
+    <string name="today_loading">正在搜尋你的圖庫…</string>
+    <string name="today_none">這一天沒有照片</string>
+    <string name="pick_another_day">選擇其他日期</string>
+    <string name="layout_cards">年份卡片</string>
+    <string name="place_card_range">{trips}，從{first}到{last}。{photos}。</string>
+    <string name="place_card_one">{trips}，{first}。{photos}。</string>
+    <string name="place_been_before">你以前來過{city}</string>
+    <string name="trips_photos">{trips} · {photos}</string>
+    <string name="days_photos">{days}，{photos}</string>
+    <string name="see_city">檢視{city}</string>
+    <string name="places_title">常回去的地方</string>
+    <string name="places_note">當你來到以前去過的城市，「今天」會顯示你過去在那裡拍的照片。你的位置只留在這部手機上。城市列表來自 GeoNames (CC BY 4.0)。</string>
+    <string name="places_ask_title">顯示你常回去的地方的照片？</string>
+    <string name="places_ask_body">當你來到以前去過的城市，Flashback 會顯示你上次在那裡拍的照片。</string>
+    <string name="places_ask_private">只判斷城市，而且在這部手機上完成。不會發送任何資訊。</string>
+    <string name="places_ask_open_only">只在 App 開啟時檢查。</string>
+    <string name="places_ask_settings">隨時可以在「設定」中關閉。</string>
+    <string name="turn_on">開啟</string>
+    <string name="toast_location_off">允許使用位置才能檢視地點</string>
+    <string name="ios_location_permission">Flashback 會判斷你所在的城市，以顯示你過去在那裡拍的照片。你的位置只留在這部 iPhone 上。</string>
+    <string name="previous_day_photos">上一個有照片的日子</string>
+    <string name="next_day_photos">下一個有照片的日子</string>
+    <string name="back_to_today">回到今天</string>
+    <string name="select">選擇</string>
+    <string name="select_hint">點一下照片來選擇</string>
+    <string name="n_selected">已選擇 {photos}</string>
+    <string name="album">相簿</string>
+    <string name="share_year">分享{year}年</string>
+    <string name="empty_no_sources_title">沒有連結照片</string>
+    <string name="empty_title">{day}還沒有照片</string>
+    <string name="empty_no_sources_ios">允許 Flashback 使用 Apple 照片，檢視往年的這一天。</string>
+    <string name="empty_no_sources_android">允許 Flashback 使用手機中的照片，檢視往年的這一天。</string>
+    <string name="empty_nearby">往年的這一天你沒有拍照片。附近這幾天有一些。</string>
+    <string name="empty_none">往年的這一天你沒有拍照片。</string>
+    <string name="connect_photos">連結照片</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">上個月</string>
+    <string name="next_month">下個月</string>
+    <string name="day_no_photos">{day}，沒有照片</string>
+    <string name="day_photos_from">{day}，{years}，共 {photos}</string>
+
+    <!-- Photo viewer -->
+    <string name="favorite">收藏</string>
+    <string name="favorite_short">收藏</string>
+    <string name="unfavorite">取消收藏</string>
+    <string name="add_to_album">新增到相簿</string>
+    <string name="photo_n_of">第 {n} 張，共 {total} 張</string>
+    <string name="n_of_total">{n} / {total}</string>
+
+    <!-- Favorites -->
+    <string name="favorites_none">還沒有收藏</string>
+    <string name="favorites_empty_title">還沒有收藏</string>
+    <string name="favorites_empty_body">開啟任意照片，點一下愛心。不論是哪一天的照片，都會儲存在這裡。</string>
+
+    <!-- Albums -->
+    <string name="new_album">新增</string>
+    <string name="albums_empty_title">還沒有相簿</string>
+    <string name="albums_empty_body">在「今天」中點一下「選擇」，選幾張照片，再點一下「相簿」。</string>
+    <string name="album_made">{photos} · 建立於 {date}</string>
+    <string name="share_album">分享相簿</string>
+    <string name="save_to_photos">儲存到「照片」</string>
+    <string name="save_to_gallery">儲存到相簿</string>
+    <string name="rename">重新命名</string>
+    <string name="rename_album">重新命名相簿</string>
+    <string name="album_name">相簿名稱</string>
+    <string name="delete_album">刪除相簿</string>
+    <string name="delete_album_confirm">刪除「{name}」？</string>
+    <string name="delete_album_note">照片仍會保留在你的圖庫中。</string>
+    <string name="new_album_name">新相簿名稱</string>
+    <string name="album_name_example">例如：城市裡的秋天</string>
+    <string name="add_to_existing">或新增到現有相簿</string>
+    <string name="add_to_named">新增到「{name}」</string>
+
+    <!-- Settings -->
+    <string name="photo_sources">照片來源</string>
+    <string name="phone_photos">這部手機上的照片</string>
+    <string name="connected">已連結</string>
+    <string name="not_connected">未連結</string>
+    <string name="daily_reminder">每日提醒</string>
+    <string name="change_reminder_time">更改提醒時間</string>
+    <string name="reminder_settings_note">只在有往年照片的日子提醒。點一下時間即可更改。</string>
+
+    <!-- Hidden dates, layout and the share sheet -->
+    <string name="you_hid_date">你隱藏了這個日期</string>
+    <string name="hide_date">隱藏日期</string>
+    <string name="hide_day">隱藏{day}</string>
+    <string name="show_day_again">重新顯示{day}</string>
+    <string name="hidden_note">隱藏的日期不會自動出現，也不會出現在提醒中。</string>
+    <string name="hidden_dates">隱藏的日期</string>
+    <string name="show">顯示</string>
+    <string name="day_is_hidden">{day}已隱藏</string>
+    <string name="hidden_body">它不會自動出現，也不會出現在提醒中。</string>
+    <string name="show_it_again">重新顯示</string>
+    <string name="toast_day_hidden">已隱藏{day}</string>
+    <string name="toast_day_shown">已重新顯示{day}</string>
+    <string name="layout">版面</string>
+    <string name="layout_all_years">所有年份</string>
+    <string name="layout_one_year">一次一年</string>
+    <string name="newest">最新</string>
+    <string name="oldest">最早</string>
+    <string name="save_copies_photos">儲存到「照片」中的相簿</string>
+    <string name="save_copies_gallery">將副本儲存到圖片</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="toast_reminder_set">每日提醒時間：{time}</string>
+    <string name="toast_apple_connected">已連結 Apple 照片</string>
+    <string name="toast_notifications_off">通知已在「設定」中關閉</string>
+    <string name="toast_allow_access">請在「設定」中允許存取照片</string>
+    <string name="toast_favorited">已新增到收藏</string>
+    <string name="toast_unfavorited">已從收藏中移除</string>
+    <string name="toast_album_created">相簿已建立</string>
+    <string name="toast_added_to">已新增到「{name}」</string>
+    <string name="toast_allow_save">允許存取照片才能儲存</string>
+    <string name="toast_saved_photos">已儲存到「照片」</string>
+    <string name="toast_saved_gallery">已儲存到 Pictures/Flashback</string>
+    <string name="toast_save_failed">無法儲存相簿</string>
+
+    <!-- iPhone photo access prompts -->
+    <string name="ios_photos_permission">Flashback 會顯示你往年今天拍的照片。</string>
+    <string name="ios_photos_add_permission">在你需要時，Flashback 會把你的相簿和短片儲存到「照片」。</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">往年今日</string>
+    <string name="widget_description">往年這一天的一張照片</string>
+    <string name="widget_empty">這一天還沒有照片</string>
+    <string name="widget_open_app">開啟 Flashback 檢視這一天的照片</string>
+
+    <!-- Sample albums for the README screenshots -->
+    <string name="demo_album_fall">秋天的週末</string>
+    <string name="demo_album_garden">奶奶的花園</string>
+
+    <!-- Reels: a short video of picked photos, each stamped with its date -->
+    <string name="reel">短片</string>
+    <string name="make_reel">製作短片</string>
+    <string name="reel_title">新短片</string>
+    <string name="reel_preview">短片預覽</string>
+    <string name="reel_play">播放</string>
+    <string name="reel_pause">暫停</string>
+    <string name="reel_tab_stamp">日期印記</string>
+    <string name="reel_tab_transition">轉場</string>
+    <string name="reel_look_year">大字年份</string>
+    <string name="reel_look_film">底片日期</string>
+    <string name="reel_look_clean">簡潔</string>
+    <string name="reel_move_fade">淡入淡出</string>
+    <string name="reel_move_slide">滑動</string>
+    <string name="reel_move_zoom">縮放</string>
+    <string name="reel_move_flash">閃光</string>
+    <string name="reel_move_fade_note">一張照片漸漸融入下一張。</string>
+    <string name="reel_move_slide_note">照片從側邊推入。</string>
+    <string name="reel_move_zoom_note">舊照片放大並淡出，下一張隨之出現。</string>
+    <string name="reel_move_flash_note">照片之間閃過一道白色閃光。</string>
+    <string name="reel_order">順序</string>
+    <string name="reel_newest_first">最新的在前</string>
+    <string name="reel_oldest_first">最早的在前</string>
+    <string name="reel_speed">速度</string>
+    <string name="reel_speed_fast">快</string>
+    <string name="reel_speed_normal">正常</string>
+    <string name="reel_speed_slow">慢</string>
+    <string name="reel_size">尺寸</string>
+    <string name="reel_photo">照片</string>
+    <string name="reel_whole">完整</string>
+    <string name="reel_fill">填滿</string>
+    <string name="reel_end_card">片尾卡</string>
+    <string name="reel_on">開</string>
+    <string name="reel_off">關</string>
+    <string name="reel_years_range">{years} · {from} 至 {to}</string>
+    <string name="reel_making">正在製作短片</string>
+    <string name="reel_making_note">在你的手機上製作。照片不會離開手機。</string>
+    <string name="reel_failed">無法製作短片，請重試。</string>
+    <string name="reel_need_two">請至少選擇 2 張照片來製作短片</string>
+    <plurals name="reel_too_many">
+        <item quantity="other">一個短片最多 {n} 張照片，因此只用前 {n} 張</item>
+    </plurals>
+    <string name="reel_save">儲存</string>
+    <string name="toast_reel_saved">已儲存到 Movies/Flashback</string>
+
+    <!-- Accessibility, permissions, selection, albums, places, reels and info -->
+    <string name="open_settings">開啟設定</string>
+    <string name="limited_access">部分存取權限</string>
+    <string name="limited_access_note">僅顯示你選擇的照片。隨時可以新增更多。</string>
+    <string name="manage_photos">管理</string>
+    <string name="select_all">全選</string>
+    <string name="clear_selection">清除</string>
+    <string name="select_year">選擇這一年</string>
+    <string name="deselect_year">取消選擇</string>
+    <string name="undo">復原</string>
+    <string name="photo_unavailable">無法載入照片</string>
+    <string name="retry">重試</string>
+    <string name="loading_hd">正在載入完整照片…</string>
+    <string name="remove_from_album">從相簿中移除</string>
+    <string name="already_in_album">已在「{name}」中</string>
+    <string name="album_empty">這個相簿還沒有照片。</string>
+    <string name="album_deleted">已刪除「{name}」</string>
+    <string name="home_city">常駐城市</string>
+    <string name="change">更改</string>
+    <string name="places_scanning">正在掃描你的照片…</string>
+    <string name="reel_reduce_motion_note">已開啟減弱動態效果，閃光將改為柔和淡入淡出。</string>
+    <string name="reel_playing">正在播放</string>
+    <string name="reel_paused">已暫停</string>
+    <string name="day_upcoming">{day}，尚未到來</string>
+    <string name="share_failed">無法開啟分享面板。</string>
+    <string name="info">資訊</string>
+    <string name="show_this_day">顯示這一天</string>
+    <string name="licenses">開放原始碼授權</string>
+</language>

@@ -150,13 +150,21 @@ enum L {
     static func pick(preferred: [String], available: [String]) -> (code: String, tag: String) {
         let have = Dictionary(available.map { ($0.lowercased(), $0) }, uniquingKeysWith: { a, _ in a })
         for tag in preferred {
-            let parts = tag.replacingOccurrences(of: "_", with: "-").split(separator: "-").map(String.init)
+            let parts = chineseScript(tag.replacingOccurrences(of: "_", with: "-").split(separator: "-").map(String.init))
             // Try "pt-BR" before "pt".
             for n in stride(from: parts.count, through: 1, by: -1) {
                 if let code = have[parts.prefix(n).joined(separator: "-").lowercased()] { return (code, tag) }
             }
         }
         return ("en", "en")
+    }
+
+    /// Taiwan, Hong Kong and Macau write Chinese in traditional characters, so a tag such as
+    /// "zh-TW" with no script reads as "zh-Hant-TW". Other tags come back as they are.
+    static func chineseScript(_ parts: [String]) -> [String] {
+        guard parts.count >= 2, parts[0].lowercased() == "zh", parts[1].count != 4,
+              ["tw", "hk", "mo"].contains(parts[1].lowercased()) else { return parts }
+        return [parts[0], "Hant"] + parts.dropFirst()
     }
 
     static func load(_ code: String) -> Strings? {
