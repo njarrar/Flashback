@@ -148,6 +148,8 @@ jobs:
   screenshots:
     if: github.event_name == 'push' || inputs.screenshots
     runs-on: macos-15
+    # A simulator that never boots would hold the job for six hours.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Pick Xcode 26
