@@ -80,6 +80,8 @@
     <string name="today_none">এই তারিখে কোনো ছবি নেই</string>
     <string name="pick_another_day">অন্য দিন বেছে নিন</string>
     <string name="layout_cards">বছরের কার্ড</string>
+    <string name="language">ভাষা</string>
+    <string name="language_phone">ফোনের ভাষা</string>
     <string name="place_card_range">{trips}, {first} থেকে {last}। {photos}।</string>
     <string name="place_card_one">{trips}, {first}। {photos}।</string>
     <string name="place_been_before">আপনি আগেও {city}-এ গিয়েছেন</string>

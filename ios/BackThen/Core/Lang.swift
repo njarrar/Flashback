@@ -130,9 +130,10 @@ enum L {
             .map { $0.deletingPathExtension().lastPathComponent }.sorted()
     }
 
-    /// Picks the language once, at launch.
-    static func start(preferred: [String] = Locale.preferredLanguages) {
-        let (code, tag) = pick(preferred: preferred, available: available)
+    /// Picks the language at launch, and again when it changes in Settings.
+    static func start(preferred: [String] = Locale.preferredLanguages, choice: String? = nil) {
+        let (code, tag) = pick(preferred: preferred, available: available, choice: choice ?? self.choice,
+                               region: Locale.current.region?.identifier)
         let loaded = load(code) ?? english
         use(loaded, locale: Locale(identifier: tag))
     }
@@ -150,13 +151,60 @@ enum L {
     static func pick(preferred: [String], available: [String]) -> (code: String, tag: String) {
         let have = Dictionary(available.map { ($0.lowercased(), $0) }, uniquingKeysWith: { a, _ in a })
         for tag in preferred {
-            let parts = chineseScript(tag.replacingOccurrences(of: "_", with: "-").split(separator: "-").map(String.init))
-            // Try "pt-BR" before "pt".
-            for n in stride(from: parts.count, through: 1, by: -1) {
-                if let code = have[parts.prefix(n).joined(separator: "-").lowercased()] { return (code, tag) }
-            }
+            if let code = match(tag, have) { return (code, tag) }
         }
         return ("en", "en")
+    }
+
+    /// Like `pick`, but a language chosen in Settings wins over the phone's list. Dates and
+    /// digits keep the phone's own tag for that language when it has one ("ar-MA"), else the
+    /// phone's region ("de-US"). An empty or unknown choice follows the phone.
+    static func pick(preferred: [String], available: [String], choice: String, region: String?) -> (code: String, tag: String) {
+        guard !choice.isEmpty, let code = available.first(where: { $0.lowercased() == choice.lowercased() }) else {
+            return pick(preferred: preferred, available: available)
+        }
+        let only = [code.lowercased(): code]
+        if let tag = preferred.first(where: { match($0, only) != nil }) { return (code, tag) }
+        if let region, !region.isEmpty { return (code, "\(code)-\(region)") }
+        return (code, code)
+    }
+
+    /// The language file a tag such as "pt-BR" or "zh-TW" reads from, if there is one.
+    private static func match(_ tag: String, _ have: [String: String]) -> String? {
+        let parts = chineseScript(tag.replacingOccurrences(of: "_", with: "-").split(separator: "-").map(String.init))
+        // Try "pt-BR" before "pt".
+        for n in stride(from: parts.count, through: 1, by: -1) {
+            if let code = have[parts.prefix(n).joined(separator: "-").lowercased()] { return code }
+        }
+        return nil
+    }
+
+    // MARK: The language chosen in Settings
+
+    private static let choiceKey = "appLanguage"
+
+    /// Kept in the folder the app shares with its widget, so both speak the same language.
+    private static var choiceDefaults: UserDefaults {
+        UserDefaults(suiteName: "group.com.njarrar.backthen") ?? .standard
+    }
+
+    /// The language picked in Settings, such as "de", or "" to follow the phone.
+    static var choice: String {
+        get { choiceDefaults.string(forKey: choiceKey) ?? "" }
+        set {
+            if newValue.isEmpty {
+                choiceDefaults.removeObject(forKey: choiceKey)
+            } else {
+                choiceDefaults.set(newValue, forKey: choiceKey)
+            }
+        }
+    }
+
+    /// Every language in the app with its own name for itself ("Deutsch", "العربية"), for the
+    /// list in Settings.
+    static let choices: [(code: String, name: String)] = available.map { code in
+        let name = load(code)?.name ?? ""
+        return (code, name.isEmpty ? code : name)
     }
 
     /// Taiwan, Hong Kong and Macau write Chinese in traditional characters, so a tag such as

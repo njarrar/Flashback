@@ -209,6 +209,27 @@ final class LangTests: XCTestCase {
         XCTAssertEqual(L.lang.code, "en")
     }
 
+    /// A language picked in Settings wins over the phone's, keeps the phone's tag for it when
+    /// there is one, and an empty or unknown choice follows the phone.
+    func testChosenLanguageWinsOverThePhone() {
+        let have = ["ar", "de", "en", "fr", "zh", "zh-Hant"]
+        XCTAssertEqual(L.pick(preferred: ["fr-FR"], available: have, choice: "de", region: "US").code, "de")
+        XCTAssertEqual(L.pick(preferred: ["fr-FR"], available: have, choice: "de", region: "US").tag, "de-US")
+        XCTAssertEqual(L.pick(preferred: ["fr-FR", "ar-MA"], available: have, choice: "ar", region: "FR").tag, "ar-MA")
+        XCTAssertEqual(L.pick(preferred: ["en-US"], available: have, choice: "zh-Hant", region: "US").code, "zh-Hant")
+        XCTAssertEqual(L.pick(preferred: ["zh-TW"], available: have, choice: "zh", region: "TW").tag, "zh-TW")
+        XCTAssertEqual(L.pick(preferred: ["fr-FR"], available: have, choice: "", region: "FR").code, "fr")
+        XCTAssertEqual(L.pick(preferred: ["fr-FR"], available: have, choice: "xx", region: "FR").code, "fr")
+        XCTAssertEqual(L.pick(preferred: [], available: have, choice: "en", region: nil).tag, "en")
+    }
+
+    /// Every language in the list has its own name, and the list covers every file.
+    func testLanguageListNamesEveryLanguage() {
+        XCTAssertEqual(L.choices.map(\.code), L.available)
+        for lang in L.choices { XCTAssertNotEqual(lang.name, lang.code, lang.code) }
+        XCTAssertEqual(L.choices.first { $0.code == "ar" }?.name, "العربية")
+    }
+
     /// Persian and Urdu letters that Tajawal lacks are all in Vazirmatn, in every weight.
     func testPersianFontHasPersianAndUrduLetters() {
         Nunito.register()

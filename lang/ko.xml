@@ -72,6 +72,8 @@
     <string name="today_none">이 날짜에는 사진이 없습니다</string>
     <string name="pick_another_day">다른 날 고르기</string>
     <string name="layout_cards">연도 카드</string>
+    <string name="language">언어</string>
+    <string name="language_phone">기기 언어</string>
     <string name="place_card_range">{trips}, {first}~{last}. {photos}.</string>
     <string name="place_card_one">{trips}, {first}. {photos}.</string>
     <string name="place_been_before">전에도 와 본 곳: {city}</string>

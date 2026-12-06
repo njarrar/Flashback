@@ -120,9 +120,25 @@ rather than take shots without real photos.
   opens Today when tapped.
 - **Daily reminder.** One notification a day at a time you choose, and only on days
   that have photos from past years. Tapping it opens that day.
+- **Language.** The phone's language by default, or any of the app's 19 languages,
+  picked in Settings. Each one is listed in its own name.
 - **Looks native on each phone.** The system tab bar and sheets on iPhone, with text
   that grows with the system text size; a large top app bar and navigation bar on
   Android. Light and dark mode.
+
+## What's new in 1.33
+
+Pick the app's language in Settings, on both apps.
+
+- **Language in Settings.** A new Language row lists Phone language (the default)
+  and each of the 19 languages in its own name, such as Deutsch or العربية. A pick
+  redraws the app at once in that language, right to left for Arabic, Persian and
+  Urdu, with the right font. The widget and the daily reminder follow it too.
+- **Dates and digits.** The app keeps the phone's own way of writing dates for the
+  picked language when the phone lists it (such as Arabic as in Morocco), and uses
+  the phone's region otherwise.
+- **Tests** on both apps check that a picked language wins over the phone's, that an
+  unknown one falls back to the phone's, and that every language names itself.
 
 ## What's new in 1.32
 
@@ -818,7 +834,8 @@ packs the folder as app assets; on iPhone a build step copies it into the app.
 ```
 
 At launch each app picks the first language in the phone's list that has a file,
-and falls back to English. A word missing from a file also comes from English.
+and falls back to English. A language picked in Settings wins over the phone's list;
+"Phone language" goes back to the phone's. A word missing from a file also comes from English.
 Words hold `{slots}` that the app fills in, so each language can put them in its
 own order. In code, `L.s("tab_today")` gets a word and `L.p("photos", 3)` gets a
 plural, the same on both apps.

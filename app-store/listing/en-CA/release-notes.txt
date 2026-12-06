@@ -1,1 +1,1 @@
-Flashback now speaks German, Italian, Russian, Turkish, Indonesian, Vietnamese, Japanese, Korean and Traditional Chinese. That makes 19 languages.
+You can now pick Flashback's language in Settings, from any of its 19 languages, or keep your phone's language.

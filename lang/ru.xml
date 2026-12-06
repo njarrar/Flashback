@@ -94,6 +94,8 @@
     <string name="today_none">В этот день нет фото</string>
     <string name="pick_another_day">Выбрать другой день</string>
     <string name="layout_cards">Карточки по годам</string>
+    <string name="language">Язык</string>
+    <string name="language_phone">Язык телефона</string>
     <string name="place_card_range">{trips}, с {first} по {last}. {photos}.</string>
     <string name="place_card_one">{trips}, {first}. {photos}.</string>
     <string name="place_been_before">Вы уже бывали здесь: {city}</string>

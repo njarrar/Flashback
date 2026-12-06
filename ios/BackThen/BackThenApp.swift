@@ -15,6 +15,8 @@ struct BackThenApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                // A new language from Settings draws every screen again, in its words and direction.
+                .id(store.langVersion)
                 .environment(store)
                 .tint(Palette.accent)
                 // Right to left for Arabic, and dates and digits in the app's language.

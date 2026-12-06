@@ -194,6 +194,24 @@ class LangTest {
         assertEquals("vi", L.pick(listOf("vi-VN"), all).first)
     }
 
+    @Test fun chosenLanguageWinsOverThePhone() {
+        val have = listOf("ar", "de", "en", "fr", "zh", "zh-Hant")
+        assertEquals("de" to "de-US", L.pick(listOf("fr-FR"), have, "de", "US"))
+        assertEquals("ar" to "ar-MA", L.pick(listOf("fr-FR", "ar-MA"), have, "ar", "FR"))
+        assertEquals("zh-Hant", L.pick(listOf("en-US"), have, "zh-Hant", "US").first)
+        assertEquals("zh" to "zh-TW", L.pick(listOf("zh-TW"), have, "zh", "TW"))
+        assertEquals("fr", L.pick(listOf("fr-FR"), have, "", "FR").first)
+        assertEquals("fr", L.pick(listOf("fr-FR"), have, "xx", "FR").first)
+        assertEquals("en" to "en", L.pick(emptyList(), have, "en", ""))
+    }
+
+    @Test fun everyLanguageNamesItself() {
+        for (code in LangFiles.codes) {
+            val name = LangFiles.load(code).name
+            assert(name.isNotBlank() && name != code) { "$code has no name of its own" }
+        }
+    }
+
     @Test fun missingWordsFallBackToEnglishUsingEnglishPluralRule() {
         L.use(en, Strings("ar", strings = mapOf("tab_today" to "اليوم")), Locale.ENGLISH)
         assertEquals("اليوم", L.s("tab_today"))
