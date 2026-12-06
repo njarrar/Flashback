@@ -73,6 +73,8 @@
     <string name="today_none">Không có ảnh vào ngày này</string>
     <string name="pick_another_day">Chọn ngày khác</string>
     <string name="layout_cards">Thẻ theo năm</string>
+    <string name="language">Ngôn ngữ</string>
+    <string name="language_phone">Ngôn ngữ của máy</string>
     <string name="place_card_range">{trips}, từ {first} đến {last}. {photos}.</string>
     <string name="place_card_one">{trips}, {first}. {photos}.</string>
     <string name="place_been_before">Bạn từng đến {city}</string>

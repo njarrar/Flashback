@@ -74,6 +74,8 @@
     <string name="today_none">这一天没有照片</string>
     <string name="pick_another_day">选择其他日期</string>
     <string name="layout_cards">年份卡片</string>
+    <string name="language">语言</string>
+    <string name="language_phone">手机语言</string>
     <string name="place_card_range">{trips}，从{first}到{last}。{photos}。</string>
     <string name="place_card_one">{trips}，{first}。{photos}。</string>
     <string name="place_been_before">你以前来过{city}</string>

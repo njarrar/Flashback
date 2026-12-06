@@ -81,6 +81,8 @@
     <string name="today_none">در این تاریخ عکسی نیست</string>
     <string name="pick_another_day">روز دیگری انتخاب کنید</string>
     <string name="layout_cards">کارت‌های سال</string>
+    <string name="language">زبان</string>
+    <string name="language_phone">زبان گوشی</string>
     <string name="place_card_range">{trips}، از {first} تا {last}. {photos}.</string>
     <string name="place_card_one">{trips}، {first}. {photos}.</string>
     <string name="place_been_before">قبلاً به {city} آمده‌اید</string>

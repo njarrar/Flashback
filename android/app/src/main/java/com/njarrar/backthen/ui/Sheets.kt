@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PhoneAndroid
@@ -94,6 +95,8 @@ import com.njarrar.backthen.core.L
 import com.njarrar.backthen.core.MonthDay
 import com.njarrar.backthen.core.Photo
 import com.njarrar.backthen.core.label
+import com.njarrar.backthen.core.languageChoice
+import com.njarrar.backthen.core.languageChoices
 import com.njarrar.backthen.data.CAN_SAVE_TO_GALLERY
 import com.njarrar.backthen.data.SavedState
 import com.njarrar.backthen.data.YearLayout
@@ -231,11 +234,16 @@ fun SettingsSheet(
     onHomeCity: ((Int?) -> Unit)? = null,
     onDismiss: () -> Unit,
     onPlaces: ((Boolean) -> Unit)? = null,
+    onLanguage: ((String) -> Unit)? = null,
 ) {
     val p = LocalPalette.current
     val context = LocalContext.current
     var pickingTime by rememberSaveable { mutableStateOf(false) }
     var pickingHome by rememberSaveable { mutableStateOf(false) }
+    var pickingLanguage by rememberSaveable { mutableStateOf(false) }
+    val languages = remember { languageChoices(context) }
+    val languageNow = remember { languageChoice(context) }
+    val languageName = languages.firstOrNull { it.first == languageNow }?.second ?: L.s("language_phone")
 
     BottomSheet(onDismiss) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -413,6 +421,27 @@ fun SettingsSheet(
 
             HorizontalDivider(color = p.line)
 
+            if (onLanguage != null) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(role = Role.Button) { pickingLanguage = true }
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Icon(Icons.Outlined.Language, null, tint = p.ink)
+                    Column(Modifier.weight(1f)) {
+                        T(L.s("language"), weight = FontWeight.SemiBold)
+                        T(languageName, size = 13, muted = true)
+                    }
+                    T(L.s("change"), size = 14, weight = FontWeight.SemiBold, color = p.accInk)
+                }
+                HorizontalDivider(color = p.line)
+            }
+
             val hidden = day.key in state.hiddenDates
             Row(
                 Modifier
@@ -468,6 +497,40 @@ fun SettingsSheet(
             },
             dismissButton = {
                 TextButton(onClick = { pickingTime = false }) { T(L.s("cancel"), weight = FontWeight.SemiBold) }
+            },
+        )
+    }
+
+    if (pickingLanguage && onLanguage != null) {
+        AlertDialog(
+            onDismissRequest = { pickingLanguage = false },
+            containerColor = p.surface,
+            title = { T(L.s("language"), size = 20, weight = FontWeight.Bold) },
+            text = {
+                LazyColumn(Modifier.heightIn(max = 420.dp).selectableGroup()) {
+                    items(listOf("" to L.s("language_phone")) + languages, key = { it.first }) { (code, name) ->
+                        val on = code == languageNow
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .selectable(selected = on, role = Role.RadioButton) {
+                                    pickingLanguage = false
+                                    if (!on) onLanguage(code)
+                                }
+                                .padding(horizontal = 8.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            T(name, size = 15, weight = if (on) FontWeight.Bold else FontWeight.Medium, modifier = Modifier.weight(1f))
+                            if (on) Icon(Icons.Filled.Check, null, tint = Accent, modifier = Modifier.size(18.dp))
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { pickingLanguage = false }) { T(L.s("close"), weight = FontWeight.SemiBold) }
             },
         )
     }

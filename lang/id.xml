@@ -72,6 +72,8 @@
     <string name="today_none">Tidak ada foto pada tanggal ini</string>
     <string name="pick_another_day">Pilih hari lain</string>
     <string name="layout_cards">Kartu tahun</string>
+    <string name="language">Bahasa</string>
+    <string name="language_phone">Bahasa ponsel</string>
     <string name="place_card_range">{trips}, dari {first} sampai {last}. {photos}.</string>
     <string name="place_card_one">{trips}, {first}. {photos}.</string>
     <string name="place_been_before">Kamu pernah ke {city}</string>

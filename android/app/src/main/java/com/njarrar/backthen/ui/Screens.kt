@@ -178,11 +178,13 @@ import com.njarrar.backthen.core.fullDate
 import com.njarrar.backthen.core.homeCity
 import com.njarrar.backthen.core.label
 import com.njarrar.backthen.core.localDate
+import com.njarrar.backthen.core.setLanguageChoice
 import com.njarrar.backthen.core.nearbyDays
 import com.njarrar.backthen.core.shortLabel
 import com.njarrar.backthen.core.swipeTarget
 import com.njarrar.backthen.core.trips
 import com.njarrar.backthen.core.yearsForDay
+import com.njarrar.backthen.widget.TodayWidget
 import com.njarrar.backthen.data.CAN_SAVE_TO_GALLERY
 import com.njarrar.backthen.data.YearLayout
 import kotlinx.coroutines.delay
@@ -1256,6 +1258,12 @@ fun TodayScreen(
             onHomeCity = { id -> vm.setHomeCity(id) },
             onDismiss = { settings = false },
             onPlaces = if (!hasCities) null else { on -> if (on) askPlaces.launch(vm.places.permissions) else vm.setPlaces(false) },
+            // The screen starts again in the new language and direction; the widget follows.
+            onLanguage = { code ->
+                setLanguageChoice(context, code)
+                TodayWidget.refresh(context)
+                context.findActivity()?.recreate()
+            },
         )
     }
 

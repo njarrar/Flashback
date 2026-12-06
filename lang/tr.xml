@@ -80,6 +80,8 @@
     <string name="today_none">Bu tarihte fotoğraf yok</string>
     <string name="pick_another_day">Başka bir gün seç</string>
     <string name="layout_cards">Yıl kartları</string>
+    <string name="language">Dil</string>
+    <string name="language_phone">Telefonun dili</string>
     <string name="place_card_range">{trips}, {first} ile {last} arası. {photos}.</string>
     <string name="place_card_one">{trips}, {first}. {photos}.</string>
     <string name="place_been_before">Daha önce de buradaydın: {city}</string>

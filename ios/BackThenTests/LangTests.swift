@@ -1,4 +1,5 @@
 import CoreText
+import SwiftUI
 import UIKit
 import XCTest
 @testable import Back_Then
@@ -207,6 +208,85 @@ final class LangTests: XCTestCase {
         }
         L.start(preferred: [])
         XCTAssertEqual(L.lang.code, "en")
+    }
+
+    /// A language picked in Settings wins over the phone's, keeps the phone's tag for it when
+    /// there is one, and an empty or unknown choice follows the phone.
+    func testChosenLanguageWinsOverThePhone() {
+        let have = ["ar", "de", "en", "fr", "zh", "zh-Hant"]
+        XCTAssertEqual(L.pick(preferred: ["fr-FR"], available: have, choice: "de", region: "US").code, "de")
+        XCTAssertEqual(L.pick(preferred: ["fr-FR"], available: have, choice: "de", region: "US").tag, "de-US")
+        XCTAssertEqual(L.pick(preferred: ["fr-FR", "ar-MA"], available: have, choice: "ar", region: "FR").tag, "ar-MA")
+        XCTAssertEqual(L.pick(preferred: ["en-US"], available: have, choice: "zh-Hant", region: "US").code, "zh-Hant")
+        XCTAssertEqual(L.pick(preferred: ["zh-TW"], available: have, choice: "zh", region: "TW").tag, "zh-TW")
+        XCTAssertEqual(L.pick(preferred: ["fr-FR"], available: have, choice: "", region: "FR").code, "fr")
+        XCTAssertEqual(L.pick(preferred: ["fr-FR"], available: have, choice: "xx", region: "FR").code, "fr")
+        XCTAssertEqual(L.pick(preferred: [], available: have, choice: "en", region: nil).tag, "en")
+    }
+
+    /// Every language in the list has its own name, and the list covers every file.
+    func testLanguageListNamesEveryLanguage() {
+        XCTAssertEqual(L.choices.map(\.code), L.available)
+        for lang in L.choices { XCTAssertNotEqual(lang.name, lang.code, lang.code) }
+        XCTAssertEqual(L.choices.first { $0.code == "ar" }?.name, "العربية")
+    }
+
+    /// Picks every language in Settings and goes back to the phone's, the way a person does,
+    /// drawing the welcome screen and Settings in each, with the reminder and widget words.
+    @MainActor
+    func testSwitchingEveryLanguageInSettings() throws {
+        let before = L.choice
+        defer {
+            L.choice = before
+            L.start()
+        }
+        L.choice = ""
+        L.start()
+        let phone = L.lang.code
+        let englishKeys = Set(try load("en").strings.keys)
+        let dir = FileManager.default.temporaryDirectory.appending(path: "lang-test-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = AppStore(storageURL: dir.appending(path: "state.json"), persist: false)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        let codes = L.choices.map(\.code)
+        XCTAssertEqual(codes.count, 19)
+        var switches = 0
+        for code in codes + [""] + codes.reversed() + [""] {
+            store.setLanguage(code)
+            switches += 1
+            XCTAssertEqual(store.langVersion, switches)
+            XCTAssertEqual(L.choice, code)
+            let expected = code.isEmpty ? phone : code
+            XCTAssertEqual(L.lang.code, expected, code)
+            XCTAssertEqual(Set(L.lang.strings.keys), englishKeys, code)
+            XCTAssertEqual(L.lang.rtl, ["ar", "fa", "ur"].contains(expected), code)
+            for word in [L.s("language"), L.s("language_phone"), L.s("settings")] {
+                XCTAssertFalse(word.contains("_"), "\(code): shows a key: \(word)")
+            }
+            let md = MonthDay(month: 9, day: 16)
+            let text = try XCTUnwrap(Reminders.text(for: md, years: [2024, 2019]), code)
+            XCTAssertFalse(text.title.contains("reminder_") || text.body.contains("reminder_"), code)
+            // The widget reads the same choice when it starts.
+            L.start()
+            XCTAssertEqual(L.lang.code, expected, "widget: \(code)")
+            // Draw the app and Settings in this language, as the app does after a switch.
+            let direction: LayoutDirection = L.lang.rtl ? .rightToLeft : .leftToRight
+            for view in [AnyView(RootView()), AnyView(SettingsSheet())] {
+                let host = UIHostingController(rootView: view
+                    .id(store.langVersion)
+                    .environment(store)
+                    .environment(\.layoutDirection, direction)
+                    .environment(\.locale, L.locale))
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                host.view.setNeedsLayout()
+                host.view.layoutIfNeeded()
+                RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+            }
+        }
+        window.rootViewController = nil
+        XCTAssertEqual(L.lang.code, phone)
     }
 
     /// Persian and Urdu letters that Tajawal lacks are all in Vazirmatn, in every weight.

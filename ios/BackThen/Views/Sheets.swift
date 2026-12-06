@@ -563,6 +563,9 @@ struct SettingsSheet: View {
                 .background(Palette.fill, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
 
                 Divider()
+                languageRow
+
+                Divider()
                 let day = store.day
                 let hidden = store.isHidden(day)
                 Button {
@@ -646,6 +649,37 @@ struct SettingsSheet: View {
         } message: {
             Text("GeoNames: CC BY 4.0\nNunito, Tajawal & Vazirmatn: SIL Open Font License 1.1")
         }
+    }
+
+    /// Phone language, or one of the app's languages in its own name.
+    private var languageRow: some View {
+        let choice = L.choice
+        let current = L.choices.first { $0.code == choice }?.name ?? L.s("language_phone")
+        return HStack(spacing: 12) {
+            Image(systemName: "globe").font(.system(size: 17)).frame(width: 22).foregroundStyle(Palette.ink)
+            Text(L.s("language")).font(.nunito(16, .semibold)).foregroundStyle(Palette.ink)
+            Spacer()
+            Menu {
+                Picker(L.s("language"), selection: Binding(get: { L.choice }, set: { store.setLanguage($0) })) {
+                    Text(L.s("language_phone")).tag("")
+                    ForEach(L.choices, id: \.code) { lang in
+                        Text(lang.name).tag(lang.code)
+                    }
+                }
+            } label: {
+                Text(current)
+                    .font(.nunito(14, .semibold))
+                    .foregroundStyle(Palette.ink)
+                    .lineLimit(1)
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 36)
+                    .background(Palette.fill, in: Capsule())
+                    .frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .accessibilityLabel(L.s("language"))
+            .accessibilityValue(current)
+        }
+        .frame(minHeight: 44)
     }
 
     @ViewBuilder

@@ -79,6 +79,8 @@
     <string name="today_none">Nessuna foto in questa data</string>
     <string name="pick_another_day">Scegli un altro giorno</string>
     <string name="layout_cards">Schede per anno</string>
+    <string name="language">Lingua</string>
+    <string name="language_phone">Lingua del telefono</string>
     <string name="place_card_range">{trips}, dal {first} al {last}. {photos}.</string>
     <string name="place_card_one">{trips}, {first}. {photos}.</string>
     <string name="place_been_before">Sei già stato a {city}</string>

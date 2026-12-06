@@ -137,13 +137,32 @@ object L {
     fun pick(preferred: List<String>, available: List<String>): Pair<String, String> {
         val have = available.associateBy { it.lowercase() }
         for (tag in preferred) {
-            val parts = chineseScript(tag.replace('_', '-').split('-'))
-            // Try "pt-BR" before "pt".
-            for (n in parts.size downTo 1) {
-                have[parts.take(n).joinToString("-").lowercase()]?.let { return it to tag }
-            }
+            match(tag, have)?.let { return it to tag }
         }
         return "en" to "en"
+    }
+
+    /**
+     * Like [pick], but a language chosen in Settings wins over the phone's list. Dates and
+     * digits keep the phone's own tag for that language when it has one ("ar-MA"), else the
+     * phone's region ("de-US"). An empty or unknown choice follows the phone.
+     */
+    fun pick(preferred: List<String>, available: List<String>, choice: String, region: String?): Pair<String, String> {
+        val code = available.firstOrNull { choice.isNotEmpty() && it.equals(choice, ignoreCase = true) }
+            ?: return pick(preferred, available)
+        val only = mapOf(code.lowercase() to code)
+        preferred.firstOrNull { match(it, only) != null }?.let { return code to it }
+        return code to if (region.isNullOrEmpty()) code else "$code-$region"
+    }
+
+    /** The language file a tag such as "pt-BR" or "zh-TW" reads from, if there is one. */
+    private fun match(tag: String, have: Map<String, String>): String? {
+        val parts = chineseScript(tag.replace('_', '-').split('-'))
+        // Try "pt-BR" before "pt".
+        for (n in parts.size downTo 1) {
+            have[parts.take(n).joinToString("-").lowercase()]?.let { return it }
+        }
+        return null
     }
 
     /**
