@@ -101,7 +101,7 @@ jobs:
         if: env.KEEP_SHOTS != 'yes'
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          LANGS: en fr es ar pt zh ur bn fa hi
+          LANGS: en fr es ar pt zh ur bn fa hi de it ru tr id vi ja ko zh-Hant
         with:
           api-level: 34
           target: google_apis

@@ -124,6 +124,45 @@ rather than take shots without real photos.
   that grows with the system text size; a large top app bar and navigation bar on
   Android. Light and dark mode.
 
+## What's new in 1.32
+
+Nine more languages, so the apps now speak 19.
+
+- **German, Italian, Russian, Turkish, Indonesian, Vietnamese, Japanese, Korean and
+  Traditional Chinese.** New files in `lang/` (`de`, `it`, `ru`, `tr`, `id`, `vi`, `ja`,
+  `ko`, `zh-Hant`), read by both apps. Russian has its own plural forms (1 год, 3 года,
+  5 лет). Nunito already has the German, Turkish, Vietnamese and Russian letters;
+  Japanese, Korean and Chinese use the phone's own fonts.
+- **Traditional Chinese for Taiwan and Hong Kong.** Phones set to `zh-TW`, `zh-HK` or
+  `zh-MO` (or any `zh-Hant`) now open in Traditional Chinese instead of simplified.
+- **Store pages.** Google Play gets text, release notes, screenshots and a feature graphic
+  in all nine. The App Store gets Turkish, Italian, Indonesian and Vietnamese pages, and
+  the German, Japanese, Korean, Russian and Traditional Chinese pages from 1.31 now show
+  the app in their own language, with matching header and search results images.
+- **Widget picker text** in each new language on Android, and the Android build now keeps
+  the Urdu, Bengali, Persian and Hindi widget text it used to drop.
+- **Release checks** cover all 19 languages: plural forms, store folders, the on-phone
+  tests and the screen sweeps.
+
+## What's new in 1.31
+
+The App Store page now speaks the languages of the countries Apple Ads runs in. The apps
+themselves are the same as 1.30.
+
+- **Ten more App Store languages.** Store text and framed screenshots in German, Japanese,
+  Korean, Russian and Traditional Chinese, plus English for the UK, Australia and Canada,
+  Spanish for Mexico and French for Canada (`app-store/listing/`). The app has no German,
+  Japanese, Korean or Russian yet, so those pages show the English app with headlines in
+  their own language, and say so in the description. A Traditional Chinese phone gets the
+  simplified Chinese app.
+- **Header and search results images.** `app-store/creative/<lang>/` holds a 21:9 product
+  page header and a 3:2 search results image for each store language, made by
+  `.github/screenshots/creative.py` from the App Store screenshots. iOS 27 shows them on
+  the store page and in search, and Apple Ads uses them for Today tab and search results
+  ads. Upload them in App Store Connect (see `app-store/README.md`).
+- **App Store countries workflow.** Lists the countries the iPhone app is on sale in, and
+  turns on the ones asked for (or all EU countries).
+
 ## What's new in 1.30
 
 Four new languages, for Pakistan, Bangladesh, Iran and India.

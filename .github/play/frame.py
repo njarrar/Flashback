@@ -40,6 +40,24 @@ CAPTIONS = {
            "بزرگ کنید، قلب بدهید، بفرستید", "بهترین لحظه‌هایتان، همین نزدیکی", "آلبوم بسازید و بفرستید"],
     "hi": ["हर साल, इसी दिन", "आज की फ़ोटो, साल दर साल", "कोई भी दिन चुनें, यादें देखें",
            "ज़ूम करें, दिल दें, शेयर करें", "आपके सबसे अच्छे पल, पास ही", "एल्बम बनाएँ और शेयर करें"],
+    "de": ["Jedes Jahr, an diesem Tag", "Die Fotos von heute, Jahr für Jahr", "Wähle einen Tag und blick zurück",
+           "Zoomen, liken, teilen", "Deine besten Momente, ganz nah", "Alben erstellen und teilen"],
+    "it": ["Ogni anno, in questo giorno", "Le foto di oggi, anno per anno", "Scegli un giorno e ricorda",
+           "Ingrandisci, ama, condividi", "I tuoi momenti più belli, vicini", "Crea album e condividili"],
+    "ru": ["Каждый год, в этот день", "Фото этого дня, год за годом", "Выберите день и вспомните",
+           "Увеличьте, отметьте, поделитесь", "Лучшие моменты всегда рядом", "Создавайте альбомы и делитесь"],
+    "tr": ["Her yıl, bu günde", "Bugünün fotoğrafları, yıl yıl", "Bir gün seç, geriye bak",
+           "Yakınlaştır, beğen, paylaş", "En güzel anların hep yakında", "Albüm yap ve paylaş"],
+    "id": ["Setiap tahun, di hari ini", "Foto hari ini, tahun demi tahun", "Pilih satu hari untuk dikenang",
+           "Perbesar, sukai, bagikan", "Momen terbaikmu, selalu dekat", "Buat album dan bagikan"],
+    "vi": ["Mỗi năm, vào ngày này", "Ảnh hôm nay, qua từng năm", "Chọn một ngày để nhìn lại",
+           "Phóng to, thả tim, chia sẻ", "Khoảnh khắc đẹp nhất, luôn gần bên", "Tạo album và chia sẻ"],
+    "ja": ["毎年の、この日", "今日の写真を年ごとに", "好きな日を選んで、振り返る",
+           "拡大、お気に入り、共有", "大切な瞬間を、いつでも", "アルバムを作って共有"],
+    "ko": ["해마다, 바로 오늘", "오늘의 사진을 연도별로", "아무 날이나 골라 돌아보기",
+           "확대하고, 하트 주고, 공유하기", "가장 좋은 순간을 가까이", "앨범을 만들고 공유하기"],
+    "zh-Hant": ["每一年的今天", "今天的照片，按年份排列", "選一天，回顧過去",
+                "放大、收藏、分享", "美好時刻，近在眼前", "建立相簿並分享"],
 }
 # Right to left languages, all in Arabic script.
 RTL = {"ar", "fa", "ur"}
@@ -47,20 +65,25 @@ RTL = {"ar", "fa", "ur"}
 NOTO = pathlib.Path("/usr/share/fonts/truetype/noto")
 
 
-def cjk(name, size):
-    """Noto Sans CJK SC from the system (apt package fonts-noto-cjk). Each .ttc holds
-    several CJK fonts, so find the simplified Chinese one."""
+# Noto Sans CJK has one font per region; each language uses its own letter shapes.
+CJK = {"zh": "Noto Sans CJK SC", "zh-Hant": "Noto Sans CJK TC", "ja": "Noto Sans CJK JP",
+       "ko": "Noto Sans CJK KR"}
+
+
+def cjk(name, size, lang="zh"):
+    """Noto Sans CJK from the system (apt package fonts-noto-cjk). Each .ttc holds
+    several CJK fonts, so find the one for this language."""
     path = f"/usr/share/fonts/opentype/noto/NotoSansCJK-{name}.ttc"
     for i in range(10):
         f = ImageFont.truetype(path, size, index=i)
-        if f.getname()[0] == "Noto Sans CJK SC":
+        if f.getname()[0] == CJK[lang]:
             return f
-    sys.exit(f"No Noto Sans CJK SC in {path}")
+    sys.exit(f"No {CJK[lang]} in {path}")
 
 
 def font(lang, size):
-    if lang == "zh":
-        return cjk("Bold", size)
+    if lang in CJK:
+        return cjk("Bold", size, lang)
     if lang == "bn":
         return ImageFont.truetype(str(NOTO / "NotoSansBengali-Bold.ttf"), size)
     if lang == "hi":
@@ -72,15 +95,22 @@ def font(lang, size):
 
 
 def wrap(draw, text, f, width, lang):
-    """One line if it fits, else two lines of about the same width. Chinese has no
-    spaces, so it can break between any two characters."""
+    """One line if it fits, else two lines of about the same width."""
     kw = {"direction": "rtl", "language": lang} if lang in RTL else {}
     if draw.textlength(text, font=f, **kw) <= width:
         return [text]
-    cjk = any("\u4e00" <= c <= "\u9fff" for c in text)
+    # Chinese and Japanese have no spaces, so they can break between any two characters.
+    cjk = any("\u4e00" <= c <= "\u9fff" or "\u3040" <= c <= "\u30ff" for c in text)
     sep = "" if cjk else " "
     words = list(text) if cjk else text.split()
-    splits = [(sep.join(words[:i]), sep.join(words[i:])) for i in range(1, len(words))]
+    # A line may not start with a comma or full stop.
+    splits = [(sep.join(words[:i]), sep.join(words[i:])) for i in range(1, len(words))
+              if not words[i][:1] in "、。，．・！？」"]
+    if cjk:
+        # Break after a comma when both lines still fit.
+        commas = [t for t in splits if t[0][-1] in "、，"]
+        if commas:
+            splits = commas
     return list(min(splits, key=lambda t: max(draw.textlength(x, font=f, **kw) for x in t)))
 
 

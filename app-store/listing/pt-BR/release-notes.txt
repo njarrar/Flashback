@@ -1,1 +1,1 @@
-O Flashback agora fala urdu, bengali, persa e hindi, com layout da direita para a esquerda em urdu e persa.
+O Flashback agora fala alemão, italiano, russo, turco, indonésio, vietnamita, japonês, coreano e chinês tradicional. Já são 19 idiomas.

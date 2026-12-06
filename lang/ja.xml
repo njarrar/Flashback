@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Japanese. Drawn with the phone's own font. Japanese has one plural form, "other". -->
+<language name="日本語" dir="ltr" script="han">
+
+    <!-- Shared -->
+    <string name="app_name">Flashback</string>
+    <string name="cancel">キャンセル</string>
+    <string name="close">閉じる</string>
+    <string name="create">作成</string>
+    <string name="save">保存</string>
+    <string name="not_now">今はしない</string>
+    <string name="share">共有</string>
+    <string name="more">その他</string>
+    <string name="options">オプション</string>
+    <string name="settings">設定</string>
+    <string name="loading">読み込み中</string>
+    <string name="today">今日</string>
+    <string name="photo">写真</string>
+
+    <plurals name="photos">
+        <item quantity="other">{n}枚の写真</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="other">{n}年分</item>
+    </plurals>
+    <plurals name="skipped_days">
+        <item quantity="other">写真のない{n}日をスキップしました</item>
+    </plurals>
+    <plurals name="trips">
+        <item quantity="other">{n}回の旅行</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">{n}日</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="other">{n}件のアルバム</item>
+    </plurals>
+    <plurals name="ago_years">
+        <item quantity="other">{n}年前</item>
+    </plurals>
+    <string name="ago_this_year">今年の初め</string>
+    <string name="photos_from_years">{years}・{photos}</string>
+    <string name="weekday_photos">{weekday}・{photos}</string>
+    <string name="ago_weekday">{ago} · {weekday}</string>
+    <string name="ago_weekday_photos">{ago} · {weekday}・{photos}</string>
+    <string name="photo_from">{date}の写真</string>
+    <string name="favorite_photo_from">{date}のお気に入り写真</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">今日</string>
+    <string name="tab_favorites">お気に入り</string>
+    <string name="tab_albums">アルバム</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">毎年のこの日を振り返ろう。</string>
+    <string name="welcome_body">Flashbackは、過去の年の今日と同じ日付に撮った写真を探し、年ごとに並べます。</string>
+    <string name="welcome_denied">写真へのアクセスがないと何も表示できません。あとで設定から許可できます。</string>
+    <string name="show_my_photos">写真を見る</string>
+    <string name="privacy_line">写真はこのスマホの中だけにあります。</string>
+
+    <!-- Daily reminder, on the welcome screen and in the notification -->
+    <string name="reminder_title_years">{day}の写真が{years}あります</string>
+    <string name="reminder_title_any">{day}の過去の写真があります</string>
+    <string name="reminder_body_oldest">いちばん古いのは{year}年です。タップして振り返ろう。</string>
+    <string name="reminder_body">タップして振り返ろう。</string>
+    <string name="reminder_onboarding_title">1日1回のお知らせ</string>
+    <string name="reminder_onboarding_body">過去の写真がある日だけお知らせします。時刻はあとで変えられます。</string>
+    <string name="turn_on_reminder">お知らせをオン</string>
+
+    <!-- Today -->
+    <string name="today_loading">ライブラリを探しています…</string>
+    <string name="today_none">この日付の写真はありません</string>
+    <string name="pick_another_day">別の日を選ぶ</string>
+    <string name="layout_cards">年ごとのカード</string>
+    <string name="place_card_range">{trips}、{first}〜{last}。{photos}。</string>
+    <string name="place_card_one">{trips}、{first}。{photos}。</string>
+    <string name="place_been_before">{city}は前にも来たことがあります</string>
+    <string name="trips_photos">{trips} · {photos}</string>
+    <string name="days_photos">{days}・{photos}</string>
+    <string name="see_city">{city}を見る</string>
+    <string name="places_title">また訪れる場所</string>
+    <string name="places_note">前に行ったことのある街にいると、「今日」に過去の旅行の写真が出ます。位置情報はこのスマホの中だけで使います。都市リスト：GeoNames（CC BY 4.0）。</string>
+    <string name="places_ask_title">また訪れた場所の写真を表示しますか？</string>
+    <string name="places_ask_body">前に行ったことのある街を訪れると、Flashbackが前回そこで撮った写真を表示します。</string>
+    <string name="places_ask_private">わかるのは街の名前だけで、このスマホの中で調べます。どこにも送りません。</string>
+    <string name="places_ask_open_only">アプリを開いているときだけ確認します。</string>
+    <string name="places_ask_settings">設定でいつでもオフにできます。</string>
+    <string name="turn_on">オンにする</string>
+    <string name="toast_location_off">場所を見るには位置情報を許可してください</string>
+    <string name="ios_location_permission">Flashbackは今いる街を調べ、過去にそこへ行ったときの写真を表示します。位置情報はこのiPhoneの中だけで使います。</string>
+    <string name="previous_day_photos">写真のある前の日</string>
+    <string name="next_day_photos">写真のある次の日</string>
+    <string name="back_to_today">今日に戻る</string>
+    <string name="select">選択</string>
+    <string name="select_hint">写真をタップして選択</string>
+    <string name="n_selected">{photos}を選択中</string>
+    <string name="album">アルバム</string>
+    <string name="share_year">{year}年を共有</string>
+    <string name="empty_no_sources_title">写真が接続されていません</string>
+    <string name="empty_title">{day}の写真はまだありません</string>
+    <string name="empty_no_sources_ios">過去の年のこの日を見るには、FlashbackにAppleの写真へのアクセスを許可してください。</string>
+    <string name="empty_no_sources_android">過去の年のこの日を見るには、Flashbackにスマホの写真へのアクセスを許可してください。</string>
+    <string name="empty_nearby">過去の年のこの日付には写真がありません。近くのこの日にはあります。</string>
+    <string name="empty_none">過去の年のこの日付には写真がありません。</string>
+    <string name="connect_photos">写真を接続</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">前の月</string>
+    <string name="next_month">次の月</string>
+    <string name="day_no_photos">{day}、写真なし</string>
+    <string name="day_photos_from">{day}、{years}・{photos}</string>
+
+    <!-- Photo viewer -->
+    <string name="favorite">お気に入り</string>
+    <string name="favorite_short">お気に入り</string>
+    <string name="unfavorite">お気に入りから外す</string>
+    <string name="add_to_album">アルバムに追加</string>
+    <string name="photo_n_of">写真 {n}/{total}</string>
+    <string name="n_of_total">{n}/{total}</string>
+
+    <!-- Favorites -->
+    <string name="favorites_none">まだ何も保存していません</string>
+    <string name="favorites_empty_title">お気に入りはまだありません</string>
+    <string name="favorites_empty_body">写真を開いてハートをタップすると、どの日の写真でもここに残ります。</string>
+
+    <!-- Albums -->
+    <string name="new_album">新規</string>
+    <string name="albums_empty_title">アルバムはまだありません</string>
+    <string name="albums_empty_body">「今日」で「選択」をタップし、写真をいくつか選んで「アルバム」をタップします。</string>
+    <string name="album_made">{photos} · {date}に作成</string>
+    <string name="share_album">アルバムを共有</string>
+    <string name="save_to_photos">写真に保存</string>
+    <string name="save_to_gallery">ギャラリーに保存</string>
+    <string name="rename">名前を変更</string>
+    <string name="rename_album">アルバム名を変更</string>
+    <string name="album_name">アルバム名</string>
+    <string name="delete_album">アルバムを削除</string>
+    <string name="delete_album_confirm">「{name}」を削除しますか？</string>
+    <string name="delete_album_note">写真はライブラリに残ります。</string>
+    <string name="new_album_name">新しいアルバム名</string>
+    <string name="album_name_example">例：街の秋</string>
+    <string name="add_to_existing">または既存のアルバムに追加</string>
+    <string name="add_to_named">{name}に追加</string>
+
+    <!-- Settings -->
+    <string name="photo_sources">写真のソース</string>
+    <string name="phone_photos">このスマホの写真</string>
+    <string name="connected">接続済み</string>
+    <string name="not_connected">未接続</string>
+    <string name="daily_reminder">毎日のお知らせ</string>
+    <string name="change_reminder_time">お知らせの時刻を変更</string>
+    <string name="reminder_settings_note">過去の写真がある日だけお知らせします。時刻をタップすると変更できます。</string>
+
+    <!-- Hidden dates, layout and the share sheet -->
+    <string name="you_hid_date">この日付を非表示にしました</string>
+    <string name="hide_date">日付を非表示</string>
+    <string name="hide_day">{day}を非表示</string>
+    <string name="show_day_again">{day}を再表示</string>
+    <string name="hidden_note">非表示の日付は自動で出てこず、お知らせにも出ません。</string>
+    <string name="hidden_dates">非表示の日付</string>
+    <string name="show">表示</string>
+    <string name="day_is_hidden">{day}は非表示です</string>
+    <string name="hidden_body">自動で出てこず、お知らせにも出ません。</string>
+    <string name="show_it_again">再表示する</string>
+    <string name="toast_day_hidden">{day}を非表示にしました</string>
+    <string name="toast_day_shown">{day}を再表示しました</string>
+    <string name="layout">レイアウト</string>
+    <string name="layout_all_years">すべての年</string>
+    <string name="layout_one_year">1年ずつ</string>
+    <string name="newest">新しい順</string>
+    <string name="oldest">古い順</string>
+    <string name="save_copies_photos">写真のアルバムに保存</string>
+    <string name="save_copies_gallery">コピーをPicturesに保存</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="toast_reminder_set">毎日{time}にお知らせします</string>
+    <string name="toast_apple_connected">Appleの写真を接続しました</string>
+    <string name="toast_notifications_off">設定で通知がオフになっています</string>
+    <string name="toast_allow_access">設定で写真へのアクセスを許可してください</string>
+    <string name="toast_favorited">お気に入りに追加しました</string>
+    <string name="toast_unfavorited">お気に入りから外しました</string>
+    <string name="toast_album_created">アルバムを作成しました</string>
+    <string name="toast_added_to">{name}に追加しました</string>
+    <string name="toast_allow_save">保存するには写真へのアクセスを許可してください</string>
+    <string name="toast_saved_photos">写真に保存しました</string>
+    <string name="toast_saved_gallery">Pictures/Flashbackに保存しました</string>
+    <string name="toast_save_failed">アルバムを保存できませんでした</string>
+
+    <!-- iPhone photo access prompts -->
+    <string name="ios_photos_permission">Flashbackは、過去の年のこの日に撮った写真を表示します。</string>
+    <string name="ios_photos_add_permission">Flashbackは、頼まれたときにアルバムとリールを写真に保存します。</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">この日</string>
+    <string name="widget_description">過去の年のこの日の写真1枚</string>
+    <string name="widget_empty">この日の写真はまだありません</string>
+    <string name="widget_open_app">Flashbackを開いてこの日の写真を見る</string>
+
+    <!-- Sample albums for the README screenshots -->
+    <string name="demo_album_fall">秋の週末</string>
+    <string name="demo_album_garden">おばあちゃんの庭</string>
+
+    <!-- Reels: a short video of picked photos, each stamped with its date -->
+    <string name="reel">リール</string>
+    <string name="make_reel">リールを作る</string>
+    <string name="reel_title">新しいリール</string>
+    <string name="reel_preview">リールのプレビュー</string>
+    <string name="reel_play">再生</string>
+    <string name="reel_pause">一時停止</string>
+    <string name="reel_tab_stamp">日付</string>
+    <string name="reel_tab_transition">切り替え</string>
+    <string name="reel_look_year">大きな年</string>
+    <string name="reel_look_film">フィルム日付</string>
+    <string name="reel_look_clean">なし</string>
+    <string name="reel_move_fade">フェード</string>
+    <string name="reel_move_slide">スライド</string>
+    <string name="reel_move_zoom">ズーム</string>
+    <string name="reel_move_flash">フラッシュ</string>
+    <string name="reel_move_fade_note">写真が次の写真へ溶けこみます。</string>
+    <string name="reel_move_slide_note">写真が横から入ってきます。</string>
+    <string name="reel_move_zoom_note">前の写真が大きくなって消え、次の写真が現れます。</string>
+    <string name="reel_move_flash_note">写真の間に白いフラッシュが一瞬光ります。</string>
+    <string name="reel_order">順番</string>
+    <string name="reel_newest_first">新しい順</string>
+    <string name="reel_oldest_first">古い順</string>
+    <string name="reel_speed">速さ</string>
+    <string name="reel_speed_fast">速い</string>
+    <string name="reel_speed_normal">ふつう</string>
+    <string name="reel_speed_slow">ゆっくり</string>
+    <string name="reel_size">サイズ</string>
+    <string name="reel_photo">写真</string>
+    <string name="reel_whole">全体</string>
+    <string name="reel_fill">全面</string>
+    <string name="reel_end_card">エンドカード</string>
+    <string name="reel_on">オン</string>
+    <string name="reel_off">オフ</string>
+    <string name="reel_years_range">{years} · {from}〜{to}</string>
+    <string name="reel_making">リールを作っています</string>
+    <string name="reel_making_note">スマホの中で作ります。写真が外に出ることはありません。</string>
+    <string name="reel_failed">リールを作れませんでした。もう一度お試しください。</string>
+    <string name="reel_need_two">リールには写真を2枚以上選んでください</string>
+    <plurals name="reel_too_many">
+        <item quantity="other">リールに入る写真は{n}枚までなので、最初の{n}枚を使います</item>
+    </plurals>
+    <string name="reel_save">保存</string>
+    <string name="toast_reel_saved">Movies/Flashbackに保存しました</string>
+
+    <!-- Accessibility, permissions, selection, albums, places, reels and info -->
+    <string name="open_settings">設定を開く</string>
+    <string name="limited_access">限定アクセス</string>
+    <string name="limited_access_note">選んだ写真だけを表示しています。いつでも追加できます。</string>
+    <string name="manage_photos">管理</string>
+    <string name="select_all">すべて選択</string>
+    <string name="clear_selection">解除</string>
+    <string name="select_year">年を選択</string>
+    <string name="deselect_year">選択解除</string>
+    <string name="undo">取り消す</string>
+    <string name="photo_unavailable">写真を表示できません</string>
+    <string name="retry">再試行</string>
+    <string name="loading_hd">元の写真を読み込み中…</string>
+    <string name="remove_from_album">アルバムから外す</string>
+    <string name="already_in_album">すでに{name}にあります</string>
+    <string name="album_empty">このアルバムにはまだ写真がありません。</string>
+    <string name="album_deleted">{name}を削除しました</string>
+    <string name="home_city">住んでいる街</string>
+    <string name="change">変更</string>
+    <string name="places_scanning">写真を調べています…</string>
+    <string name="reel_reduce_motion_note">「視差効果を減らす」がオンなので、フラッシュはやさしいフェードになります。</string>
+    <string name="reel_playing">再生中</string>
+    <string name="reel_paused">一時停止中</string>
+    <string name="day_upcoming">{day}、これから</string>
+    <string name="share_failed">共有画面を開けませんでした。</string>
+    <string name="info">情報</string>
+    <string name="show_this_day">この日を表示</string>
+    <string name="licenses">オープンソースライセンス</string>
+</language>

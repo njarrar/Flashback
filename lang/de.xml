@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German. -->
+<language name="Deutsch" dir="ltr" script="latin">
+
+    <!-- Shared -->
+    <string name="app_name">Flashback</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="close">Schließen</string>
+    <string name="create">Erstellen</string>
+    <string name="save">Sichern</string>
+    <string name="not_now">Später</string>
+    <string name="share">Teilen</string>
+    <string name="more">Mehr</string>
+    <string name="options">Optionen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="loading">Wird geladen</string>
+    <string name="today">Heute</string>
+    <string name="photo">Foto</string>
+
+    <plurals name="photos">
+        <item quantity="one">{n} Foto</item>
+        <item quantity="other">{n} Fotos</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">{n} Jahr</item>
+        <item quantity="other">{n} Jahren</item>
+    </plurals>
+    <plurals name="skipped_days">
+        <item quantity="one">{n} Tag ohne Fotos übersprungen</item>
+        <item quantity="other">{n} Tage ohne Fotos übersprungen</item>
+    </plurals>
+    <plurals name="trips">
+        <item quantity="one">{n} Reise</item>
+        <item quantity="other">{n} Reisen</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">{n} Tag</item>
+        <item quantity="other">{n} Tage</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="one">{n} Album</item>
+        <item quantity="other">{n} Alben</item>
+    </plurals>
+    <plurals name="ago_years">
+        <item quantity="one">Vor {n} Jahr</item>
+        <item quantity="other">Vor {n} Jahren</item>
+    </plurals>
+    <string name="ago_this_year">Früher in diesem Jahr</string>
+    <string name="photos_from_years">{photos} aus {years}</string>
+    <string name="weekday_photos">{weekday}, {photos}</string>
+    <string name="ago_weekday">{ago} · {weekday}</string>
+    <string name="ago_weekday_photos">{ago} · {weekday}, {photos}</string>
+    <string name="photo_from">Foto vom {date}</string>
+    <string name="favorite_photo_from">Lieblingsfoto vom {date}</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">Heute</string>
+    <string name="tab_favorites">Favoriten</string>
+    <string name="tab_albums">Alben</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Sieh, wie dieser Tag in jedem Jahr aussah.</string>
+    <string name="welcome_body">Flashback findet die Fotos, die du an diesem Datum in früheren Jahren gemacht hast, und ordnet sie nach Jahr.</string>
+    <string name="welcome_denied">Ohne Zugriff auf deine Fotos gibt es nichts zu zeigen. Du kannst ihn später in den Einstellungen erlauben.</string>
+    <string name="show_my_photos">Meine Fotos zeigen</string>
+    <string name="privacy_line">Deine Fotos bleiben auf diesem Telefon.</string>
+
+    <!-- Daily reminder, on the welcome screen and in the notification -->
+    <string name="reminder_title_years">{day}: Fotos aus {years}</string>
+    <string name="reminder_title_any">{day}: Fotos aus früheren Jahren</string>
+    <string name="reminder_body_oldest">Das älteste ist von {year}. Tippe, um zurückzublicken.</string>
+    <string name="reminder_body">Tippe, um zurückzublicken.</string>
+    <string name="reminder_onboarding_title">Eine Erinnerung pro Tag</string>
+    <string name="reminder_onboarding_body">Nur an Tagen mit Fotos aus früheren Jahren. Die Uhrzeit kannst du später ändern.</string>
+    <string name="turn_on_reminder">Erinnerung einschalten</string>
+
+    <!-- Today -->
+    <string name="today_loading">Deine Mediathek wird durchsucht…</string>
+    <string name="today_none">Keine Fotos an diesem Datum</string>
+    <string name="pick_another_day">Anderen Tag wählen</string>
+    <string name="layout_cards">Jahreskarten</string>
+    <string name="place_card_range">{trips}, von {first} bis {last}. {photos}.</string>
+    <string name="place_card_one">{trips}, {first}. {photos}.</string>
+    <string name="place_been_before">Du warst schon einmal in {city}</string>
+    <string name="trips_photos">{trips} · {photos}</string>
+    <string name="days_photos">{days}, {photos}</string>
+    <string name="see_city">{city} ansehen</string>
+    <string name="places_title">Orte, an die du zurückkehrst</string>
+    <string name="places_note">Bist du in einer Stadt, in der du schon warst, zeigt Heute deine Fotos von früheren Reisen. Dein Standort bleibt auf diesem Telefon. Städteliste von GeoNames (CC BY 4.0).</string>
+    <string name="places_ask_title">Fotos von Orten zeigen, an die du zurückkehrst?</string>
+    <string name="places_ask_body">Besuchst du eine Stadt, in der du schon warst, zeigt Flashback deine Fotos vom letzten Mal dort.</string>
+    <string name="places_ask_private">Nur die Stadt, ermittelt auf diesem Telefon. Nichts wird gesendet.</string>
+    <string name="places_ask_open_only">Nur geprüft, solange die App offen ist.</string>
+    <string name="places_ask_settings">Jederzeit in den Einstellungen abschaltbar.</string>
+    <string name="turn_on">Einschalten</string>
+    <string name="toast_location_off">Erlaube den Standort, um Orte zu sehen</string>
+    <string name="ios_location_permission">Flashback ermittelt deine Stadt, um Fotos von früheren Reisen dorthin zu zeigen. Dein Standort bleibt auf diesem iPhone.</string>
+    <string name="previous_day_photos">Voriger Tag mit Fotos</string>
+    <string name="next_day_photos">Nächster Tag mit Fotos</string>
+    <string name="back_to_today">Zurück zu heute</string>
+    <string name="select">Auswählen</string>
+    <string name="select_hint">Tippe auf Fotos, um sie auszuwählen</string>
+    <string name="n_selected">{photos} ausgewählt</string>
+    <string name="album">Album</string>
+    <string name="share_year">{year} teilen</string>
+    <string name="empty_no_sources_title">Keine Fotos verbunden</string>
+    <string name="empty_title">Noch nichts vom {day}</string>
+    <string name="empty_no_sources_ios">Erlaube Flashback den Zugriff auf Apple Fotos, um diesen Tag in früheren Jahren zu sehen.</string>
+    <string name="empty_no_sources_android">Erlaube Flashback den Zugriff auf die Fotos deines Telefons, um diesen Tag in früheren Jahren zu sehen.</string>
+    <string name="empty_nearby">An diesem Datum hast du in früheren Jahren keine Fotos gemacht. An diesen Tagen in der Nähe schon.</string>
+    <string name="empty_none">An diesem Datum hast du in früheren Jahren keine Fotos gemacht.</string>
+    <string name="connect_photos">Fotos verbinden</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">Voriger Monat</string>
+    <string name="next_month">Nächster Monat</string>
+    <string name="day_no_photos">{day}, keine Fotos</string>
+    <string name="day_photos_from">{day}, {photos} aus {years}</string>
+
+    <!-- Photo viewer -->
+    <string name="favorite">Favorit</string>
+    <string name="favorite_short">Favorit</string>
+    <string name="unfavorite">Aus Favoriten entfernen</string>
+    <string name="add_to_album">Zu Album hinzufügen</string>
+    <string name="photo_n_of">Foto {n} von {total}</string>
+    <string name="n_of_total">{n} von {total}</string>
+
+    <!-- Favorites -->
+    <string name="favorites_none">Noch nichts gesichert</string>
+    <string name="favorites_empty_title">Noch keine Favoriten</string>
+    <string name="favorites_empty_body">Öffne ein Foto und tippe auf das Herz. Es bleibt hier, egal von welchem Tag es ist.</string>
+
+    <!-- Albums -->
+    <string name="new_album">Neu</string>
+    <string name="albums_empty_title">Noch keine Alben</string>
+    <string name="albums_empty_body">Tippe unter Heute auf Auswählen, wähle ein paar Fotos und tippe dann auf Album.</string>
+    <string name="album_made">{photos} · erstellt am {date}</string>
+    <string name="share_album">Album teilen</string>
+    <string name="save_to_photos">In Fotos sichern</string>
+    <string name="save_to_gallery">In Galerie sichern</string>
+    <string name="rename">Umbenennen</string>
+    <string name="rename_album">Album umbenennen</string>
+    <string name="album_name">Albumname</string>
+    <string name="delete_album">Album löschen</string>
+    <string name="delete_album_confirm">„{name}“ löschen?</string>
+    <string name="delete_album_note">Die Fotos bleiben in deiner Mediathek.</string>
+    <string name="new_album_name">Name des neuen Albums</string>
+    <string name="album_name_example">z. B. Herbst in der Stadt</string>
+    <string name="add_to_existing">Oder zu einem Album hinzufügen</string>
+    <string name="add_to_named">Zu {name} hinzufügen</string>
+
+    <!-- Settings -->
+    <string name="photo_sources">Fotoquellen</string>
+    <string name="phone_photos">Fotos auf diesem Telefon</string>
+    <string name="connected">Verbunden</string>
+    <string name="not_connected">Nicht verbunden</string>
+    <string name="daily_reminder">Tägliche Erinnerung</string>
+    <string name="change_reminder_time">Uhrzeit ändern</string>
+    <string name="reminder_settings_note">Nur an Tagen mit Fotos aus früheren Jahren. Tippe auf die Uhrzeit, um sie zu ändern.</string>
+
+    <!-- Hidden dates, layout and the share sheet -->
+    <string name="you_hid_date">Du hast dieses Datum ausgeblendet</string>
+    <string name="hide_date">Datum ausblenden</string>
+    <string name="hide_day">{day} ausblenden</string>
+    <string name="show_day_again">{day} wieder zeigen</string>
+    <string name="hidden_note">Ausgeblendete Daten erscheinen weder von selbst noch in Erinnerungen.</string>
+    <string name="hidden_dates">Ausgeblendete Daten</string>
+    <string name="show">Zeigen</string>
+    <string name="day_is_hidden">{day} ist ausgeblendet</string>
+    <string name="hidden_body">Er erscheint weder von selbst noch in Erinnerungen.</string>
+    <string name="show_it_again">Wieder zeigen</string>
+    <string name="toast_day_hidden">{day} ausgeblendet</string>
+    <string name="toast_day_shown">{day} wird wieder gezeigt</string>
+    <string name="layout">Ansicht</string>
+    <string name="layout_all_years">Alle Jahre</string>
+    <string name="layout_one_year">Ein Jahr nach dem anderen</string>
+    <string name="newest">Neueste</string>
+    <string name="oldest">Älteste</string>
+    <string name="save_copies_photos">In ein Album in Fotos sichern</string>
+    <string name="save_copies_gallery">Kopien in Bilder sichern</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="toast_reminder_set">Tägliche Erinnerung um {time}</string>
+    <string name="toast_apple_connected">Apple Fotos verbunden</string>
+    <string name="toast_notifications_off">Mitteilungen sind in den Einstellungen aus</string>
+    <string name="toast_allow_access">Erlaube den Fotozugriff in den Einstellungen</string>
+    <string name="toast_favorited">Zu Favoriten hinzugefügt</string>
+    <string name="toast_unfavorited">Aus Favoriten entfernt</string>
+    <string name="toast_album_created">Album erstellt</string>
+    <string name="toast_added_to">Zu {name} hinzugefügt</string>
+    <string name="toast_allow_save">Erlaube den Fotozugriff zum Sichern</string>
+    <string name="toast_saved_photos">In Fotos gesichert</string>
+    <string name="toast_saved_gallery">In Pictures/Flashback gesichert</string>
+    <string name="toast_save_failed">Album konnte nicht gesichert werden</string>
+
+    <!-- iPhone photo access prompts -->
+    <string name="ios_photos_permission">Flashback zeigt die Fotos, die du an diesem Tag in früheren Jahren gemacht hast.</string>
+    <string name="ios_photos_add_permission">Flashback sichert deine Alben und Reels in Fotos, wenn du es möchtest.</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">An diesem Tag</string>
+    <string name="widget_description">Ein Foto von diesem Tag aus einem früheren Jahr</string>
+    <string name="widget_empty">Noch keine Fotos von diesem Tag</string>
+    <string name="widget_open_app">Öffne Flashback, um Fotos von diesem Tag zu sehen</string>
+
+    <!-- Sample albums for the README screenshots -->
+    <string name="demo_album_fall">Herbstwochenenden</string>
+    <string name="demo_album_garden">Omas Garten</string>
+
+    <!-- Reels: a short video of picked photos, each stamped with its date -->
+    <string name="reel">Reel</string>
+    <string name="make_reel">Reel erstellen</string>
+    <string name="reel_title">Neues Reel</string>
+    <string name="reel_preview">Reel-Vorschau</string>
+    <string name="reel_play">Abspielen</string>
+    <string name="reel_pause">Pause</string>
+    <string name="reel_tab_stamp">Datum</string>
+    <string name="reel_tab_transition">Übergang</string>
+    <string name="reel_look_year">Großes Jahr</string>
+    <string name="reel_look_film">Filmdatum</string>
+    <string name="reel_look_clean">Schlicht</string>
+    <string name="reel_move_fade">Blende</string>
+    <string name="reel_move_slide">Schieben</string>
+    <string name="reel_move_zoom">Zoom</string>
+    <string name="reel_move_flash">Blitz</string>
+    <string name="reel_move_fade_note">Ein Foto geht ins nächste über.</string>
+    <string name="reel_move_slide_note">Fotos schieben sich von der Seite herein.</string>
+    <string name="reel_move_zoom_note">Das alte Foto wächst und verblasst, während das nächste erscheint.</string>
+    <string name="reel_move_flash_note">Ein kurzer weißer Kamerablitz zwischen den Fotos.</string>
+    <string name="reel_order">Reihenfolge</string>
+    <string name="reel_newest_first">Neueste zuerst</string>
+    <string name="reel_oldest_first">Älteste zuerst</string>
+    <string name="reel_speed">Tempo</string>
+    <string name="reel_speed_fast">Schnell</string>
+    <string name="reel_speed_normal">Normal</string>
+    <string name="reel_speed_slow">Langsam</string>
+    <string name="reel_size">Größe</string>
+    <string name="reel_photo">Foto</string>
+    <string name="reel_whole">Ganz</string>
+    <string name="reel_fill">Füllen</string>
+    <string name="reel_end_card">Abspann</string>
+    <string name="reel_on">An</string>
+    <string name="reel_off">Aus</string>
+    <string name="reel_years_range">{years} · {from} bis {to}</string>
+    <string name="reel_making">Dein Reel wird erstellt</string>
+    <string name="reel_making_note">Auf deinem Telefon erstellt. Deine Fotos verlassen es nie.</string>
+    <string name="reel_failed">Das Reel konnte nicht erstellt werden. Versuche es noch einmal.</string>
+    <string name="reel_need_two">Wähle 2 oder mehr Fotos für ein Reel</string>
+    <plurals name="reel_too_many">
+        <item quantity="one">Ein Reel fasst bis zu {n} Foto</item>
+        <item quantity="other">Ein Reel fasst bis zu {n} Fotos, daher nutzt es die ersten {n}</item>
+    </plurals>
+    <string name="reel_save">Sichern</string>
+    <string name="toast_reel_saved">In Movies/Flashback gesichert</string>
+
+    <!-- Accessibility, permissions, selection, albums, places, reels and info -->
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="limited_access">Begrenzter Zugriff</string>
+    <string name="limited_access_note">Nur die Fotos, die du gewählt hast. Du kannst jederzeit mehr hinzufügen.</string>
+    <string name="manage_photos">Verwalten</string>
+    <string name="select_all">Alle auswählen</string>
+    <string name="clear_selection">Leeren</string>
+    <string name="select_year">Jahr auswählen</string>
+    <string name="deselect_year">Abwählen</string>
+    <string name="undo">Widerrufen</string>
+    <string name="photo_unavailable">Foto nicht verfügbar</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="loading_hd">Ganzes Foto wird geladen…</string>
+    <string name="remove_from_album">Aus Album entfernen</string>
+    <string name="already_in_album">Schon in {name}</string>
+    <string name="album_empty">Dieses Album hat noch keine Fotos.</string>
+    <string name="album_deleted">{name} gelöscht</string>
+    <string name="home_city">Heimatstadt</string>
+    <string name="change">Ändern</string>
+    <string name="places_scanning">Deine Fotos werden durchsucht…</string>
+    <string name="reel_reduce_motion_note">„Bewegung reduzieren“ ist an, daher nutzt Blitz eine sanfte Blende.</string>
+    <string name="reel_playing">Läuft</string>
+    <string name="reel_paused">Pausiert</string>
+    <string name="day_upcoming">{day}, bald</string>
+    <string name="share_failed">Teilen konnte nicht geöffnet werden.</string>
+    <string name="info">Info</string>
+    <string name="show_this_day">Diesen Tag zeigen</string>
+    <string name="licenses">Open-Source-Lizenzen</string>
+</language>

@@ -8,9 +8,10 @@ Steps 1 to 6 happen once.
 |---|---|
 | Bundle ID | `com.njarrar.backthen` (widget: `com.njarrar.backthen.widget`) |
 | App Group | `group.com.njarrar.backthen` |
-| Version | 1.19 (build 21) |
-| Store text, six languages | [`listing/`](listing) |
-| iPhone screenshots, six languages | [`screenshots/`](screenshots), made by the workflow |
+| Version | 1.31 (build 34) |
+| Store text, 20 store languages | [`listing/`](listing) |
+| iPhone screenshots, 11 sets | [`screenshots/`](screenshots), made by the workflow. `en` also serves en-GB, en-AU and en-CA; `fr` serves fr-CA; `es` serves es-MX; `de` serves de-DE |
+| Header and search results images | [`creative/`](creative), made by the workflow; upload by hand (below) |
 | App preview videos, six languages | `video-ad` release, made by the [Video ad](../ad/README.md) workflow; the App Store review workflow puts them on the version |
 | Privacy policy | [`../play-store/privacy-policy.md`](../play-store/privacy-policy.md) (covers both apps) |
 
@@ -205,3 +206,29 @@ Notes:
   skips the upload.
 - The certificates last a year. When they run out, redo step 3 and update the two
   `APPLE_CERTS` secrets. The API key lasts until you revoke it.
+
+## Header and search results images (Apple Ads)
+
+iOS 27 shows a wide header on the product page and a 3:2 image in search results. Apple
+Ads Today tab and search results ads use them too, and an Apple Ads campaign is held back
+("Missing Language Support") until every language of the countries it runs in has them.
+The App Store workflow makes both for each store language in [`creative/`](creative):
+
+| File | Size | Where it goes |
+|---|---|---|
+| `header.jpg` | 3840 x 1646 (21:9) | Product page header |
+| `search-results.jpg` | 3840 x 2560 (3:2) | Search results |
+
+Folder to store language: `en` for English (U.S., U.K., Australia, Canada), `fr` for French
+and French (Canada), `es` for Spanish (Spain, Mexico), `ar` Arabic, `pt` Portuguese
+(Brazil), `zh` Chinese (Simplified), `zh-Hant` Chinese (Traditional), `de` German, `ja`
+Japanese, `ko` Korean, `ru` Russian.
+
+1. In App Store Connect, open Flashback, **Asset Library**, **+**, **Upload Creative
+   Assets**, and pick all 22 files. Name each one by its folder, such as `de header`.
+2. Submit them for review. They don't need a new app version.
+3. Once approved, on the version page pick each language from the language menu and put
+   that language's header and search results image in place.
+4. In Apple Ads, check the ad again. Apple Ads reviews the images once more before it runs.
+
+Apple Ads counts German (Switzerland) as German, so the German page covers it.

@@ -62,9 +62,8 @@ for f in "$src"/*.xml; do
   code=$(basename "$f" .xml)
   cp "$f" "$dst/lang/"
   if [ "$code" = "zh" ]; then
-    # iOS names Chinese scripts zh-Hans and zh-Hant.
+    # iOS names simplified Chinese zh-Hans. Traditional Chinese has its own zh-Hant.xml.
     write_lproj "zh-Hans" "$f"
-    write_lproj "zh-Hant" "$f"
   else
     write_lproj "$code" "$f"
   fi

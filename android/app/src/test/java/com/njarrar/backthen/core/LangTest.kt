@@ -26,7 +26,7 @@ class LangTest {
     @AfterTest fun reset() = L.use(en, en, Locale.ENGLISH)
 
     @Test fun shipsEveryLanguage() {
-        assertEquals(listOf("ar", "bn", "en", "es", "fa", "fr", "hi", "pt", "ur", "zh"), LangFiles.codes)
+        assertEquals(listOf("ar", "bn", "de", "en", "es", "fa", "fr", "hi", "id", "it", "ja", "ko", "pt", "ru", "tr", "ur", "vi", "zh", "zh-Hant"), LangFiles.codes)
     }
 
     @Test fun everyLanguageHasEveryWordWithTheSameSlots() {
@@ -54,7 +54,7 @@ class LangTest {
         assertTrue(ar.rtl)
         assertTrue(ar.arabicScript)
         assertEquals("العربية", ar.name)
-        for (code in listOf("en", "fr", "es", "pt", "zh", "hi", "bn")) {
+        for (code in listOf("en", "fr", "es", "pt", "zh", "hi", "bn", "de", "it", "ru", "tr", "id", "vi", "ja", "ko", "zh-Hant")) {
             val lang = LangFiles.load(code)
             assertTrue(!lang.rtl && !lang.arabicScript, "$code should be left to right")
         }
@@ -152,8 +152,46 @@ class LangTest {
         assertEquals("bn", L.pick(listOf("bn-IN"), all).first)
         assertEquals("fa", L.pick(listOf("fa-AF"), all).first)
         assertEquals("ur", L.pick(listOf("ur-Arab-PK"), all).first)
-        assertEquals("en", L.pick(listOf("de-DE"), all).first)
+        assertEquals("de", L.pick(listOf("de-DE"), all).first)
+        assertEquals("en", L.pick(listOf("sw-KE"), all).first)
         assertEquals("en", L.pick(emptyList(), all).first)
+    }
+
+    @Test fun newLanguages1_32() {
+        L.use(en, LangFiles.load("de"), Locale.GERMANY)
+        assertEquals("1 Foto", L.p("photos", 1))
+        assertEquals("Vor 3 Jahren", L.p("ago_years", 3))
+        assertEquals("Heute", L.s("tab_today"))
+        L.use(en, LangFiles.load("ru"), Locale.forLanguageTag("ru-RU"))
+        assertEquals("1 год", L.p("years", 1))
+        assertEquals("3 года", L.p("years", 3))
+        assertEquals("5 лет", L.p("years", 5))
+        assertEquals("21 год назад", L.p("ago_years", 21))
+        assertEquals("12 дней", L.p("days", 12))
+        L.use(en, LangFiles.load("tr"), Locale.forLanguageTag("tr-TR"))
+        assertEquals("Bugün", L.s("tab_today"))
+        L.use(en, LangFiles.load("ja"), Locale.JAPAN)
+        assertEquals("3年前", L.p("ago_years", 3))
+        L.use(en, LangFiles.load("zh-Hant"), Locale.forLanguageTag("zh-TW"))
+        assertEquals("設定", L.s("settings"))
+        for (code in listOf("ja", "ko", "vi", "id", "zh-Hant")) {
+            for ((key, forms) in LangFiles.load(code).plurals) assertEquals(setOf("other"), forms.keys, "$code $key")
+        }
+        val all = LangFiles.codes
+        assertEquals("zh-Hant", L.pick(listOf("zh-TW"), all).first)
+        assertEquals("zh-Hant", L.pick(listOf("zh-HK"), all).first)
+        assertEquals("zh-Hant", L.pick(listOf("zh_MO"), all).first)
+        assertEquals("zh-Hant", L.pick(listOf("zh-Hant-TW"), all).first)
+        assertEquals("zh-Hant", L.pick(listOf("zh-Hant"), all).first)
+        assertEquals("zh", L.pick(listOf("zh-Hans-HK"), all).first)
+        assertEquals("zh", L.pick(listOf("zh-CN"), all).first)
+        assertEquals("zh", L.pick(listOf("zh-SG"), all).first)
+        assertEquals("zh-TW" , L.pick(listOf("zh-TW"), all).second)
+        assertEquals("id", L.pick(listOf("id-ID"), all).first)
+        assertEquals("it", L.pick(listOf("it-CH"), all).first)
+        assertEquals("de", L.pick(listOf("de-AT"), all).first)
+        assertEquals("ko", L.pick(listOf("ko-KR"), all).first)
+        assertEquals("vi", L.pick(listOf("vi-VN"), all).first)
     }
 
     @Test fun missingWordsFallBackToEnglishUsingEnglishPluralRule() {
@@ -205,10 +243,18 @@ class LangTest {
     /** The widget picker's text lives in Android resources; it must say the same as lang/. */
     @Test fun widgetDescriptionMatchesLang() {
         for (code in LangFiles.codes) {
-            val folder = if (code == "en") "values" else "values-$code"
-            val res = File("src/main/res/$folder/strings.xml").readText()
-            val want = LangFiles.load(code).strings.getValue("widget_description")
-            assertTrue(res.contains(">$want</string>"), "$folder/strings.xml widget_description should be \"$want\"")
+            // Android names Indonesian "in", and Traditional Chinese by region (Taiwan, Hong Kong).
+            val folders = when (code) {
+                "en" -> listOf("values")
+                "id" -> listOf("values-in")
+                "zh-Hant" -> listOf("values-zh-rTW", "values-zh-rHK")
+                else -> listOf("values-$code")
+            }
+            val want = LangFiles.load(code).strings.getValue("widget_description").replace("'", "\\'")
+            for (folder in folders) {
+                val res = File("src/main/res/$folder/strings.xml").readText()
+                assertTrue(res.contains(">$want</string>"), "$folder/strings.xml widget_description should be \"$want\"")
+            }
         }
     }
 

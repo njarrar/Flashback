@@ -1,1 +1,1 @@
-Flashback parle maintenant ourdou, bengali, persan et hindi, avec une mise en page de droite à gauche en ourdou et en persan.
+Flashback parle maintenant allemand, italien, russe, turc, indonésien, vietnamien, japonais, coréen et chinois traditionnel. Cela fait 19 langues.

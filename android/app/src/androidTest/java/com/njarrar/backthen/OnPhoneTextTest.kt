@@ -64,7 +64,7 @@ class OnPhoneTextTest {
         (english.strings.keys + english.plurals.keys).any { it.contains('_') && text.contains(it) }
 
     @Test fun everyLanguageFileLoadsOnThePhone() {
-        assertEquals(listOf("ar", "bn", "en", "es", "fa", "fr", "hi", "pt", "ur", "zh"), codes)
+        assertEquals(listOf("ar", "bn", "de", "en", "es", "fa", "fr", "hi", "id", "it", "ja", "ko", "pt", "ru", "tr", "ur", "vi", "zh", "zh-Hant"), codes)
         assertTrue("en.xml read as empty", english.strings.size > 100)
         for (code in codes) {
             startLanguage(ctx, only = code)
@@ -87,7 +87,9 @@ class OnPhoneTextTest {
         val cases = listOf(
             "ur-PK" to "ur", "bn-BD" to "bn", "bn-IN" to "bn", "fa-IR" to "fa", "hi-IN" to "hi",
             "es-CU" to "es", "es-419" to "es", "ar-EG" to "ar", "fr-CA" to "fr", "pt-PT" to "pt",
-            "zh-Hans-CN" to "zh", "en-GB" to "en", "de-DE" to "en", "ja-JP" to "en", "sw-KE" to "en",
+            "zh-Hans-CN" to "zh", "en-GB" to "en", "de-DE" to "de", "ja-JP" to "ja", "sw-KE" to "en",
+            "zh-TW" to "zh-Hant", "zh-HK" to "zh-Hant", "zh-Hant-TW" to "zh-Hant", "zh-CN" to "zh",
+            "ko-KR" to "ko", "ru-RU" to "ru", "tr-TR" to "tr", "id-ID" to "id", "it-IT" to "it", "vi-VN" to "vi",
         )
         for ((tag, code) in cases) {
             val config = Configuration(ctx.resources.configuration).apply { setLocales(LocaleList.forLanguageTags(tag)) }

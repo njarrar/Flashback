@@ -1,1 +1,1 @@
-Flashback now speaks Urdu, Bengali, Persian and Hindi, with right to left layout in Urdu and Persian.
+Flashback now speaks German, Italian, Russian, Turkish, Indonesian, Vietnamese, Japanese, Korean and Traditional Chinese. That makes 19 languages.

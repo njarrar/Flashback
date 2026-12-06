@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vietnamese. Latin letters with tone marks, drawn with Nunito.
+     Vietnamese has one plural form, "other". -->
+<language name="Tiếng Việt" dir="ltr" script="latin">
+
+    <!-- Shared -->
+    <string name="app_name">Flashback</string>
+    <string name="cancel">Hủy</string>
+    <string name="close">Đóng</string>
+    <string name="create">Tạo</string>
+    <string name="save">Lưu</string>
+    <string name="not_now">Để sau</string>
+    <string name="share">Chia sẻ</string>
+    <string name="more">Thêm</string>
+    <string name="options">Tùy chọn</string>
+    <string name="settings">Cài đặt</string>
+    <string name="loading">Đang tải</string>
+    <string name="today">Hôm nay</string>
+    <string name="photo">Ảnh</string>
+
+    <plurals name="photos">
+        <item quantity="other">{n} ảnh</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="other">{n} năm</item>
+    </plurals>
+    <plurals name="skipped_days">
+        <item quantity="other">Đã bỏ qua {n} ngày không có ảnh</item>
+    </plurals>
+    <plurals name="trips">
+        <item quantity="other">{n} chuyến đi</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">{n} ngày</item>
+    </plurals>
+    <plurals name="albums">
+        <item quantity="other">{n} album</item>
+    </plurals>
+    <plurals name="ago_years">
+        <item quantity="other">{n} năm trước</item>
+    </plurals>
+    <string name="ago_this_year">Đầu năm nay</string>
+    <string name="photos_from_years">{photos} trong {years}</string>
+    <string name="weekday_photos">{weekday}, {photos}</string>
+    <string name="ago_weekday">{ago} · {weekday}</string>
+    <string name="ago_weekday_photos">{ago} · {weekday}, {photos}</string>
+    <string name="photo_from">Ảnh ngày {date}</string>
+    <string name="favorite_photo_from">Ảnh yêu thích ngày {date}</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">Hôm nay</string>
+    <string name="tab_favorites">Yêu thích</string>
+    <string name="tab_albums">Album</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Xem ngày này trông ra sao qua từng năm.</string>
+    <string name="welcome_body">Flashback tìm những ảnh bạn chụp vào ngày này trong các năm trước và xếp chúng theo năm.</string>
+    <string name="welcome_denied">Không có quyền truy cập ảnh thì không có gì để hiện. Bạn có thể cho phép sau trong Cài đặt.</string>
+    <string name="show_my_photos">Xem ảnh của tôi</string>
+    <string name="privacy_line">Ảnh của bạn chỉ ở trên điện thoại này.</string>
+
+    <!-- Daily reminder, on the welcome screen and in the notification -->
+    <string name="reminder_title_years">{day} có ảnh từ {years}</string>
+    <string name="reminder_title_any">{day} có ảnh từ những năm trước</string>
+    <string name="reminder_body_oldest">Ảnh cũ nhất từ năm {year}. Chạm để nhìn lại.</string>
+    <string name="reminder_body">Chạm để nhìn lại.</string>
+    <string name="reminder_onboarding_title">Mỗi ngày một lời nhắc</string>
+    <string name="reminder_onboarding_body">Chỉ vào những ngày có ảnh từ các năm trước. Bạn có thể đổi giờ sau.</string>
+    <string name="turn_on_reminder">Bật lời nhắc</string>
+
+    <!-- Today -->
+    <string name="today_loading">Đang xem thư viện của bạn…</string>
+    <string name="today_none">Không có ảnh vào ngày này</string>
+    <string name="pick_another_day">Chọn ngày khác</string>
+    <string name="layout_cards">Thẻ theo năm</string>
+    <string name="place_card_range">{trips}, từ {first} đến {last}. {photos}.</string>
+    <string name="place_card_one">{trips}, {first}. {photos}.</string>
+    <string name="place_been_before">Bạn từng đến {city}</string>
+    <string name="trips_photos">{trips} · {photos}</string>
+    <string name="days_photos">{days}, {photos}</string>
+    <string name="see_city">Xem {city}</string>
+    <string name="places_title">Những nơi bạn quay lại</string>
+    <string name="places_note">Khi bạn ở một thành phố từng đến, Hôm nay sẽ hiện ảnh từ những chuyến trước. Vị trí của bạn chỉ ở trên điện thoại này. Danh sách thành phố từ GeoNames (CC BY 4.0).</string>
+    <string name="places_ask_title">Hiện ảnh từ những nơi bạn quay lại?</string>
+    <string name="places_ask_body">Khi bạn đến một thành phố từng đến, Flashback hiện ảnh từ lần trước bạn ở đó.</string>
+    <string name="places_ask_private">Chỉ tên thành phố, tính ngay trên điện thoại này. Không gửi đi đâu cả.</string>
+    <string name="places_ask_open_only">Chỉ kiểm tra khi ứng dụng đang mở.</string>
+    <string name="places_ask_settings">Tắt bất cứ lúc nào trong Cài đặt.</string>
+    <string name="turn_on">Bật</string>
+    <string name="toast_location_off">Cho phép vị trí để xem các nơi</string>
+    <string name="ios_location_permission">Flashback tìm thành phố bạn đang ở để hiện ảnh từ những chuyến trước tới đó. Vị trí của bạn chỉ ở trên iPhone này.</string>
+    <string name="previous_day_photos">Ngày có ảnh trước đó</string>
+    <string name="next_day_photos">Ngày có ảnh tiếp theo</string>
+    <string name="back_to_today">Về hôm nay</string>
+    <string name="select">Chọn</string>
+    <string name="select_hint">Chạm vào ảnh để chọn</string>
+    <string name="n_selected">Đã chọn {photos}</string>
+    <string name="album">Album</string>
+    <string name="share_year">Chia sẻ năm {year}</string>
+    <string name="empty_no_sources_title">Chưa kết nối ảnh</string>
+    <string name="empty_title">Chưa có gì từ {day}</string>
+    <string name="empty_no_sources_ios">Cho phép Flashback dùng Ảnh của Apple để xem ngày này trong các năm trước.</string>
+    <string name="empty_no_sources_android">Cho phép Flashback dùng ảnh trên điện thoại để xem ngày này trong các năm trước.</string>
+    <string name="empty_nearby">Bạn không chụp ảnh nào vào ngày này trong các năm trước. Những ngày gần đó thì có.</string>
+    <string name="empty_none">Bạn không chụp ảnh nào vào ngày này trong các năm trước.</string>
+    <string name="connect_photos">Kết nối ảnh</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">Tháng trước</string>
+    <string name="next_month">Tháng sau</string>
+    <string name="day_no_photos">{day}, không có ảnh</string>
+    <string name="day_photos_from">{day}, {photos} trong {years}</string>
+
+    <!-- Photo viewer -->
+    <string name="favorite">Yêu thích</string>
+    <string name="favorite_short">Yêu thích</string>
+    <string name="unfavorite">Bỏ khỏi yêu thích</string>
+    <string name="add_to_album">Thêm vào album</string>
+    <string name="photo_n_of">Ảnh {n} trên {total}</string>
+    <string name="n_of_total">{n} trên {total}</string>
+
+    <!-- Favorites -->
+    <string name="favorites_none">Chưa lưu gì</string>
+    <string name="favorites_empty_title">Chưa có ảnh yêu thích</string>
+    <string name="favorites_empty_body">Mở một ảnh bất kỳ và chạm vào trái tim. Ảnh sẽ được giữ ở đây, dù là của ngày nào.</string>
+
+    <!-- Albums -->
+    <string name="new_album">Mới</string>
+    <string name="albums_empty_title">Chưa có album</string>
+    <string name="albums_empty_body">Ở Hôm nay, chạm Chọn, chọn vài ảnh, rồi chạm Album.</string>
+    <string name="album_made">{photos} · tạo ngày {date}</string>
+    <string name="share_album">Chia sẻ album</string>
+    <string name="save_to_photos">Lưu vào Ảnh</string>
+    <string name="save_to_gallery">Lưu vào thư viện</string>
+    <string name="rename">Đổi tên</string>
+    <string name="rename_album">Đổi tên album</string>
+    <string name="album_name">Tên album</string>
+    <string name="delete_album">Xóa album</string>
+    <string name="delete_album_confirm">Xóa "{name}"?</string>
+    <string name="delete_album_note">Ảnh vẫn còn trong thư viện của bạn.</string>
+    <string name="new_album_name">Tên album mới</string>
+    <string name="album_name_example">VD: Mùa thu phố thị</string>
+    <string name="add_to_existing">Hoặc thêm vào album có sẵn</string>
+    <string name="add_to_named">Thêm vào {name}</string>
+
+    <!-- Settings -->
+    <string name="photo_sources">Nguồn ảnh</string>
+    <string name="phone_photos">Ảnh trên điện thoại này</string>
+    <string name="connected">Đã kết nối</string>
+    <string name="not_connected">Chưa kết nối</string>
+    <string name="daily_reminder">Nhắc hằng ngày</string>
+    <string name="change_reminder_time">Đổi giờ nhắc</string>
+    <string name="reminder_settings_note">Chỉ vào những ngày có ảnh từ các năm trước. Chạm vào giờ để đổi.</string>
+
+    <!-- Hidden dates, layout and the share sheet -->
+    <string name="you_hid_date">Bạn đã ẩn ngày này</string>
+    <string name="hide_date">Ẩn ngày</string>
+    <string name="hide_day">Ẩn {day}</string>
+    <string name="show_day_again">Hiện lại {day}</string>
+    <string name="hidden_note">Ngày đã ẩn sẽ không tự hiện ra hay xuất hiện trong lời nhắc.</string>
+    <string name="hidden_dates">Ngày đã ẩn</string>
+    <string name="show">Hiện</string>
+    <string name="day_is_hidden">{day} đã bị ẩn</string>
+    <string name="hidden_body">Ngày này sẽ không tự hiện ra hay xuất hiện trong lời nhắc.</string>
+    <string name="show_it_again">Hiện lại</string>
+    <string name="toast_day_hidden">Đã ẩn {day}</string>
+    <string name="toast_day_shown">Đã hiện lại {day}</string>
+    <string name="layout">Bố cục</string>
+    <string name="layout_all_years">Tất cả các năm</string>
+    <string name="layout_one_year">Từng năm một</string>
+    <string name="newest">Mới nhất</string>
+    <string name="oldest">Cũ nhất</string>
+    <string name="save_copies_photos">Lưu vào một album trong Ảnh</string>
+    <string name="save_copies_gallery">Lưu bản sao vào Pictures</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="toast_reminder_set">Đã đặt nhắc hằng ngày lúc {time}</string>
+    <string name="toast_apple_connected">Đã kết nối Ảnh của Apple</string>
+    <string name="toast_notifications_off">Thông báo đang tắt trong Cài đặt</string>
+    <string name="toast_allow_access">Cho phép truy cập ảnh trong Cài đặt</string>
+    <string name="toast_favorited">Đã thêm vào Yêu thích</string>
+    <string name="toast_unfavorited">Đã bỏ khỏi Yêu thích</string>
+    <string name="toast_album_created">Đã tạo album</string>
+    <string name="toast_added_to">Đã thêm vào {name}</string>
+    <string name="toast_allow_save">Cho phép truy cập ảnh để lưu</string>
+    <string name="toast_saved_photos">Đã lưu vào Ảnh</string>
+    <string name="toast_saved_gallery">Đã lưu vào Pictures/Flashback</string>
+    <string name="toast_save_failed">Không lưu được album</string>
+
+    <!-- iPhone photo access prompts -->
+    <string name="ios_photos_permission">Flashback hiện những ảnh bạn chụp vào ngày này trong các năm trước.</string>
+    <string name="ios_photos_add_permission">Flashback lưu album và video reel của bạn vào Ảnh khi bạn yêu cầu.</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_name">Ngày này năm xưa</string>
+    <string name="widget_description">Một ảnh của ngày này từ năm trước</string>
+    <string name="widget_empty">Chưa có ảnh nào của ngày này</string>
+    <string name="widget_open_app">Mở Flashback để xem ảnh của ngày này</string>
+
+    <!-- Sample albums for the README screenshots -->
+    <string name="demo_album_fall">Cuối tuần mùa thu</string>
+    <string name="demo_album_garden">Vườn của bà</string>
+
+    <!-- Reels: a short video of picked photos, each stamped with its date -->
+    <string name="reel">Reel</string>
+    <string name="make_reel">Tạo reel</string>
+    <string name="reel_title">Reel mới</string>
+    <string name="reel_preview">Xem trước reel</string>
+    <string name="reel_play">Phát</string>
+    <string name="reel_pause">Tạm dừng</string>
+    <string name="reel_tab_stamp">Ngày tháng</string>
+    <string name="reel_tab_transition">Chuyển cảnh</string>
+    <string name="reel_look_year">Năm cỡ lớn</string>
+    <string name="reel_look_film">Ngày kiểu phim</string>
+    <string name="reel_look_clean">Trơn</string>
+    <string name="reel_move_fade">Mờ dần</string>
+    <string name="reel_move_slide">Trượt</string>
+    <string name="reel_move_zoom">Phóng to</string>
+    <string name="reel_move_flash">Chớp sáng</string>
+    <string name="reel_move_fade_note">Ảnh này tan dần vào ảnh sau.</string>
+    <string name="reel_move_slide_note">Ảnh trượt vào từ một bên.</string>
+    <string name="reel_move_zoom_note">Ảnh cũ lớn dần rồi mờ đi khi ảnh sau hiện ra.</string>
+    <string name="reel_move_flash_note">Một chớp đèn máy ảnh trắng ngắn giữa các ảnh.</string>
+    <string name="reel_order">Thứ tự</string>
+    <string name="reel_newest_first">Mới nhất trước</string>
+    <string name="reel_oldest_first">Cũ nhất trước</string>
+    <string name="reel_speed">Tốc độ</string>
+    <string name="reel_speed_fast">Nhanh</string>
+    <string name="reel_speed_normal">Vừa</string>
+    <string name="reel_speed_slow">Chậm</string>
+    <string name="reel_size">Kích thước</string>
+    <string name="reel_photo">Ảnh</string>
+    <string name="reel_whole">Toàn bộ</string>
+    <string name="reel_fill">Lấp đầy</string>
+    <string name="reel_end_card">Khung kết</string>
+    <string name="reel_on">Bật</string>
+    <string name="reel_off">Tắt</string>
+    <string name="reel_years_range">{years} · {from} đến {to}</string>
+    <string name="reel_making">Đang tạo reel của bạn</string>
+    <string name="reel_making_note">Tạo ngay trên điện thoại. Ảnh của bạn không bao giờ rời khỏi máy.</string>
+    <string name="reel_failed">Không tạo được reel. Hãy thử lại.</string>
+    <string name="reel_need_two">Chọn từ 2 ảnh trở lên để tạo reel</string>
+    <plurals name="reel_too_many">
+        <item quantity="other">Một reel chứa tối đa {n} ảnh, nên chỉ dùng {n} ảnh đầu</item>
+    </plurals>
+    <string name="reel_save">Lưu</string>
+    <string name="toast_reel_saved">Đã lưu vào Movies/Flashback</string>
+
+    <!-- Accessibility, permissions, selection, albums, places, reels and info -->
+    <string name="open_settings">Mở Cài đặt</string>
+    <string name="limited_access">Truy cập giới hạn</string>
+    <string name="limited_access_note">Chỉ hiện ảnh bạn đã chọn. Thêm ảnh bất cứ lúc nào.</string>
+    <string name="manage_photos">Quản lý</string>
+    <string name="select_all">Chọn tất cả</string>
+    <string name="clear_selection">Bỏ chọn</string>
+    <string name="select_year">Chọn năm</string>
+    <string name="deselect_year">Bỏ chọn</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="photo_unavailable">Ảnh không khả dụng</string>
+    <string name="retry">Thử lại</string>
+    <string name="loading_hd">Đang tải ảnh đầy đủ…</string>
+    <string name="remove_from_album">Bỏ khỏi album</string>
+    <string name="already_in_album">Đã có trong {name}</string>
+    <string name="album_empty">Album này chưa có ảnh nào.</string>
+    <string name="album_deleted">Đã xóa {name}</string>
+    <string name="home_city">Thành phố nhà</string>
+    <string name="change">Đổi</string>
+    <string name="places_scanning">Đang quét ảnh của bạn…</string>
+    <string name="reel_reduce_motion_note">Giảm chuyển động đang bật, nên Chớp sáng sẽ dùng hiệu ứng mờ nhẹ.</string>
+    <string name="reel_playing">Đang phát</string>
+    <string name="reel_paused">Đã tạm dừng</string>
+    <string name="day_upcoming">{day}, sắp tới</string>
+    <string name="share_failed">Không mở được bảng chia sẻ.</string>
+    <string name="info">Thông tin</string>
+    <string name="show_this_day">Xem ngày này</string>
+    <string name="licenses">Giấy phép mã nguồn mở</string>
+</language>
