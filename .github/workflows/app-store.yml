@@ -171,9 +171,30 @@ jobs:
         run: |
           set -x
           # The App Store wants 6.9" iPhone screenshots: the newest Pro Max.
-          DEVICE=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max \(" | sort -V | tail -1 | grep -oE "[0-9A-F-]{36}")
-          xcrun simctl boot "$DEVICE"
-          xcrun simctl bootstatus "$DEVICE" -b
+          # limit <seconds> <command...>: kills a command that takes longer.
+          limit() {
+            local secs=$1; shift
+            "$@" & local pid=$!
+            ( sleep "$secs"; kill -9 $pid 2>/dev/null && echo "::warning::Stopped after ${secs}s: $*" ) & local guard=$!
+            local rc=0; wait $pid || rc=$?
+            kill $guard 2>/dev/null || true
+            return $rc
+          }
+          # Some runners never finish booting a given simulator (twice in a row on the newest
+          # Pro Max), so give each Pro Max four minutes, newest first, then try a fresh one.
+          DEVICE=""
+          for d in $(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max \(" | sort -rV | grep -oE "[0-9A-F-]{36}"); do
+            xcrun simctl boot "$d" || true
+            if limit 240 xcrun simctl bootstatus "$d" -b; then DEVICE=$d; break; fi
+            echo "::warning::Simulator $d did not boot; trying the next one."
+            xcrun simctl shutdown "$d" || true
+          done
+          if [ -z "$DEVICE" ]; then
+            TYPE=$(xcrun simctl list devicetypes | grep -E "^iPhone [0-9]+ Pro Max \(" | sort -V | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimDeviceType\.[A-Za-z0-9-]+")
+            DEVICE=$(xcrun simctl create shots "$TYPE")
+            xcrun simctl boot "$DEVICE"
+            limit 300 xcrun simctl bootstatus "$DEVICE" -b || { echo "::error::No Pro Max simulator booted."; exit 1; }
+          fi
           xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           xcrun simctl install "$DEVICE" "/tmp/dd/Build/Products/Debug-iphonesimulator/Back Then.app"
           # Photo access needs a tap on the simulator, so the debug demo reads these
