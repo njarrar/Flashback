@@ -47,8 +47,13 @@ fun setLanguageChoice(context: Context, code: String) {
     startLanguage(context)
 }
 
+@Volatile private var cachedChoices: List<Pair<String, String>>? = null
+
 /** Every language in the app with its own name for itself ("Deutsch", "العربية"), for Settings. */
-fun languageChoices(context: Context): List<Pair<String, String>> {
+fun languageChoices(context: Context): List<Pair<String, String>> = cachedChoices
+    ?: readLanguageChoices(context).also { if (it.isNotEmpty()) cachedChoices = it }
+
+private fun readLanguageChoices(context: Context): List<Pair<String, String>> {
     val assets = context.assets
     val codes = cachedAvailable
         ?: assets.list("").orEmpty().filter { it.endsWith(".xml") }.map { it.removeSuffix(".xml") }

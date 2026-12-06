@@ -49,11 +49,15 @@ struct TodayProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
         if context.isPreview { return completion(placeholder(in: context)) }
+        // The language may have changed in the app's Settings since this process started.
+        L.start()
         // Never block getSnapshot on synchronous iCloud network downloads.
         completion(Self.entry(size: context.displaySize, now: Date(), allowNetwork: false))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
+        // The language may have changed in the app's Settings since this process started.
+        L.start()
         let now = Date()
         let cal = Calendar.app
         let startOfToday = cal.startOfDay(for: now)
