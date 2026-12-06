@@ -147,6 +147,13 @@ struct TodayView: View {
             CalendarSheet(start: store.demoCalendar && store.day.day < 15 ? store.day.shifted(by: -store.day.day) : store.day) { md in go(md) }
         }
         .sheet(isPresented: $settings) { SettingsSheet() }
+        .onAppear {
+            // After a language switch the screens draw again; bring Settings back, as it was.
+            if store.reopenSettings {
+                store.reopenSettings = false
+                settings = true
+            }
+        }
         .sheet(isPresented: $placeAsk) { PlaceAskSheet() }
         .navigationDestination(item: $placeOpen) { PlacePage(city: $0) }
         .task(id: store.indexVersion) {

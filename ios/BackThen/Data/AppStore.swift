@@ -185,6 +185,8 @@ final class AppStore {
     private(set) var indexVersion: Int = 0
     /// Goes up by one when the language changes in Settings, so every screen draws again in it.
     private(set) var langVersion: Int = 0
+    /// Set by a language switch, so Today opens Settings again once it is drawn in the new language.
+    @ObservationIgnored var reopenSettings = false
     /// Monotonic counter incremented whenever favorites change, catching swaps with equal counts.
     @ObservationIgnored private var favoritesVersion: Int = 0
     /// Keys of favorite photos, kept here so each tile doesn't build the set again.
@@ -804,6 +806,7 @@ final class AppStore {
         guard code != L.choice else { return }
         L.choice = code
         L.start()
+        reopenSettings = true
         langVersion &+= 1
         applyReminder()
         updateWidget(forceReload: true)
