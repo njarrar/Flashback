@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashback support</title>
+<meta name="description" content="Help and contact for Flashback, the app that shows your photos from this day in past years.">
+<style>
+  :root { --ink: #2b2420; --muted: #6f625a; --line: #eadfd6; --bg: #fffaf6; --card: #ffffff; --link: #b8432f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); font-size: 19px; }
+  a { color: var(--link); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 12px 0; }
+  .contact a.mail { font-size: 20px; font-weight: 600; }
+  ol, ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  footer { color: var(--muted); font-size: 14px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Flashback support</h1>
+  <p class="lead">Flashback shows the photos you took on this day in past years. It works on iPhone and Android, has no account, and keeps your photos on your phone.</p>
+
+  <h2>Contact</h2>
+  <div class="card contact">
+    <p>Questions, problems or ideas? Write to:</p>
+    <p><a class="mail" href="mailto:CONTACT_EMAIL?subject=Flashback%20support">CONTACT_EMAIL</a></p>
+    <p>Please say which phone you use and its iOS or Android version. I answer within a few days.</p>
+    <p>You can also <a href="https://github.com/njarrar/Flashback/issues/new">open an issue on GitHub</a>.</p>
+  </div>
+
+  <h2>Common questions</h2>
+
+  <div class="card">
+    <h3>The app shows no photos</h3>
+    <p>Flashback needs access to your photos. On iPhone go to Settings &gt; Apps &gt; Flashback &gt; Photos and pick Full Access, or Limited Access with the photos you want. On Android go to Settings &gt; Apps &gt; Flashback &gt; Permissions &gt; Photos and videos.</p>
+    <p>If you have no photos from today's date in past years, tap the date at the top and pick another day. Days with photos show a small photo in the calendar.</p>
+  </div>
+
+  <div class="card">
+    <h3>How do I add the widget?</h3>
+    <p><strong>iPhone:</strong></p>
+    <ol>
+      <li>Open Flashback once and allow photo access.</li>
+      <li>On the Home Screen, touch and hold an empty spot until the apps jiggle.</li>
+      <li>Tap Edit, then Add Widget (or the + button on older iOS).</li>
+      <li>Search for Flashback, tap it, pick the small or medium size, and tap Add Widget.</li>
+    </ol>
+    <p><strong>Android:</strong> touch and hold an empty spot on the home screen, tap Widgets, find Flashback, then drag the widget to the home screen.</p>
+    <p>The widget shows a photo from this day in a past year, with the year and how long ago it was. Tap it to open Flashback.</p>
+  </div>
+
+  <div class="card">
+    <h3>Is Flashback on iPad?</h3>
+    <p>Flashback is made for iPhone. It runs on iPad as an iPhone app, and the home screen widget is made for iPhone.</p>
+  </div>
+
+  <div class="card">
+    <h3>How do I hide a day I don't want to see?</h3>
+    <p>On Today, tap the ••• menu and choose Hide date. The day stays hidden in the app and in the widget. To show it again, open Settings and tap Show next to it under Hidden dates.</p>
+  </div>
+
+  <div class="card">
+    <h3>How do I change the language?</h3>
+    <p>Open Settings (the ••• menu on Today) and tap Language. Flashback has 19 languages and follows your phone's language unless you pick one.</p>
+  </div>
+
+  <div class="card">
+    <h3>The daily reminder doesn't come</h3>
+    <p>Turn the reminder on in Flashback's Settings and allow notifications when asked. If you said no before, turn notifications on for Flashback in your phone's Settings.</p>
+  </div>
+
+  <div class="card">
+    <h3>How do I delete my data?</h3>
+    <p>Flashback keeps nothing outside your phone. Favorites, albums and settings live in the app, and deleting the app removes them. Albums you saved to Photos stay there until you delete them.</p>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>Flashback has no account, no server, no ads and no tracking. Your photos never leave your phone. Read the full <a href="https://github.com/njarrar/Flashback/blob/main/play-store/privacy-policy.md">privacy policy</a>.</p>
+
+  <footer>Flashback by an independent developer.</footer>
+</main>
+</body>
+</html>

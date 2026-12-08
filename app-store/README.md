@@ -120,7 +120,9 @@ Under **Apps > Flashback > App Store**, on the **1.16 Prepare for Submission** p
 - **Screenshots, 6.9" Display:** all six from `screenshots/en/`. They are 1320 x 2868,
   which Apple asks for, and Apple scales them for smaller iPhones.
 - **Promotional Text, Description, Keywords:** copy from `listing/en-US/`.
-- **Support URL:** `https://github.com/njarrar/PicturesFromthisday`
+- **Support URL:** `https://njarrar.github.io/Flashback/`, the support page in
+  `docs/index.html`. The App Store review workflow sets it on every language from
+  `support-url.txt`.
 - **Version:** 1.16. **Copyright:** `2026 your name`.
 - **Build:** click **+** and pick the build from step 7.
 - **App Review Information:** sign-in required **off**. Notes:

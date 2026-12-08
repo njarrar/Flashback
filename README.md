@@ -90,6 +90,13 @@ build checks draw plain stand-in pictures and carry on, the Play Store workflow 
 the current store screenshots, and the App Store and Screenshots workflows stop
 rather than take shots without real photos.
 
+## Support
+
+The support page lives in [`docs/index.html`](docs/index.html) and GitHub Pages serves it
+at https://njarrar.github.io/Flashback/ (Settings > Pages: deploy from branch `main`,
+folder `/docs`). It has the contact, common questions, widget steps and a link to the
+privacy policy. The App Store page links to it as the Support URL.
+
 ## What it does
 
 - **Today.** Every past year that has photos on this date, newest first. Each year
