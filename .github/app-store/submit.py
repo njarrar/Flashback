@@ -44,6 +44,9 @@ BUNDLE_ID = "com.njarrar.backthen"
 API = "https://api.appstoreconnect.apple.com"
 ROOT = pathlib.Path(__file__).parents[2]
 NOTES = (ROOT / "app-store" / "review-notes.txt").read_text(encoding="utf-8").strip()
+# Apple takes at most 4000 characters of App Review notes.
+assert len(NOTES) <= 4000, f"app-store/review-notes.txt has {len(NOTES)} characters; Apple takes 4000."
+SUPPORT_URL = (ROOT / "app-store" / "support-url.txt").read_text(encoding="utf-8").strip()
 PROJECT = (ROOT / "ios" / "BackThen.xcodeproj" / "project.pbxproj").read_text(encoding="utf-8")
 VERSION = re.search(r"MARKETING_VERSION = ([0-9.]+);", PROJECT).group(1)
 BUILD = re.search(r"CURRENT_PROJECT_VERSION = ([0-9]+);", PROJECT).group(1)
@@ -268,7 +271,7 @@ def add_languages(app, version):
     for folder in folders:
         if folder.name not in have:
             attributes = {"locale": folder.name, "description": text(folder, "description.txt"),
-                          "keywords": text(folder, "keywords.txt"), "supportUrl": en.get("supportUrl")}
+                          "keywords": text(folder, "keywords.txt"), "supportUrl": SUPPORT_URL}
             if en.get("marketingUrl"):
                 attributes["marketingUrl"] = en["marketingUrl"]
             if call("POST", "/v1/appStoreVersionLocalizations", {"data": {
@@ -285,13 +288,12 @@ def whats_new(app, version):
     description, keywords, and promotional text whenever they differ from git."""
     first = not any(state(v) in RELEASED for v in versions(app))
     pages = call("GET", f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]
-    # A page added in a new language can come without the support link, so it takes English's.
-    support = next((l["attributes"].get("supportUrl") for l in pages if l["attributes"].get("supportUrl")), None)
     for loc in pages:
         folder = LISTING / loc["attributes"]["locale"]
         attributes = {}
-        if support and not loc["attributes"].get("supportUrl"):
-            attributes["supportUrl"] = support
+        # Every page links to the support page in app-store/support-url.txt.
+        if loc["attributes"].get("supportUrl") != SUPPORT_URL:
+            attributes["supportUrl"] = SUPPORT_URL
         for field, name in (
             ("description", "description.txt"),
             ("keywords", "keywords.txt"),
@@ -306,7 +308,7 @@ def whats_new(app, version):
         if attributes:
             call("PATCH", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"data": {
                 "type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": attributes}})
-    print("What's New, description, keywords and promotional text synced.")
+    print("What's New, description, keywords, promotional text and support URL synced.")
 
 
 def upload(path, kind, relationship, **extra):

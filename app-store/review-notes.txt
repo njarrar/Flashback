@@ -1,10 +1,7 @@
-Screen recording
-Attached. Flashback has no accounts, no sign-in, no user-generated content and no paid content, so there is no account, reporting or purchase flow to show.
-
 Purpose and audience
-Flashback shows the photos you took on today's date in past years, grouped by year. It is for anyone with a photo library on their iPhone who wants an easy way to look back at their own memories. The Photos app has many photos but no simple daily view of "this day, every year". Flashback opens straight to that view, with a calendar to pick any other day, favorites, and albums you can share or save to Photos. It also offers a home screen widget, an optional daily reminder, and an optional Places card that shows past photos from the city you are in.
+Flashback shows the photos you took on today's date in past years, grouped by year. Flashback opens straight to that view, with a calendar to pick any other day, favorites, and albums you can share or save to Photos. It also offers a home screen widget, an optional daily reminder, and an optional Places card that shows past photos from the city you are in.
 
-The app is free, has no ads, no accounts, no tracking and no in-app purchases.
+The app is free, with no ads, accounts, sign-in, tracking, user-generated content or in-app purchases.
 
 How to use the main features
 No login or demo account is needed.
@@ -15,17 +12,30 @@ Calendar: tap the date at the top. Days with photos show a small photo. Tap any 
 Viewer: swipe between photos, pinch to zoom, tap the heart to add a favorite, or share.
 Favorites tab: all hearted photos.
 Albums: on Today tap Select (or long press a photo), pick photos, then tap Album. Open the album to share it or save it to Photos.
-Settings (the "..." menu on Today): daily reminder time, layout, and Places. Places is off by default. When turned on, it asks for approximate location while the app is open.
-Widget: add the Flashback widget from the home screen widget gallery.
-The app needs photos in the library. If the test device has none, please add a few photos with different dates, or pick a day with photos in the calendar.
+Settings (the "..." menu on Today): language, daily reminder time, layout, and Places. Places is off by default. When turned on, it asks for approximate location while the app is open.
+Widget: see "Widgets" below.
+The app needs photos in the library. If the test device has none, please add a few with different dates.
+
+Widgets
+Yes, Flashback has one home screen widget, "On this day", in small and medium sizes. It shows a photo taken on today's date in a past year, with the year and how long ago it was (for example "2021, 5 years ago"). With several photos from the day it shows a different one each hour. Tapping it opens the app on Today. Days hidden in the app stay hidden in the widget.
+
+Flashback is an iPhone app (not built for iPad), so please check the widget on an iPhone with iOS 17 or later. The widget is made for the iPhone Home Screen.
+
+Steps to add and view it on iPhone:
+1. Open Flashback, tap "Show my photos" and allow photo access. Until the app has been opened with access, the widget says "Open Flashback to see photos from this day".
+2. Go to the Home Screen. Touch and hold an empty spot until the apps jiggle.
+3. Tap "Edit" at the top left, then "Add Widget" (on iOS 17, tap the "+" button at the top left).
+4. Search for "Flashback" or scroll to it, and tap it.
+5. Swipe to pick the small or medium size, tap "Add Widget", then tap "Done".
+The widget now shows a photo from this day in a past year. If the library has no photos from today's date in past years, it says "No photos from this day yet".
 
 External services
-None. The app does not use the internet at all. It uses only Apple frameworks on the device: Photos (to read and save photos), Core Location (approximate location, only when Places is turned on, only while the app is open), User Notifications (local daily reminder, scheduled on the device), and WidgetKit. Photos and location never leave the device. There are no analytics, ads, sign-in, payment or AI services.
+None. The app does not use the internet at all. It uses only Apple frameworks on the device: Photos (to read and save photos), Core Location (approximate location, only when Places is turned on, only while the app is open), User Notifications (local daily reminder, scheduled on the device), and WidgetKit. Photos and location never leave the device.
 
 The city names for Places come from a list built into the app (GeoNames, CC BY 4.0), so no location lookup goes to any server.
 
 Regional differences
-None. The app works the same in all regions. The interface is in English, French, Spanish, Arabic, Portuguese and simplified Chinese (with right to left layout in Arabic), and follows the phone's language. Dates always use the Gregorian calendar.
+None. The app works the same in all regions. The interface comes in 19 languages (right to left in Arabic, Persian and Urdu). It follows the phone's language, or the language picked in Settings. Dates always use the Gregorian calendar.
 
 Regulated industry or third-party material
 Not applicable. The app is not in a regulated industry and shows no third-party content. It only shows the user's own photos from their own library. The bundled city list (GeoNames) is used under the CC BY 4.0 license, and the bundled fonts (Nunito, Tajawal and Vazirmatn) under the SIL Open Font License.
