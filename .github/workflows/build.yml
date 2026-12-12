@@ -29,7 +29,7 @@ jobs:
           mkdir -p out
           ditto -c -k --keepParent "/tmp/dd/Build/Products/Release-iphonesimulator/Back Then.app" out/BackThen-iOS-Simulator.zip
       - uses: actions/upload-artifact@v4
-        with: { name: ios, path: out }
+        with: { name: ios, path: out, retention-days: 3 }
 
   android:
     runs-on: ubuntu-latest
@@ -60,7 +60,7 @@ jobs:
           mkdir -p out
           cp android/app/build/outputs/apk/debug/app-debug.apk out/BackThen-Android.apk
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: out }
+        with: { name: android, path: out, retention-days: 3 }
 
   release:
     needs: [ios, android]

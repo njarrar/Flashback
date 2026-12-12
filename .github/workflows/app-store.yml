@@ -239,7 +239,7 @@ jobs:
               im.convert("RGB").save(p, optimize=True)
           PY
       - uses: actions/upload-artifact@v4
-        with: { name: app-store-screenshots, path: shots }
+        with: { name: app-store-screenshots, path: shots, retention-days: 3 }
 
   commit:
     needs: [build, screenshots]
@@ -261,9 +261,9 @@ jobs:
           # Header and search results images (iOS 27), in each store language.
           /tmp/venv/bin/python .github/screenshots/creative.py /tmp/shots /tmp/creative
       - uses: actions/upload-artifact@v4
-        with: { name: app-store-screenshots-framed, path: /tmp/framed }
+        with: { name: app-store-screenshots-framed, path: /tmp/framed, retention-days: 3 }
       - uses: actions/upload-artifact@v4
-        with: { name: app-store-creative, path: /tmp/creative }
+        with: { name: app-store-creative, path: /tmp/creative, retention-days: 3 }
       - name: Commit
         run: |
           rm -rf app-store/screenshots

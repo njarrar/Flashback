@@ -64,7 +64,7 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "shots/ios/ar-$scene.png"
           done
       - uses: actions/upload-artifact@v4
-        with: { name: ios, path: shots/ios }
+        with: { name: ios, path: shots/ios, retention-days: 3 }
 
   android:
     runs-on: ubuntu-latest
@@ -94,7 +94,7 @@ jobs:
           disable-animations: true
           script: bash .github/screenshots/android.sh
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: shots/android }
+        with: { name: android, path: shots/android, retention-days: 3 }
 
   commit:
     needs: [ios, android]

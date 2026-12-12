@@ -65,7 +65,7 @@ jobs:
             exit 1
           fi
       - uses: actions/upload-artifact@v4
-        with: { name: bundle, path: out }
+        with: { name: bundle, path: out, retention-days: 3 }
 
   # Release QA (docs/QA.md, gates 1 to 3): quick checks, on-phone tests, the store build on an
   # emulator, and every screen in every language on the oldest and newest Android. Nothing
@@ -120,7 +120,7 @@ jobs:
           fi
           /tmp/venv/bin/python .github/play/graphics.py out/graphics
       - uses: actions/upload-artifact@v4
-        with: { name: store, path: out }
+        with: { name: store, path: out, retention-days: 3 }
 
   commit:
     needs: [bundle, screenshots, qa]
