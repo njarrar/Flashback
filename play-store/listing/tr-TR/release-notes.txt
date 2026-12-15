@@ -1,1 +1,1 @@
-Artık Flashback'in dilini Ayarlar'dan 19 dil arasından seçebilir ya da telefonun dilini kullanmaya devam edebilirsiniz.
+Fotoğrafları artık doğrudan Flashback'te silebilirsiniz: fotoğraf görüntüleyicide ya da Bugün'de seçtikten sonra. Telefon önce sorar ve onları 30 gün çöp kutusunda tutar. Android 11 veya üstü gerekir.
