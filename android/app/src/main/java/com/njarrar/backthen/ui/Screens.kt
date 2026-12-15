@@ -631,6 +631,8 @@ fun TodayScreen(
         onSelectingChange(false)
         onPickedKeysChange(emptyList())
     }
+    // Delete in the select bar: Android asks first; once allowed, select mode ends.
+    val trasher = rememberPhotoTrasher(vm) { stopSelecting() }
     fun go(md: MonthDay) {
         calendar = false
         stopSelecting()
@@ -1203,6 +1205,8 @@ fun TodayScreen(
                 onShare = { shareFor = ShareRequest(L.p("photos", picked.size), picked) },
                 onAlbum = { albumFor = picked },
                 onReel = { if (vm.startReel(picked)) stopSelecting() },
+                onDelete = if (canDeletePhotos) { { trasher.start(picked) } } else null,
+                deleting = trasher.busy,
             )
         }
 
@@ -2110,7 +2114,7 @@ fun AlbumScreen(vm: AppViewModel, album: Album, bottomPadding: Dp, scrollTop: Fl
                                 selection = null,
                                 onOpen = {
                                     if (editing) removePhoto(photo)
-                                    else vm.viewer.value = Viewer(album.photos, i)
+                                    else vm.viewer.value = Viewer(album.photos, i, albumId = album.id)
                                 },
                                 customActionsList = listOf(
                                     CustomAccessibilityAction(L.s("remove_from_album")) {

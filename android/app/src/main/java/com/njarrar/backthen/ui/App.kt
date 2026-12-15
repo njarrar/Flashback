@@ -45,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -68,6 +69,7 @@ import com.njarrar.backthen.AppViewModel
 import com.njarrar.backthen.ToastKind
 import com.njarrar.backthen.core.L
 import com.njarrar.backthen.core.Photo
+import com.njarrar.backthen.core.PhotoDelete
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -269,7 +271,15 @@ fun BackThenApp(vm: AppViewModel) {
             exit = if (reduce) ExitTransition.None else fadeOut(tween(150)) + scaleOut(tween(150), targetScale = 0.96f),
         ) {
             val v = viewer ?: lastViewer
-            if (v != null) {
+            // Takes photos out of the open viewer and shows the one now in their place.
+            fun dropFromViewer(gone: Set<String>, shown: String) {
+                val cur = vm.viewer.value ?: return
+                val keys = cur.photos.map { it.key }
+                val next = PhotoDelete.nextIndex(keys, keys.indexOf(shown).coerceAtLeast(0), gone)
+                vm.viewer.value = if (next == null) null else cur.copy(photos = cur.photos.filterNot { it.key in gone }, start = next)
+            }
+            val trasher = rememberPhotoTrasher(vm) { gone -> gone.firstOrNull()?.let { dropFromViewer(gone, it) } }
+            if (v != null) key(v.photos.size) {
                 val favorites = remember(state.favorites) { state.favorites.map { it.key }.toSet() }
                 ViewerScreen(
                     photos = v.photos,
@@ -287,6 +297,14 @@ fun BackThenApp(vm: AppViewModel) {
                         vm.viewer.value = null
                     },
                     onShowDay = { md -> vm.openDay(md) },
+                    onDelete = if (v.albumId == null && canDeletePhotos) { { ph: Photo -> trasher.start(listOf(ph)) } } else null,
+                    deleting = trasher.busy,
+                    onRemove = v.albumId?.let { id ->
+                        { ph: Photo ->
+                            vm.removeFromAlbum(id, ph.key)
+                            dropFromViewer(setOf(ph.key), ph.key)
+                        }
+                    },
                     cityAt = { lat, lon ->
                         withContext(Dispatchers.IO) {
                             if (!vm.places.checkCitiesAvailable()) return@withContext null

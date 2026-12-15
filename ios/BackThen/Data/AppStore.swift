@@ -96,6 +96,9 @@ struct Viewer: Identifiable {
     let id = UUID()
     let photos: [Photo]
     let start: Int
+    /// Set when the viewer opens from an album: its last button then removes the photo from
+    /// that album instead of deleting it from the phone.
+    var albumID: String? = nil
 }
 
 @MainActor
@@ -868,6 +871,47 @@ final class AppStore {
         albumSaves += 1
         showToast(L.s("toast_added_to", ["name": name]), kind: .success)
         return added.count
+    }
+
+    /// Moves photos to Recently Deleted once the user allows it in the iOS alert, then drops
+    /// them from Today, favorites and albums. Returns the keys of the photos that went.
+    func deletePhotos(_ photos: [Photo]) async -> Set<String> {
+        // Screenshot demo photos aren't in the library: they just leave the app.
+        let samples = Set(photos.filter { $0.source == .sample }.map(\.key))
+        if !samples.isEmpty {
+            samplePhotos.removeAll { samples.contains($0.key) }
+            forget(samples)
+            showToast(L.s("toast_moved_recently_deleted"), kind: .success)
+            return samples
+        }
+        let device = photos.filter { $0.source == .device }
+        guard !device.isEmpty else { return [] }
+        switch await PhotoLibrary.delete(ids: device.map(\.ref)) {
+        case .cancelled:
+            return []
+        case .failed:
+            showToast(L.s("toast_delete_failed"), kind: .error)
+            return []
+        case .deleted(let refs):
+            let keys = Set(device.filter { refs.contains($0.ref) }.map(\.key))
+            forget(keys)
+            showToast(L.s("toast_moved_recently_deleted"), kind: .success)
+            // Counts per day, calendar, places and the widget catch up with a scan.
+            Task { await refreshIndex() }
+            return keys
+        }
+    }
+
+    /// Drops photos that left the library from favorites and albums, and reloads Today.
+    func forget(_ keys: Set<String>) {
+        guard !keys.isEmpty else { return }
+        let kept = PhotoDelete.forget(keys, favorites: saved.favorites, albums: saved.albums)
+        var next = saved
+        next.favorites = kept.favorites
+        next.albums = kept.albums
+        saved = next
+        indexVersion &+= 1
+        updateWidget(forceReload: true)
     }
 
     func removeFromAlbum(_ albumID: String, photoKey: String) {

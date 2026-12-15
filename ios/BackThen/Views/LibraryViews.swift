@@ -748,7 +748,7 @@ struct AlbumDetailView: View {
             } else {
                 SquareGrid(photos: album.photos, onRemove: { photo in
                     store.removeFromAlbum(album.id, photoKey: photo.key)
-                })
+                }, albumID: album.id)
             }
             Color.clear.frame(height: 120)
         }

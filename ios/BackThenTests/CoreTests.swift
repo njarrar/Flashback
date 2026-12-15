@@ -341,4 +341,64 @@ final class CoreTests: XCTestCase {
         store.setHomeCity(nil)
         XCTAssertNil(store.saved.customHomeCity)
     }
+
+    func testDeleteNextIndex() {
+        let keys = ["a", "b", "c", "d", "e"]
+        // Shown photo goes: the next one takes its place.
+        XCTAssertEqual(PhotoDelete.nextIndex(keys: keys, current: 2, removed: ["c"]), 2)
+        // Last one goes: show the one before.
+        XCTAssertEqual(PhotoDelete.nextIndex(keys: keys, current: 4, removed: ["e"]), 3)
+        // First one goes.
+        XCTAssertEqual(PhotoDelete.nextIndex(keys: keys, current: 0, removed: ["a"]), 0)
+        // A photo before the shown one goes: stay on the same photo.
+        XCTAssertEqual(PhotoDelete.nextIndex(keys: keys, current: 2, removed: ["a"]), 1)
+        // Several go at once.
+        XCTAssertEqual(PhotoDelete.nextIndex(keys: keys, current: 3, removed: ["b", "d", "e"]), 1)
+        // Nothing left: close.
+        XCTAssertNil(PhotoDelete.nextIndex(keys: ["a"], current: 0, removed: ["a"]))
+        XCTAssertNil(PhotoDelete.nextIndex(keys: keys, current: 1, removed: Set(keys)))
+        // Out of range index is clamped.
+        XCTAssertEqual(PhotoDelete.nextIndex(keys: keys, current: 9, removed: ["e"]), 3)
+    }
+
+    func testDeleteForgetsFavoritesAndAlbums() {
+        let p = (1...4).map { Photo(key: "d:\($0)", source: .device, ref: "\($0)", width: 1, height: 1, time: at(2020, 9, 2)) }
+        let albums = [
+            Album(id: "x", name: "X", photos: [p[0], p[1], p[2]], createdAt: Date()),
+            Album(id: "y", name: "Y", photos: [p[1]], createdAt: Date()),
+        ]
+        let out = PhotoDelete.forget(["d:2", "d:4"], favorites: [p[3], p[0], p[1]], albums: albums)
+        XCTAssertEqual(out.favorites.map(\.key), ["d:1"])
+        XCTAssertEqual(out.albums.map(\.id), ["x", "y"])
+        XCTAssertEqual(out.albums[0].photos.map(\.key), ["d:1", "d:3"])
+        XCTAssertTrue(out.albums[1].photos.isEmpty)
+        // Nothing removed: unchanged.
+        let same = PhotoDelete.forget([], favorites: p, albums: albums)
+        XCTAssertEqual(same.favorites, p)
+        XCTAssertEqual(same.albums, albums)
+    }
+
+    @MainActor
+    func testAppStoreDeleteSamplePhotos() async throws {
+        let file = FileManager.default.temporaryDirectory.appending(path: "delete-\(UUID().uuidString).json")
+        let store = AppStore(storageURL: file, persist: false)
+        let p1 = Photo(key: "s:1", source: .sample, ref: "1.jpg", width: 100, height: 100, time: at(2020, 9, 2))
+        let p2 = Photo(key: "s:2", source: .sample, ref: "2.jpg", width: 100, height: 100, time: at(2021, 9, 2))
+        store.samplePhotos = [p1, p2]
+        store.toggleFavorite(p1)
+        let album = store.createAlbum("Trip", photos: [p1, p2])
+        let before = store.indexVersion
+
+        let gone = await store.deletePhotos([p1])
+        XCTAssertEqual(gone, ["s:1"])
+        XCTAssertEqual(store.samplePhotos.map(\.key), ["s:2"])
+        XCTAssertFalse(store.isFavorite("s:1"))
+        XCTAssertEqual(store.saved.albums.first { $0.id == album.id }?.photos.map(\.key), ["s:2"])
+        XCTAssertGreaterThan(store.indexVersion, before)
+        XCTAssertEqual(store.toast, L.s("toast_moved_recently_deleted"))
+
+        // Nothing to delete: no change, no toast change.
+        let none = await store.deletePhotos([])
+        XCTAssertTrue(none.isEmpty)
+    }
 }

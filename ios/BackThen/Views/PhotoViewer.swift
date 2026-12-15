@@ -3,11 +3,14 @@ import SwiftUI
 import UIKit
 
 /// Full-screen photo viewer: swipe between photos, pinch or double tap to zoom, swipe down
-/// to close, tap to hide the controls. Heart, share, album, and info at the bottom.
+/// to close, tap to hide the controls. Heart, share, album, info and delete at the bottom
+/// (remove from album, when opened from an album).
 struct PhotoViewer: View {
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let viewer: Viewer
+    /// The photos to page through. Shrinks when one is deleted or removed from the album.
+    @State private var photos: [Photo]
     @State private var index: Int
     @State private var position: Int?
     @State private var albumFor: [Photo]?
@@ -21,6 +24,8 @@ struct PhotoViewer: View {
     /// The photo is being got ready to share.
     @State private var sharing = false
     @State private var shareTask: Task<Void, Never>?
+    /// Waiting on the iOS delete alert.
+    @State private var deleting = false
     /// Subtle blurred copy of the active photo for the darkroom ambient backdrop wash.
     @State private var ambientImage: UIImage?
     /// Tactile favorite heart spring animation & explicit tap haptic counter.
@@ -32,12 +37,12 @@ struct PhotoViewer: View {
 
     init(viewer: Viewer) {
         self.viewer = viewer
+        _photos = State(initialValue: viewer.photos)
         _index = State(initialValue: viewer.start)
         _position = State(initialValue: viewer.start)
     }
 
     var body: some View {
-        let photos = viewer.photos
         if photos.isEmpty {
             Color.clear.onAppear { store.viewer = nil }
         } else {
@@ -163,6 +168,17 @@ struct PhotoViewer: View {
                     action("info.circle", L.s("info"), L.s("info"), tint: ink) {
                         infoPhoto = photo
                     }
+                    Spacer()
+                    if let albumID = viewer.albumID {
+                        action("rectangle.stack.badge.minus", L.s("remove_from_album"), L.s("remove_from_album"), tint: ink) {
+                            store.removeFromAlbum(albumID, photoKey: photo.key)
+                            drop([photo.key])
+                        }
+                    } else {
+                        action("trash", L.s("delete"), L.s("delete"), tint: ink, busy: deleting) {
+                            deletePhoto(photo)
+                        }
+                    }
                 }
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .padding(.horizontal, 14).padding(.vertical, 6)
@@ -256,7 +272,7 @@ struct PhotoViewer: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .frame(minWidth: 64, minHeight: 56)
+            .frame(minWidth: 56, minHeight: 56)
             .contentShape(Rectangle())
         }
         .accessibilityElement(children: .ignore)
@@ -276,6 +292,29 @@ struct PhotoViewer: View {
                 store.showToast(L.s("share_failed"), kind: .error, undoLabel: nil, undo: nil)
             }
         }
+    }
+
+    /// iOS asks first; once allowed, the next photo slides into place.
+    private func deletePhoto(_ photo: Photo) {
+        guard !deleting else { return }
+        deleting = true
+        Task {
+            let gone = await store.deletePhotos([photo])
+            deleting = false
+            if !gone.isEmpty { drop(gone) }
+        }
+    }
+
+    /// Takes photos out of the set and shows the one now in their place; closes when none are left.
+    private func drop(_ keys: Set<String>) {
+        let current = min(max(index, 0), photos.count - 1)
+        guard let next = PhotoDelete.nextIndex(keys: photos.map(\.key), current: current, removed: keys) else {
+            store.viewer = nil
+            return
+        }
+        photos.removeAll { keys.contains($0.key) }
+        index = next
+        position = next
     }
 
     private func header(_ photo: Photo, count: Int, current: Int) -> some View {
@@ -343,7 +382,7 @@ struct PhotoViewer: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .frame(minWidth: 64, minHeight: 56)
+            .frame(minWidth: 56, minHeight: 56)
             .contentShape(Rectangle())
         }
         .disabled(busy)

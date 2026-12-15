@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Language
@@ -600,9 +601,17 @@ private fun SourceRow(icon: ImageVector, title: String, status: String, connecte
     }
 }
 
-/** Floating dark capsule bar shown while picking photos, with Share, Reel, and Album actions. */
+/** Floating dark capsule bar shown while picking photos, with Share, Reel, Delete, and Album actions. */
 @Composable
-fun SelectBar(count: Int, onShare: () -> Unit, onAlbum: () -> Unit, modifier: Modifier = Modifier, onReel: (() -> Unit)? = null) {
+fun SelectBar(
+    count: Int,
+    onShare: () -> Unit,
+    onAlbum: () -> Unit,
+    modifier: Modifier = Modifier,
+    onReel: (() -> Unit)? = null,
+    onDelete: (() -> Unit)? = null,
+    deleting: Boolean = false,
+) {
     val p = LocalPalette.current
     val none = count == 0
     val compactReel = LocalDensity.current.fontScale >= 1.2f || L.lang.arabicScript || LocalConfiguration.current.screenWidthDp < 380
@@ -653,6 +662,19 @@ fun SelectBar(count: Int, onShare: () -> Unit, onAlbum: () -> Unit, modifier: Mo
                 if (!compactReel) {
                     T(L.s("reel"), size = 15, weight = FontWeight.SemiBold, color = p.bg.copy(alpha = if (off) 0.4f else 1f), maxLines = 1)
                 }
+            }
+        }
+        if (onDelete != null) {
+            val off = none || deleting
+            Box(
+                Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(50))
+                    .clickable(enabled = !off, role = Role.Button, onClick = onDelete)
+                    .semantics { contentDescription = L.s("delete_photos", "photos" to L.p("photos", count)) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Outlined.Delete, null, tint = p.bg.copy(alpha = if (off) 0.4f else 1f), modifier = Modifier.size(20.dp))
             }
         }
         Pill(

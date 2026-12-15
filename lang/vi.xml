@@ -118,6 +118,11 @@
     <string name="favorite_short">Yêu thích</string>
     <string name="unfavorite">Bỏ khỏi yêu thích</string>
     <string name="add_to_album">Thêm vào album</string>
+    <string name="delete">Xóa</string>
+    <string name="delete_photos">Xóa {photos}</string>
+    <string name="toast_moved_recently_deleted">Đã chuyển vào Đã xóa gần đây</string>
+    <string name="toast_moved_trash">Đã chuyển vào thùng rác</string>
+    <string name="toast_delete_failed">Không thể xóa. Hãy thử lại.</string>
     <string name="photo_n_of">Ảnh {n} trên {total}</string>
     <string name="n_of_total">{n} trên {total}</string>
 

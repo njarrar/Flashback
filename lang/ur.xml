@@ -125,6 +125,11 @@
     <string name="favorite_short">پسندیدہ</string>
     <string name="unfavorite">پسندیدہ سے ہٹائیں</string>
     <string name="add_to_album">البم میں شامل کریں</string>
+    <string name="delete">حذف کریں</string>
+    <string name="delete_photos">{photos} حذف کریں</string>
+    <string name="toast_moved_recently_deleted">حال ہی میں حذف شدہ میں منتقل کر دیا گیا</string>
+    <string name="toast_moved_trash">ردی کی ٹوکری میں منتقل کر دیا گیا</string>
+    <string name="toast_delete_failed">حذف نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
     <string name="photo_n_of">{total} میں سے تصویر {n}</string>
     <string name="n_of_total">{total} میں سے {n}</string>
 

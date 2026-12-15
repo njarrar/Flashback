@@ -637,13 +637,15 @@ struct SquareGrid: View {
     /// Optional full photo list & offset so grouped sections still open the viewer across the whole set.
     var viewerPhotos: [Photo]? = nil
     var viewerOffset: Int = 0
+    /// The album this grid shows, if any, so the viewer offers Remove from album.
+    var albumID: String? = nil
 
     var body: some View {
         // Same margin, gap and corners as the photos on Today.
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 3), spacing: 4) {
             ForEach(Array(photos.enumerated()), id: \.element.key) { i, photo in
                 PhotoTile(photo: photo, radius: 12, selection: selection, showHeart: !showDate) {
-                    store.viewer = Viewer(photos: viewerPhotos ?? photos, start: viewerOffset + i)
+                    store.viewer = Viewer(photos: viewerPhotos ?? photos, start: viewerOffset + i, albumID: albumID)
                 }
                 .aspectRatio(1, contentMode: .fit)
                 .overlay(alignment: .bottomLeading) {
@@ -693,6 +695,10 @@ struct SelectBar: View {
     let album: () -> Void
     /// Makes a reel of the picked photos. Needs two or more.
     var reel: (() -> Void)? = nil
+    /// Deletes the picked photos from the phone, after the system asks.
+    var delete: (() -> Void)? = nil
+    /// Waiting on the system delete alert.
+    var deleting = false
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -737,6 +743,20 @@ struct SelectBar: View {
                     }
                     .accessibilityLabel(L.s("make_reel"))
                     .disabled(count < 2).opacity(count < 2 ? 0.4 : 1)
+                }
+                if let delete {
+                    Button(action: delete) {
+                        Group {
+                            if deleting {
+                                ProgressView().tint(Palette.bg)
+                            } else {
+                                Image(systemName: "trash").font(.system(size: 18, weight: .semibold)).foregroundStyle(Palette.bg)
+                            }
+                        }
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(L.s("delete_photos", ["photos": L.p("photos", count)]))
+                    .disabled(count == 0 || deleting).opacity(count == 0 ? 0.4 : 1)
                 }
                 if onToggleAll != nil { Spacer(minLength: 4) }
                 Pill(label: L.s("album"), systemImage: "plus", kind: .accent, height: 44, action: album).disabled(count == 0).fixedSize()

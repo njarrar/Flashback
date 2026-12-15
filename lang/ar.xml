@@ -152,6 +152,11 @@
     <string name="favorite_short">مفضلة</string>
     <string name="unfavorite">إزالة من المفضلة</string>
     <string name="add_to_album">إضافة إلى ألبوم</string>
+    <string name="delete">حذف</string>
+    <string name="delete_photos">حذف {photos}</string>
+    <string name="toast_moved_recently_deleted">نُقلت إلى المحذوفة مؤخرًا</string>
+    <string name="toast_moved_trash">نُقلت إلى سلة المهملات</string>
+    <string name="toast_delete_failed">تعذّر الحذف. حاول مرة أخرى.</string>
     <string name="photo_n_of">الصورة {n} من {total}</string>
     <string name="n_of_total">{n} من {total}</string>
 

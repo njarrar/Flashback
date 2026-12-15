@@ -125,6 +125,11 @@
     <string name="favorite_short">पसंदीदा</string>
     <string name="unfavorite">पसंदीदा से हटाएँ</string>
     <string name="add_to_album">एल्बम में जोड़ें</string>
+    <string name="delete">हटाएं</string>
+    <string name="delete_photos">{photos} हटाएं</string>
+    <string name="toast_moved_recently_deleted">हाल ही में डिलीट किए गए में भेजा गया</string>
+    <string name="toast_moved_trash">ट्रैश में भेजा गया</string>
+    <string name="toast_delete_failed">हटा नहीं सके। फिर से कोशिश करें।</string>
     <string name="photo_n_of">{total} में से फ़ोटो {n}</string>
     <string name="n_of_total">{total} में से {n}</string>
 

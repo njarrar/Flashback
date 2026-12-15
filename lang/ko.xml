@@ -117,6 +117,11 @@
     <string name="favorite_short">즐겨찾기</string>
     <string name="unfavorite">즐겨찾기에서 빼기</string>
     <string name="add_to_album">앨범에 추가</string>
+    <string name="delete">삭제</string>
+    <string name="delete_photos">{photos} 삭제</string>
+    <string name="toast_moved_recently_deleted">최근 삭제된 항목으로 이동했습니다</string>
+    <string name="toast_moved_trash">휴지통으로 이동했습니다</string>
+    <string name="toast_delete_failed">삭제하지 못했습니다. 다시 시도하세요.</string>
     <string name="photo_n_of">사진 {n}/{total}</string>
     <string name="n_of_total">{n}/{total}</string>
 

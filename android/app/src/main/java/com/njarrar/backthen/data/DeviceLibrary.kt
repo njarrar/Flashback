@@ -148,6 +148,25 @@ class DeviceLibrary(private val context: Context) {
         }
     }
 
+    /**
+     * Which of these MediaStore ids are still in the library. Trashed photos count as gone.
+     * Null when the library could not be read, so callers never drop photos by mistake.
+     */
+    suspend fun existingIds(ids: Collection<Long>): Set<Long>? = withContext(Dispatchers.IO) {
+        val found = HashSet<Long>()
+        for (chunk in ids.distinct().chunked(500)) {
+            val sel = "${MediaStore.Images.Media._ID} IN (${chunk.joinToString(",") { "?" }})"
+            val args = chunk.map { it.toString() }.toTypedArray()
+            val read = context.contentResolver.query(collection, arrayOf(MediaStore.Images.Media._ID), sel, args, null)?.use { c ->
+                val col = c.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
+                while (c.moveToNext()) found += c.getLong(col)
+                true
+            }
+            if (read != true) return@withContext null
+        }
+        found
+    }
+
     /** Capture times of every photo the app can see. Reads two columns only, so it stays fast. */
     suspend fun readAllTimes(): List<Long> = withContext(Dispatchers.IO) {
         val times = ArrayList<Long>()

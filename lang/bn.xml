@@ -125,6 +125,11 @@
     <string name="favorite_short">প্রিয়</string>
     <string name="unfavorite">প্রিয় থেকে সরান</string>
     <string name="add_to_album">অ্যালবামে যোগ করুন</string>
+    <string name="delete">মুছুন</string>
+    <string name="delete_photos">{photos} মুছুন</string>
+    <string name="toast_moved_recently_deleted">সম্প্রতি মুছে ফেলা-তে সরানো হয়েছে</string>
+    <string name="toast_moved_trash">ট্র্যাশে সরানো হয়েছে</string>
+    <string name="toast_delete_failed">মোছা যায়নি। আবার চেষ্টা করুন।</string>
     <string name="photo_n_of">{total}টির মধ্যে ছবি {n}</string>
     <string name="n_of_total">{total}টির মধ্যে {n}</string>
 

@@ -125,6 +125,11 @@
     <string name="favorite_short">Favori</string>
     <string name="unfavorite">Favorilerden çıkar</string>
     <string name="add_to_album">Albüme ekle</string>
+    <string name="delete">Sil</string>
+    <string name="delete_photos">{photos} sil</string>
+    <string name="toast_moved_recently_deleted">Son Silinenler’e taşındı</string>
+    <string name="toast_moved_trash">Çöp kutusuna taşındı</string>
+    <string name="toast_delete_failed">Silinemedi. Tekrar deneyin.</string>
     <string name="photo_n_of">Fotoğraf {n} / {total}</string>
     <string name="n_of_total">{n} / {total}</string>
 
