@@ -106,7 +106,13 @@ class DeleteTest {
             }
             val choice = device.wait(Until.findObject(By.text(Pattern.compile(button, Pattern.CASE_INSENSITIVE))), 15_000)
                 ?: device.findObject(By.res(id))
-            assertNotNull("Android's trash dialog showed no $button button", choice)
+            if (choice == null) {
+                // Say what was on screen, so a failure in CI can be read without a phone.
+                val dump = java.io.ByteArrayOutputStream().also { device.dumpWindowHierarchy(it) }.toString()
+                val seen = Regex("""(text|package|resource-id)="([^"]+)"""").findAll(dump)
+                    .map { "${it.groupValues[1]}=${it.groupValues[2]}" }.distinct().take(60).joinToString("; ")
+                throw AssertionError("Android's trash dialog showed no $button button. On screen: $seen")
+            }
             choice.click()
             device.waitForIdle(3_000)
             Thread.sleep(1_000)
