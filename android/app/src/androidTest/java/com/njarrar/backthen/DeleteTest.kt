@@ -104,8 +104,15 @@ class DeleteTest {
                 val request = MediaStore.createTrashRequest(ctx.contentResolver, uris, true)
                 activity.startIntentSenderForResult(request.intentSender, 7, null, 0, 0, 0)
             }
-            val choice = device.wait(Until.findObject(By.text(Pattern.compile(button, Pattern.CASE_INSENSITIVE))), 15_000)
-                ?: device.findObject(By.res(id))
+            // A slow CI emulator can put up "Pixel Launcher isn't responding" over everything:
+            // tap Wait on it and look again.
+            var choice: androidx.test.uiautomator.UiObject2? = null
+            val until = System.currentTimeMillis() + 30_000
+            while (choice == null && System.currentTimeMillis() < until) {
+                device.findObject(By.res("android:id/aerr_wait"))?.click()
+                choice = device.wait(Until.findObject(By.text(Pattern.compile(button, Pattern.CASE_INSENSITIVE))), 3_000)
+                    ?: device.findObject(By.res(id))?.takeIf { device.findObject(By.res("android:id/aerr_wait")) == null }
+            }
             if (choice == null) {
                 // Say what was on screen, so a failure in CI can be read without a phone.
                 val dump = java.io.ByteArrayOutputStream().also { device.dumpWindowHierarchy(it) }.toString()
