@@ -2,11 +2,9 @@ package com.njarrar.backthen
 
 import android.Manifest
 import android.content.ContentUris
-import android.content.ContentValues
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
-import android.os.Bundle
 import android.provider.MediaStore
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModelProvider
@@ -44,7 +42,7 @@ class DeleteTest {
     private val instr = InstrumentationRegistry.getInstrumentation()
     private val ctx = instr.targetContext
     private val device = UiDevice.getInstance(instr)
-    private val made = mutableListOf<Uri>()
+    private val made = mutableListOf<String>()
 
     @get:Rule
     val permissions: GrantPermissionRule = if (Build.VERSION.SDK_INT >= 33) {
@@ -53,40 +51,61 @@ class DeleteTest {
         GrantPermissionRule.grant(Manifest.permission.READ_EXTERNAL_STORAGE)
     }
 
-    /** A small photo in the library, as a camera would leave one. */
-    private fun addPhoto(): Uri {
-        val values = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, "delete-test-${System.nanoTime()}.jpg")
-            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/DeleteTest")
-            put(MediaStore.Images.Media.IS_PENDING, 1)
+    private fun shell(cmd: String): String =
+        instr.uiAutomation.executeShellCommand(cmd).let { pfd ->
+            android.os.ParcelFileDescriptor.AutoCloseInputStream(pfd).bufferedReader().use { it.readText() }
         }
-        val resolver = ctx.contentResolver
-        val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)!!
-        resolver.openOutputStream(uri)!!.use { out ->
+
+    /**
+     * A small photo in the library, as a camera would leave one. The shell copies it in, so the
+     * app does not own it: Android asks before trashing a photo the app doesn't own, which is the
+     * case for every real photo.
+     */
+    private fun addPhoto(): Uri {
+        val name = "delete-test-${System.nanoTime()}.jpg"
+        val staged = java.io.File(ctx.getExternalFilesDir(null), name)
+        staged.outputStream().use { out ->
             Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.JPEG, 90, out)
         }
-        resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
-        made += uri
-        return uri
+        val path = "/sdcard/Pictures/DeleteTest/$name"
+        shell("mkdir -p /sdcard/Pictures/DeleteTest")
+        shell("cp ${staged.absolutePath} $path")
+        staged.delete()
+        made += path
+        shell("content call --uri content://media/ --method scan_volume --arg external_primary")
+        val projection = arrayOf(MediaStore.Images.Media._ID)
+        val sel = "${MediaStore.Images.Media.DISPLAY_NAME} = ?"
+        repeat(20) {
+            ctx.contentResolver.query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, projection, sel, arrayOf(name), null)?.use { c ->
+                if (c.moveToFirst()) return ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, c.getLong(0))
+            }
+            Thread.sleep(500)
+        }
+        throw AssertionError("The test photo never showed up in the library")
     }
 
     @After fun cleanUp() {
-        val args = Bundle().apply { putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_INCLUDE) }
-        made.forEach { uri -> runCatching { ctx.contentResolver.delete(uri, args) } }
+        made.forEach { shell("rm -f $it") }
+        if (made.isNotEmpty()) shell("content call --uri content://media/ --method scan_volume --arg external_primary")
     }
 
     private fun photoFor(uri: Uri) =
         Photo("d:${ContentUris.parseId(uri)}", PhotoSource.DEVICE, uri.toString(), 16, 16, System.currentTimeMillis())
 
-    /** Asks Android to trash [uris] from the app's own screen, then taps [button] in its dialog. */
-    private fun trashAndTap(uris: List<Uri>, button: String) {
+    /**
+     * Asks Android to trash [uris] from the app's own screen, then taps Allow ([allow]) or Deny
+     * in its dialog, found by its words or else by the dialog's own button id.
+     */
+    private fun trashAndTap(uris: List<Uri>, allow: Boolean) {
+        val button = if (allow) "allow" else "deny"
+        val id = if (allow) "android:id/button1" else "android:id/button2"
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
                 val request = MediaStore.createTrashRequest(ctx.contentResolver, uris, true)
                 activity.startIntentSenderForResult(request.intentSender, 7, null, 0, 0, 0)
             }
             val choice = device.wait(Until.findObject(By.text(Pattern.compile(button, Pattern.CASE_INSENSITIVE))), 15_000)
+                ?: device.findObject(By.res(id))
             assertNotNull("Android's trash dialog showed no $button button", choice)
             choice.click()
             device.waitForIdle(3_000)
@@ -105,14 +124,14 @@ class DeleteTest {
         val a = addPhoto()
         val b = addPhoto()
         assertTrue(stillThere(a) && stillThere(b))
-        trashAndTap(listOf(a, b), "allow")
+        trashAndTap(listOf(a, b), allow = true)
         assertFalse("First photo should be in the trash", stillThere(a))
         assertFalse("Second photo should be in the trash", stillThere(b))
     }
 
     @Test fun denyKeepsPhoto() {
         val a = addPhoto()
-        trashAndTap(listOf(a), "deny")
+        trashAndTap(listOf(a), allow = false)
         assertTrue("A denied delete must keep the photo", stillThere(a))
     }
 
