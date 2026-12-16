@@ -1,6 +1,6 @@
 # Flashback privacy policy
 
-**Effective date:** October 18, 2026
+**Effective date:** December 15, 2026
 
 This policy covers the Flashback app for Android and iPhone ("the app"). Flashback is
 made by an independent developer ("I", "me"). It explains what the app reads, what it
@@ -29,6 +29,11 @@ the Photos library). For each photo it reads:
 
 The app does this on your phone only. It does not upload, copy to a server, scan for
 faces, or send any photo or detail about a photo anywhere.
+
+The app changes your library only when you ask: it saves albums and reels you choose to
+save, and it deletes a photo only when you tap Delete and then allow it in your phone's
+own confirm. Deleted photos go to your phone's Recently Deleted (iPhone) or trash
+(Android), where you can get them back for 30 days.
 
 You decide how much the app can see. On Android 14 and later and on iPhone you can share
 only selected photos. You can change or turn off access at any time in your phone's

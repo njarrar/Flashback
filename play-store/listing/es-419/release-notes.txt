@@ -1,1 +1,1 @@
-Ahora puedes elegir el idioma de Flashback en Ajustes, entre sus 19 idiomas, o dejar el idioma del teléfono.
+Elimina fotos desde Flashback, en el visor o tras seleccionarlas en Hoy. Tu teléfono pregunta antes y las guarda 30 días en la papelera. Requiere Android 11 o posterior.

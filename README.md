@@ -112,7 +112,7 @@ privacy policy. The App Store page links to it as the Support URL.
   with no photos offers the closest days that have some.
 - **Photo viewer.** Swipe through a day's photos or jump with the filmstrip. Pinch
   or double tap to zoom, swipe down to close, tap to hide the buttons. Heart a photo,
-  share it, or add it to an album.
+  share it, add it to an album, or delete it from the phone (after the phone asks).
 - **Favorites.** Every photo you've hearted, from any day, with its date on each tile.
 - **Albums.** On Today, tap Select (or long press a photo), pick photos (tap each one, or drag a
   finger across them), then tap Album. Share an album
@@ -132,6 +132,26 @@ privacy policy. The App Store page links to it as the Support URL.
 - **Looks native on each phone.** The system tab bar and sheets on iPhone, with text
   that grows with the system text size; a large top app bar and navigation bar on
   Android. Light and dark mode.
+
+## What's new in 1.34
+
+Delete photos from the phone, right in the app.
+
+- **Delete in the viewer.** A fifth button, Delete, sits after Info. The phone asks
+  first in its own dialog. Once allowed, the next photo slides in ("12 of 19"); after
+  the last photo of a day the viewer closes. Opened from an album, the same spot
+  reads Remove from album, which only takes the photo out of that album.
+- **Delete in the select bar.** On Today, pick photos and tap the bin next to Reel.
+  One confirm covers all of them, then select mode ends.
+- **Where they go.** iPhone moves them to Recently Deleted, Android 11 and later to
+  the trash, both for 30 days. Android 8 to 10 can only delete for good, so they get
+  no Delete button. No new permission on either phone.
+- **Clean up.** Deleted photos leave Favorites, albums, the calendar and the widget at
+  once. Android now also drops photos deleted in other apps from Favorites and albums,
+  as iPhone already did.
+- **Tests.** Unit tests on both apps for the next photo after a delete and for
+  favorites and albums. On Android, an on-phone test taps the real trash dialog
+  (Allow and Deny) and checks the library.
 
 ## What's new in 1.33
 

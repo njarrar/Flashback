@@ -14,6 +14,7 @@ import com.njarrar.backthen.core.DayIndex
 import com.njarrar.backthen.core.L
 import com.njarrar.backthen.core.MonthDay
 import com.njarrar.backthen.core.Photo
+import com.njarrar.backthen.core.PhotoDelete
 import com.njarrar.backthen.core.PlaceCard
 import com.njarrar.backthen.core.Trip
 import com.njarrar.backthen.core.YearGroup
@@ -50,7 +51,9 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 
-data class Viewer(val photos: List<Photo>, val start: Int)
+/** Photos open in the viewer. [albumId] is set when it opens from an album: its last button
+ *  then removes the photo from that album instead of deleting it from the phone. */
+data class Viewer(val photos: List<Photo>, val start: Int, val albumId: String? = null)
 
 /** The reel editor, open with these photos. */
 data class ReelOpen(val photos: List<Photo>, val tab: com.njarrar.backthen.ui.ReelTab = com.njarrar.backthen.ui.ReelTab.STAMP)
@@ -306,6 +309,9 @@ class AppViewModel(
                         it.copy(deviceIndex = index, librarySignature = sig, indexZone = currentZone)
                     }
                 }
+                // Photos deleted in another app leave favorites and albums too. Only with full
+                // access: with picked photos, a photo the app can't see may still be there.
+                if (library.hasFullAccess()) pruneMissing()
             } finally {
                 // A forced refresh cancels this job after the new one has set indexing; leave it on then.
                 if (refreshJob == null || refreshJob === coroutineContext[Job]) indexing.value = false
@@ -588,6 +594,31 @@ class AppViewModel(
             showToast(L.s("toast_added_to", "name" to resolvedName), ToastKind.Success)
         }
         return addedCount
+    }
+
+    /** Drops photos that left the library from favorites and albums, then counts the library again. */
+    fun forgetPhotos(keys: Set<String>) {
+        if (keys.isEmpty()) return
+        update(refreshWidget = true) { s ->
+            val (favs, albums) = PhotoDelete.forget(keys, s.favorites, s.albums)
+            s.copy(favorites = favs, albums = albums)
+        }
+        refreshIndex(force = true)
+    }
+
+    private suspend fun pruneMissing() {
+        val s = _saved.value
+        val keys = (s.favorites.asSequence() + s.albums.asSequence().flatMap { it.photos.asSequence() }).map { it.key }.toSet()
+        val ids = keys.mapNotNull { PhotoDelete.mediaId(it) }
+        if (ids.isEmpty()) return
+        // Null when the library could not be read: then nothing is dropped.
+        val present = runCatching { library.existingIds(ids) }.getOrNull() ?: return
+        val gone = keys.filterTo(HashSet()) { k -> PhotoDelete.mediaId(k)?.let { it !in present } == true }
+        if (gone.isEmpty()) return
+        update { st ->
+            val (favs, albums) = PhotoDelete.forget(gone, st.favorites, st.albums)
+            st.copy(favorites = favs, albums = albums)
+        }
     }
 
     fun removeFromAlbum(albumId: String, photoKey: String) {

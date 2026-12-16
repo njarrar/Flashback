@@ -56,8 +56,9 @@ app, and again for each new feature). Most likely and most harmful first.
 | 10 | Places card end to end | The card shows at home, during a trip, or with location off | Planned |
 | 11 | Reel export everywhere | Video fails or is black on Android 8 or with Arabic stamps | Partly (English, Android 14) |
 | 12 | Saved albums don't come back as memories | Album copies show up as extra photos of the day; saving twice makes doubles | Planned |
-| 13 | Deleted photos and old saves | A photo deleted from the library breaks Favorites or the viewer; an old save loses favorites | Planned |
+| 13 | Deleted photos and old saves | A photo deleted from the library breaks Favorites or the viewer; an old save loses favorites | Partly (unit tests on both apps; Android drops photos deleted in other apps on a full scan) |
 | 14 | Swipes in Arabic | Day swipe, viewer paging or drag select go the wrong way right to left | Planned |
+| 15 | Delete in the app | Delete skips the phone's confirm, a denied delete still removes a photo, the viewer shows the wrong photo after a delete, or Android 8 to 10 shows a Delete that can't trash | **Built** (Android: `DeleteTest` taps the real trash dialog, Allow and Deny; both apps: next-photo and forget unit tests). iPhone alert tap: planned, needs a UI test target |
 
 ## Stop rule (gate 6)
 

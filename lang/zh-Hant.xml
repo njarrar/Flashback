@@ -118,6 +118,11 @@
     <string name="favorite_short">收藏</string>
     <string name="unfavorite">取消收藏</string>
     <string name="add_to_album">新增到相簿</string>
+    <string name="delete">刪除</string>
+    <string name="delete_photos">刪除{photos}</string>
+    <string name="toast_moved_recently_deleted">已移至「最近刪除」</string>
+    <string name="toast_moved_trash">已移至垃圾桶</string>
+    <string name="toast_delete_failed">無法刪除，請再試一次。</string>
     <string name="photo_n_of">第 {n} 張，共 {total} 張</string>
     <string name="n_of_total">{n} / {total}</string>
 

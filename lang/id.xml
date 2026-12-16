@@ -117,6 +117,11 @@
     <string name="favorite_short">Favorit</string>
     <string name="unfavorite">Hapus dari favorit</string>
     <string name="add_to_album">Tambah ke album</string>
+    <string name="delete">Hapus</string>
+    <string name="delete_photos">Hapus {photos}</string>
+    <string name="toast_moved_recently_deleted">Dipindahkan ke Baru Dihapus</string>
+    <string name="toast_moved_trash">Dipindahkan ke sampah</string>
+    <string name="toast_delete_failed">Tidak dapat menghapus. Coba lagi.</string>
     <string name="photo_n_of">Foto {n} dari {total}</string>
     <string name="n_of_total">{n} dari {total}</string>
 

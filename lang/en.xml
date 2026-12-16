@@ -133,6 +133,11 @@
     <string name="favorite_short">Favorite</string>
     <string name="unfavorite">Remove from favorites</string>
     <string name="add_to_album">Add to album</string>
+    <string name="delete">Delete</string>
+    <string name="delete_photos">Delete {photos}</string>
+    <string name="toast_moved_recently_deleted">Moved to Recently Deleted</string>
+    <string name="toast_moved_trash">Moved to trash</string>
+    <string name="toast_delete_failed">Could not delete. Try again.</string>
     <string name="photo_n_of">Photo {n} of {total}</string>
     <string name="n_of_total">{n} of {total}</string>
 

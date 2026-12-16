@@ -51,11 +51,13 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.BrokenImage
 import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LibraryAdd
 import androidx.compose.material.icons.outlined.PhotoSizeSelectActual
 import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -134,7 +136,8 @@ private val ToggleZoom = object : DoubleClickToZoomListener {
 
 /**
  * Full-screen photo viewer: swipe between photos, pinch or double tap to zoom, swipe down
- * to close, tap to hide the controls. Heart, share, add to album, and photo info at the bottom.
+ * to close, tap to hide the controls. Heart, share, add to album, photo info and delete at the
+ * bottom. [onRemove] (from an album) takes Delete's place; with neither, the last button is left out.
  */
 @Composable
 fun ViewerScreen(
@@ -147,6 +150,9 @@ fun ViewerScreen(
     onClose: () -> Unit,
     onShowDay: ((MonthDay) -> Unit)? = null,
     cityAt: (suspend (Double, Double) -> String?)? = null,
+    onDelete: ((Photo) -> Unit)? = null,
+    deleting: Boolean = false,
+    onRemove: ((Photo) -> Unit)? = null,
 ) {
     val reduce = LocalReduceMotion.current
     val pager = rememberPagerState(initialPage = start.coerceIn(0, (photos.size - 1).coerceAtLeast(0))) { photos.size }
@@ -505,6 +511,21 @@ fun ViewerScreen(
                             L.s("info"),
                             enabled = chrome,
                         ) { showInfo = true }
+                        if (onRemove != null) {
+                            Action(
+                                Icons.Outlined.RemoveCircleOutline,
+                                L.s("remove_from_album"),
+                                L.s("remove_from_album"),
+                                enabled = chrome,
+                            ) { onRemove(photo) }
+                        } else if (onDelete != null) {
+                            Action(
+                                Icons.Outlined.Delete,
+                                L.s("delete"),
+                                L.s("delete"),
+                                enabled = chrome && !deleting,
+                            ) { onDelete(photo) }
+                        }
                     }
                 }
             }
@@ -656,7 +677,7 @@ private fun Action(
 ) {
     Column(
         Modifier
-            .widthIn(min = 68.dp)
+            .widthIn(min = 60.dp, max = 84.dp)
             .heightIn(min = 56.dp)
             .clip(RoundedCornerShape(12.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
@@ -673,7 +694,15 @@ private fun Action(
                 .size(26.dp)
                 .graphicsLayer { scaleX = iconScale; scaleY = iconScale },
         )
-        T(word, size = 11, weight = FontWeight.SemiBold, color = ViewerInk.copy(alpha = if (enabled) 0.85f else 0.4f), maxLines = 1, modifier = Modifier.clearAndSetSemantics {})
+        T(
+            word,
+            size = 11,
+            weight = FontWeight.SemiBold,
+            color = ViewerInk.copy(alpha = if (enabled) 0.85f else 0.4f),
+            maxLines = 2,
+            align = TextAlign.Center,
+            modifier = Modifier.clearAndSetSemantics {},
+        )
     }
 }
 

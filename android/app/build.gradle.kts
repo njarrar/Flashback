@@ -13,8 +13,8 @@ android {
         applicationId = "com.njarrar.backthen"
         minSdk = 26
         targetSdk = 36
-        versionCode = 34
-        versionName = "1.33.0"
+        versionCode = 35
+        versionName = "1.34.0"
         resourceConfigurations += listOf(
             "en", "ar", "es", "fr", "pt", "zh", "zh-rTW", "zh-rHK", "ur", "bn", "fa", "hi",
             "de", "it", "ru", "tr", "in", "vi", "ja", "ko",
@@ -116,4 +116,5 @@ dependencies {
     androidTestImplementation("androidx.test:rules:1.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.work:work-testing:2.10.1")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
 }

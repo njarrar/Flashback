@@ -11,6 +11,8 @@ struct TodayView: View {
     @State private var selecting = false
     @State private var picked: [Photo] = []
     @State private var albumFor: [Photo]?
+    /// Waiting on the iOS alert for deleting the picked photos.
+    @State private var deleting = false
     /// Bottom edge of the top bar and its height, in screen points.
     @State private var barBottom: CGFloat = 0
     @State private var barHeight: CGFloat = 56
@@ -272,7 +274,9 @@ struct TodayView: View {
                     shareFor = ShareRequest(title: L.p("photos", picked.count), photos: picked)
                 },
                 album: { albumFor = picked },
-                reel: { startReel(picked) }
+                reel: { startReel(picked) },
+                delete: deletePicked,
+                deleting: deleting
             )
             .padding(.bottom, 4)
             .transition(selectBarTransition)
@@ -663,6 +667,18 @@ struct TodayView: View {
 
     private func toggleSelect() {
         if selecting { stopSelecting() } else { selecting = true }
+    }
+
+    /// iOS asks first; once allowed, the photos leave Today and select mode ends.
+    private func deletePicked() {
+        guard !deleting, !picked.isEmpty else { return }
+        deleting = true
+        let photos = picked
+        Task {
+            let gone = await store.deletePhotos(photos)
+            deleting = false
+            if !gone.isEmpty { stopSelecting() }
+        }
     }
 
     private func stopSelecting() {

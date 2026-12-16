@@ -126,6 +126,11 @@
     <string name="favorite_short">محبوب</string>
     <string name="unfavorite">حذف از محبوب‌ها</string>
     <string name="add_to_album">افزودن به آلبوم</string>
+    <string name="delete">حذف</string>
+    <string name="delete_photos">حذف {photos}</string>
+    <string name="toast_moved_recently_deleted">به «اخیراً حذف‌شده» منتقل شد</string>
+    <string name="toast_moved_trash">به سطل زباله منتقل شد</string>
+    <string name="toast_delete_failed">حذف نشد. دوباره امتحان کنید.</string>
     <string name="photo_n_of">عکس {n} از {total}</string>
     <string name="n_of_total">{n} از {total}</string>
 

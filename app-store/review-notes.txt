@@ -9,7 +9,7 @@ No login or demo account is needed.
 Launch the app and tap "Show my photos". Allow photo access when asked.
 Today: photos taken on today's date in past years, newest year first. Tap a photo to open the full screen viewer. Swipe left or right on Today to move to the next or previous day.
 Calendar: tap the date at the top. Days with photos show a small photo. Tap any day to see it. If the test device has no photos from today's date, use the calendar to pick a day that has photos.
-Viewer: swipe between photos, pinch to zoom, tap the heart to add a favorite, or share.
+Viewer: swipe between photos, pinch to zoom, tap the heart to add a favorite, share, or Delete. Delete (also in the Select bar) uses the iOS alert; photos go to Recently Deleted.
 Favorites tab: all hearted photos.
 Albums: on Today tap Select (or long press a photo), pick photos, then tap Album. Open the album to share it or save it to Photos.
 Settings (the "..." menu on Today): language, daily reminder time, layout, and Places. Places is off by default. When turned on, it asks for approximate location while the app is open.
@@ -19,7 +19,7 @@ The app needs photos in the library. If the test device has none, please add a f
 Widgets
 Yes, Flashback has one home screen widget, "On this day", in small and medium sizes. It shows a photo taken on today's date in a past year, with the year and how long ago it was (for example "2021, 5 years ago"). With several photos from the day it shows a different one each hour. Tapping it opens the app on Today. Days hidden in the app stay hidden in the widget.
 
-Flashback is an iPhone app (not built for iPad), so please check the widget on an iPhone with iOS 17 or later. The widget is made for the iPhone Home Screen.
+Flashback is an iPhone app (not built for iPad), so please check the widget on an iPhone with iOS 17 or later.
 
 Steps to add and view it on iPhone:
 1. Open Flashback, tap "Show my photos" and allow photo access. Until the app has been opened with access, the widget says "Open Flashback to see photos from this day".
@@ -30,7 +30,7 @@ Steps to add and view it on iPhone:
 The widget now shows a photo from this day in a past year. If the library has no photos from today's date in past years, it says "No photos from this day yet".
 
 External services
-None. The app does not use the internet at all. It uses only Apple frameworks on the device: Photos (to read and save photos), Core Location (approximate location, only when Places is turned on, only while the app is open), User Notifications (local daily reminder, scheduled on the device), and WidgetKit. Photos and location never leave the device.
+None. The app does not use the internet at all. It uses only Apple frameworks on the device: Photos (to read, save and, when the user confirms, delete photos), Core Location (approximate location, only when Places is turned on, only while the app is open), User Notifications (local daily reminder, scheduled on the device), and WidgetKit. Photos and location never leave the device.
 
 The city names for Places come from a list built into the app (GeoNames, CC BY 4.0), so no location lookup goes to any server.
 

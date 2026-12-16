@@ -83,6 +83,57 @@ enum PhotoLibrary {
         }
     }
 
+    /// What came of a delete: the photos that went, or why none did.
+    enum DeleteResult: Equatable, Sendable {
+        case deleted(Set<String>)
+        /// The user tapped Don't Allow.
+        case cancelled
+        case failed
+    }
+
+    /// Moves photos to Recently Deleted. iOS asks first, in its own alert. Photos the app may
+    /// not delete (shared album photos) are skipped. Some iOS 26 builds never call back after a
+    /// delete, so a check every two seconds also ends the wait once the photos are gone.
+    static func delete(ids: [String]) async -> DeleteResult {
+        guard !ids.isEmpty else { return .failed }
+        let targets: [PHAsset] = await Task.detached(priority: .userInitiated) {
+            var out: [PHAsset] = []
+            PHAsset.fetchAssets(withLocalIdentifiers: ids, options: imageOptions()).enumerateObjects { a, _, _ in
+                if a.canPerform(.delete) { out.append(a) }
+            }
+            return out
+        }.value
+        guard !targets.isEmpty else { return .failed }
+        let wanted = targets.map(\.localIdentifier)
+        let box = DeleteWait()
+        let result = await withCheckedContinuation { (cont: CheckedContinuation<DeleteResult, Never>) in
+            box.set(cont)
+            PHPhotoLibrary.shared().performChanges({
+                PHAssetChangeRequest.deleteAssets(targets as NSArray)
+            }) { ok, error in
+                if ok {
+                    box.finish(.deleted(Set(wanted)))
+                } else if (error as? PHPhotosError)?.code == .userCancelled {
+                    box.finish(.cancelled)
+                } else {
+                    box.finish(.failed)
+                }
+            }
+            Task.detached(priority: .utility) {
+                // The alert can stay up as long as the user likes; give up after ten minutes.
+                for _ in 0..<300 {
+                    try? await Task.sleep(for: .seconds(2))
+                    if box.done { return }
+                    let left = await existingIdentifiers(from: wanted)
+                    if left.isEmpty { box.finish(.deleted(Set(wanted))); return }
+                }
+                box.finish(.failed)
+            }
+        }
+        clearAssetCache()
+        return result
+    }
+
     static func imageOptions() -> PHFetchOptions {
         let o = PHFetchOptions()
         o.includeAssetSourceTypes = [.typeUserLibrary, .typeCloudShared, .typeiTunesSynced]
@@ -450,5 +501,28 @@ final class PhotoLibraryObserver: NSObject, PHPhotoLibraryChangeObserver, @unche
 
     func photoLibraryDidChange(_ changeInstance: PHChange) {
         onChange()
+    }
+}
+
+/// Ends a delete wait once, whichever answer comes first.
+private final class DeleteWait: @unchecked Sendable {
+    private let lock = NSLock()
+    private var cont: CheckedContinuation<PhotoLibrary.DeleteResult, Never>?
+    private var finished = false
+
+    var done: Bool { lock.withLock { finished } }
+
+    func set(_ c: CheckedContinuation<PhotoLibrary.DeleteResult, Never>) {
+        lock.withLock { cont = c }
+    }
+
+    func finish(_ result: PhotoLibrary.DeleteResult) {
+        let c: CheckedContinuation<PhotoLibrary.DeleteResult, Never>? = lock.withLock {
+            guard !finished else { return nil }
+            finished = true
+            defer { cont = nil }
+            return cont
+        }
+        c?.resume(returning: result)
     }
 }

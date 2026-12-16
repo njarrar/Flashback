@@ -139,6 +139,11 @@
     <string name="favorite_short">Избранное</string>
     <string name="unfavorite">Убрать из избранного</string>
     <string name="add_to_album">Добавить в альбом</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_photos">Удалить {photos}</string>
+    <string name="toast_moved_recently_deleted">Перемещено в «Недавно удаленные»</string>
+    <string name="toast_moved_trash">Перемещено в корзину</string>
+    <string name="toast_delete_failed">Не удалось удалить. Попробуйте еще раз.</string>
     <string name="photo_n_of">Фото {n} из {total}</string>
     <string name="n_of_total">{n} из {total}</string>
 

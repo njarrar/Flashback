@@ -124,6 +124,11 @@
     <string name="favorite_short">Favori</string>
     <string name="unfavorite">Retirer des favoris</string>
     <string name="add_to_album">Ajouter à un album</string>
+    <string name="delete">Supprimer</string>
+    <string name="delete_photos">Supprimer {photos}</string>
+    <string name="toast_moved_recently_deleted">Déplacé vers Suppressions récentes</string>
+    <string name="toast_moved_trash">Déplacé vers la corbeille</string>
+    <string name="toast_delete_failed">Suppression impossible. Réessayez.</string>
     <string name="photo_n_of">Photo {n} sur {total}</string>
     <string name="n_of_total">{n} sur {total}</string>
 
